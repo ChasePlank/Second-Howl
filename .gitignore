@@ -1,8 +1,8 @@
 *.rpyc
 *.rpymc
+*.bak
 game/saves/
 game/cache/
-*.bak
 log.txt
 traceback.txt
 errors.txt

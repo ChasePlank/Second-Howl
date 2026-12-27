@@ -1,43 +1,152 @@
-# Core systems: time, stats, checks, money, levels, shop
+# Game rules. No dialogue here, so these can be tested on their own.
 
 default day = 1
 default slot = 0
 default money = 0
 default stats = {"strength": 1, "agility": 1, "charm": 1, "wits": 1}
-default levels = {"judy": 1, "clawhauser": 1, "bogo": 1}
-default points = {"judy": 0, "clawhauser": 0, "bogo": 0}
+default levels = {}
+default points = {}
 default met = set()
 default inventory = {}
-default unlocked = {"zpd", "shop"}
+default flags = set()
+default talked = {}
+default gifted = {}
+default private_queue = []
 
 init python:
-    SLOTS = ["Morning", "Noon", "Evening", "Night"]
-    NAMES = {"judy": "Judy", "clawhauser": "Clawhauser", "bogo": "Chief Bogo"}
-    MAX_LEVEL = {"judy": 10, "clawhauser": 5, "bogo": 5}
+    def level(who):
+        return store.levels.get(who, 1)
 
-    # key: (name, unlocked)
-    PLACES = [
-        ("zpd", "ZPD Precinct"),
-        ("shop", "Shop"),
-        ("cityhall", "City Hall"),
-        ("gym", "Gym"),
-        ("apartment", "Judy's Apartment"),
-        ("warehouse", "Abandoned Warehouse"),
-    ]
+    def cap(who):
+        return MAX_LEVEL[CHARS[who]["kind"]]
 
-    # key: (name, price, buy_once, description)
-    ITEMS = {
-        "phone": ("Phone", 50, True, "Tracks who you've met, their level and what they need."),
-        "carrots": ("Carrot bundle", 10, False, "Fresh from the market. A thoughtful gift."),
-        "donuts": ("Box of donuts", 12, False, "Someone at the front desk would love these."),
-    }
+    def set_flag(flag):
+        store.flags.add(flag)
+
+    def met_need(cond):
+        kind = cond[0]
+        if kind == "flag":
+            return cond[1] in store.flags
+        if kind == "stat":
+            return store.stats[cond[1]] >= cond[2]
+        if kind == "level":
+            return level(cond[1]) >= cond[2]
+        if kind == "item":
+            return cond[1] in store.inventory
+        if kind == "night":
+            return store.slot == 3
+        if kind == "allies":
+            return len([w for w, c in CHARS.items() if c["kind"] == "main" and level(w) >= cond[2]]) >= cond[1]
+        return False
+
+    def all_met(conds):
+        return all(met_need(c) for c in conds)
+
+    def describe(cond):
+        kind = cond[0]
+        if kind == "stat":
+            return "%s %d" % (cond[1].title(), cond[2])
+        if kind == "level":
+            return "%s level %d" % (CHARS[cond[1]]["name"], cond[2])
+        if kind == "item":
+            return ITEMS[cond[1]]["name"]
+        if kind == "night":
+            return "go at night"
+        if kind == "allies":
+            return "%d main characters at level %d" % (cond[1], cond[2])
+        return "story progress"
 
     def pass_time(blocks=1):
         store.day += (store.slot + blocks) // len(SLOTS)
         store.slot = (store.slot + blocks) % len(SLOTS)
 
+    def points_needed(who):
+        return 2 + level(who) // 3
+
+    def next_needs(who):
+        if level(who) >= cap(who):
+            return "Max level"
+        out = []
+        short = points_needed(who) - store.points.get(who, 0)
+        if short > 0:
+            out.append("%d more time(s) together" % short)
+        out += [describe(c) for c in GATES.get(who, {}).get(level(who) + 1, []) if not met_need(c)]
+        return ", ".join(out) or "Visit them"
+
+    def try_level_up(who):
+        if level(who) >= cap(who) or store.points.get(who, 0) < points_needed(who):
+            return False
+        if not all_met(GATES.get(who, {}).get(level(who) + 1, [])):
+            return False
+        store.points[who] = 0
+        store.levels[who] = level(who) + 1
+        renpy.notify("%s is now level %d" % (CHARS[who]["name"], store.levels[who]))
+        if who == "judy" and store.levels[who] >= APARTMENT_LEVEL:
+            set_flag("apartment")
+        if CHARS[who]["kind"] == "main" and store.levels[who] == PRIVATE_LEVEL:
+            store.private_queue.append(who)
+        return True
+
+    def add_points(who, amount=1):
+        store.met.add(who)
+        if CHARS[who]["kind"] == "rival" or level(who) >= cap(who):
+            return
+        # Points stop at the threshold while a requirement is unmet.
+        store.points[who] = min(store.points.get(who, 0) + amount, points_needed(who))
+        try_level_up(who)
+
+    def can_talk(who):
+        return store.talked.get(who) != store.day
+
+    def spend_time_with(who):
+        store.talked[who] = store.day
+        add_points(who, 1)
+        pass_time(1)
+
+    def can_gift(who):
+        item = CHARS[who]["gift"]
+        return bool(item) and store.inventory.get(item, 0) > 0 and store.gifted.get(who) != store.day
+
+    def give_gift(who):
+        store.inventory[CHARS[who]["gift"]] -= 1
+        store.gifted[who] = store.day
+        add_points(who, 2)
+
+    def price(key):
+        base = ITEMS[key]["price"]
+        if ITEMS[key]["where"] != "shop" or key == "phone":
+            return base
+        return base * (100 - 5 * (level("rita") - 1)) // 100
+
+    def can_buy(key):
+        item = ITEMS[key]
+        if item["once"] and key in store.inventory:
+            return False
+        return store.money >= price(key) and all_met(item["need"])
+
+    def buy(key):
+        if not can_buy(key):
+            return
+        item = ITEMS[key]
+        store.money -= price(key)
+        store.inventory[key] = store.inventory.get(key, 0) + 1
+        if item["stat"]:
+            raise_stat(item["stat"])
+        if key == "mansion_deed":
+            set_flag("mansion")
+        renpy.notify("Bought: " + item["name"])
+
+    def raise_stat(name):
+        store.stats[name] = min(STAT_MAX, store.stats[name] + 1)
+
+    def train(name):
+        raise_stat(name)
+        pass_time(1)
+
     def success_chance(stat, needed):
         # Meeting the requirement is guaranteed; being short lowers the odds.
+        if stat is None:
+            return 100
         short = needed - store.stats[stat]
         if short <= 0:
             return 100
@@ -46,21 +155,101 @@ init python:
     def stat_check(stat, needed):
         return renpy.random.randint(1, 100) <= success_chance(stat, needed)
 
-    def add_points(who, amount=1):
-        # Level N needs N points to reach N+1. Tune per character later.
-        store.met.add(who)
-        if store.levels[who] >= MAX_LEVEL[who]:
-            return
-        store.points[who] += amount
-        if store.points[who] >= store.levels[who]:
-            store.points[who] = 0
-            store.levels[who] += 1
-            renpy.notify("%s is now level %d" % (NAMES[who], store.levels[who]))
+    def mission_visible(key):
+        m = MISSIONS[key]
+        if not all(f in store.flags for f in m["after"]):
+            return False
+        return not (m["major"] and m["sets"][0] in store.flags)
 
-    def buy(key):
-        name, price, once, desc = ITEMS[key]
-        if store.money < price or (once and key in store.inventory):
-            return
-        store.money -= price
-        store.inventory[key] = store.inventory.get(key, 0) + 1
-        renpy.notify("Bought: " + name)
+    def mission_pay(key):
+        m = MISSIONS[key]
+        pay = m["pay"]
+        if m["bogo"]:
+            pay = pay * (100 + 25 * (level("bogo") - 1)) // 100
+            if "partner" in store.flags:
+                pay = pay * 3 // 2
+        return pay
+
+    def finish_mission(key, won):
+        m = MISSIONS[key]
+        pass_time(m["blocks"])
+        if won:
+            store.money += mission_pay(key)
+            for f in m["sets"]:
+                set_flag(f)
+            if m["bogo"]:
+                add_points("bogo")
+        elif m["risk"]:
+            # Knocked out: wake up in hospital the next morning.
+            if store.slot != 0:
+                store.day += 1
+                store.slot = 0
+            set_flag("gym_open")
+
+    def present(place):
+        out = []
+        for who, c in CHARS.items():
+            home = c["place"]
+            if who == "nick" and "partner" in store.flags:
+                continue
+            if "mansion" in store.flags and c["kind"] == "main" and store.slot in LATE:
+                if level(who) >= cap(who):
+                    home = "mansion"
+            if home == place and c["flag"] in store.flags and (store.slot in c["slots"] or home == "mansion"):
+                out.append(who)
+        if place == "apartment" and store.slot in LATE and "judy" not in present("mansion"):
+            out.append("judy")
+        return out
+
+    def open_places():
+        return [(k, n) for k, n, f in PLACES if f in store.flags or k not in HIDDEN]
+
+    def place_open(key):
+        return any(k == key and f in store.flags for k, n, f in PLACES)
+
+    def place_name(key):
+        return dict((k, n) for k, n, f in PLACES)[key]
+
+    def next_hint():
+        for flag, words in HINTS:
+            if flag not in store.flags:
+                return words
+        return "'You've heard everything I've got.'"
+
+    def location_choices(place):
+        out = []
+        for who in present(place):
+            name = CHARS[who]["name"]
+            out.append((("Spend time with %s" if can_talk(who) else "Say hi to %s") % name, ("talk", who)))
+            if can_gift(who):
+                out.append(("Give %s: %s" % (name, ITEMS[CHARS[who]["gift"]]["name"]), ("gift", who)))
+        for key, m in MISSIONS.items():
+            if m["place"] == place and mission_visible(key):
+                mark = "[[Major] " if m["major"] else ""
+                if all_met(m["need"]):
+                    out.append(("%s%s ($%d)" % (mark, m["title"], mission_pay(key)), ("mission", key)))
+                else:
+                    needs = ", ".join(describe(c) for c in m["need"] if not met_need(c))
+                    # A value of None shows as a caption that can't be picked.
+                    out.append(("%s%s - needs %s" % (mark, m["title"], needs), None))
+        extra = {
+            "shop": [("Browse the shop", ("shop", "shop"))],
+            "van": [("See what's in the back", ("shop", "van"))],
+            "gym": [("Train strength", ("train", "strength"))],
+            "dojo": [("Train agility", ("train", "agility"))],
+            "zpd": [("Study case files (wits)", ("train", "wits"))],
+            "bar": [("Mingle (charm)", ("train", "charm")), ("Ask Nyx what's going around", ("hint", None))],
+            "warehouse": [("Open the door", ("door", None))],
+        }
+        out += extra.get(place, [])
+        out.append(("Back to the map", ("back", None)))
+        return out
+
+    def step_choices(key, step):
+        out = []
+        for label_text, stat, need in MISSIONS[key]["steps"][step][1]:
+            chance = success_chance(stat, need)
+            shown = label_text if chance == 100 else "%s (%d%% chance)" % (label_text, chance)
+            out.append((shown, (stat, need)))
+        out.append(("Back out", "quit"))
+        return out

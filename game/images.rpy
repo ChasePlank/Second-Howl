@@ -1,7 +1,23 @@
 # Placeholder backgrounds. Replace each with art, for example:
-# image bg precinct = "images/precinct.png"
+# image bg gym = "images/gym.png"
 
-image bg black = Solid("#000000")
-image bg street_old = Solid("#2b2b33")
 image bg zootopia = Solid("#3f6f8f")
 image bg precinct = Solid("#4a4a5e")
+image bg street_old = Solid("#2b2b33")
+image bg black = Solid("#000000")
+image bg zpd = Solid("#4a4a5e")
+image bg shop = Solid("#6b5a3f")
+image bg cityhall = Solid("#5a5a70")
+image bg gym = Solid("#5f4040")
+image bg hospital = Solid("#7f9f9f")
+image bg dojo = Solid("#40604a")
+image bg van = Solid("#4f4436")
+image bg bar = Solid("#33203a")
+image bg estate = Solid("#2f2f2f")
+image bg dmv = Solid("#66665a")
+image bg concert = Solid("#4a2f5f")
+image bg market = Solid("#2a2a55")
+image bg pizzaplex = Solid("#6a2a6a")
+image bg apartment = Solid("#6f5560")
+image bg warehouse = Solid("#2a2420")
+image bg mansion = Solid("#31504a")

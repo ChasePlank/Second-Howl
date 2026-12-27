@@ -2,18 +2,28 @@
 
 A free, unofficial fan-made visual novel for adults (18+), built with Ren'Py. A wolf with no memory starts a new life in Zootopia.
 
-Not affiliated with or endorsed by Disney or any other rights holder. All characters belong to their owners.
+Not affiliated with or endorsed by Disney, DreamWorks or any other rights holder. All characters belong to their owners.
 
 ## Running it
 
 1. Install the Ren'Py SDK from https://www.renpy.org.
-2. In the launcher, create a new project named Second Howl.
-3. Copy the files from this repo's `game` folder into the project's `game` folder, replacing `script.rpy`.
-4. Launch the project.
+2. Put this folder in your Ren'Py projects directory.
+3. Select it in the launcher and press Launch Project.
 
-## In this build
+## Chapter 1: Zootopia
 
-- Age check and name entry
-- Intro, tour and starter chase
-- Map, time of day, stats, levels, shop and phone
-- Precinct chats, gifts and repeatable patrol jobs
+- Main story: the charm mystery, from the starter chase to the warehouse door
+- Romance paths for nine characters, plus side characters and Judy's partner finale
+- Mega Pizzaplex side mission
+- Stats, training, gifts, shop, phone, repeatable jobs, hospital and mansion
+
+Chapter 2 (Hell) is not built yet.
+
+## Where to edit
+
+| File | What's in it |
+| --- | --- |
+| `game/data.rpy` | Characters, requirements, items, missions |
+| `game/story.rpy` | Story events and finales |
+| `game/scenes.rpy` | Private scene slots |
+| `game/images.rpy` | Placeholder backgrounds |

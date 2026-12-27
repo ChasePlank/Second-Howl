@@ -1,0 +1,63 @@
+# Story events that fire on their own, plus finales
+
+label story_events:
+    if "p1" in flags and "outmatched" not in flags:
+        scene bg zootopia
+        "A charm carrier the size of a doorway steps out of an alley."
+        "You last about four seconds."
+        scene bg hospital
+        "You wake up in hospital with Judy in the chair beside you."
+        judy "He threw you like a sack of laundry. There's someone at the gym who can fix that."
+        $ set_flag("outmatched")
+        $ set_flag("gym_open")
+        $ where = "hospital"
+    if "p2" in flags and "underside" not in flags:
+        judy "The accomplice talked about a collector. The money runs through places I can't go in uniform."
+        "Your map now shows Finnick's van, a bar and Mr. Big's estate."
+        $ set_flag("underside")
+    if "p3" in flags and "city_open" not in flags:
+        bogo "Charms are turning up around public events. Concert hall, night market, City Hall. Go."
+        claw "Also a guard named Vanessa keeps calling from the Mega Pizzaplex. She sounds scared!"
+        $ set_flag("city_open")
+    if "diane" in flags and "carmelita" not in flags:
+        "A fox in a police jacket is waiting at the precinct."
+        "Carmelita" "I've followed these charms across three countries. Try to keep up."
+        $ set_flag("carmelita")
+        $ met.add("carmelita")
+    if "chase" in flags and day >= 2:
+        $ set_flag("nick_around")
+    if where == "pizzaplex" and "vanessa_brief" not in flags:
+        scene bg pizzaplex
+        "Vanessa" "You're the help? Good. Something is affecting the animatronics."
+        "Vanessa" "Freddy and Monty are stuck on low battery. They won't charge past a certain point."
+        "Vanessa" "Roxy and Chica are roaming all night, hunting for a mate. They aren't themselves."
+        "Vanessa" "Get to the control room after dark. If they catch you, you don't walk out."
+        $ set_flag("vanessa_brief")
+        $ met.add("vanessa")
+    while private_queue:
+        $ who = private_queue.pop(0)
+        $ renpy.call_in_new_context("private_" + who)
+    return
+
+label nick_leaves:
+    scene bg precinct
+    "Nick holds up the carrot pen and clicks it."
+    "Judy's own voice comes out, from a bad day long before you: 'I can't do this without you.'"
+    "Nick" "Funny. Looks like you can."
+    judy "You don't get to use that."
+    "Nick" "I got this badge because of you. Keep it."
+    "He drops it on Bogo's desk and walks out. He leaves town that night."
+    scene bg black
+    judy "He chose that. I'm choosing this. Partners, [player_name]? At work, and after."
+    "Partner jobs now pay more."
+    return
+
+label chapter_end:
+    scene bg warehouse
+    "The last charm turns warm. The warehouse door opens onto red light."
+    "Someone stumbles out, swearing."
+    "Blitzø" "Okay, who the fuck has been moving our stuff?"
+    "End of chapter 1. Chapter 2, Hell, is not built yet."
+    "You can keep playing in Zootopia."
+    $ set_flag("chapter1_done")
+    jump city

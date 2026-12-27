@@ -1,4 +1,4 @@
-# Second Howl - intro, tour and starter chase
+# Second Howl - age check, intro, tour and starter chase
 
 default persistent.locked = False
 default player_name = "Wolf"
@@ -61,6 +61,7 @@ label tour:
     judy "Gray spots aren't open to you yet. That changes as you get your feet under you."
     judy "This is the ZPD. Clawhauser's at the desk, and Chief Bogo hands out the work."
     judy "That's City Hall. Mayor Foxington doesn't see just anyone."
+    judy "That's the gym. You won't need it unless you pick fights."
     judy "My apartment's over there. We are not at that stage."
     judy "The old warehouse is boarded up. Nobody goes in."
     judy "What's your number, in case you get lost again?"
@@ -76,11 +77,11 @@ label chase_try:
     "The driver swerves into the market district."
     menu:
         "Cut through the alley":
-            $ won = stat_check("agility", 1)
+            $ won = stat_check("agility", 2)
         "Shove a cart into the road":
-            $ won = stat_check("strength", 1)
+            $ won = stat_check("strength", 2)
         "Watch where the car is heading":
-            $ won = stat_check("wits", 1)
+            $ won = stat_check("wits", 2)
 
     $ pass_time(1)
     if not won:
@@ -91,6 +92,7 @@ label chase_try:
     "It's a charm, warm to the touch, carved with a symbol neither of you knows."
     judy "Huh. That's not like anything I've seen."
     $ money += 60
-    judy "Consultant's fee. Sixty bucks. You earned it."
+    judy "Consultant's fee. Sixty bucks. Get yourself that phone."
+    $ set_flag("chase")
     $ met.update(["judy", "clawhauser"])
     jump city

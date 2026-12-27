@@ -1,4 +1,6 @@
-# Free roam: map, locations, phone and shop
+# Free roam: map, locations, phone, shop and missions
+
+default where = "zpd"
 
 screen hud():
     frame:
@@ -11,105 +13,173 @@ screen city_map():
     use hud
     frame:
         align (0.5, 0.5)
-        padding (40, 30)
+        padding (40, 20)
         vbox:
-            spacing 12
+            spacing 6
             text "Zootopia"
-            for key, name in PLACES:
-                # A locked place has no action, so Ren'Py shows it grayed out.
-                textbutton name action (Return(key) if key in unlocked else None)
-            null height 10
-            if "phone" in inventory:
-                textbutton "Phone" action ShowMenu("phone")
-            textbutton "Wait" action Return("wait")
+            hbox:
+                spacing 60
+                for column in (open_places()[0::2], open_places()[1::2]):
+                    vbox:
+                        spacing 4
+                        for key, name in column:
+                            # Locked places have no action, so they show grayed out.
+                            textbutton name action (Return(key) if place_open(key) else None)
+            hbox:
+                spacing 40
+                textbutton "Wait" action Return("wait")
+                if "phone" in inventory:
+                    textbutton "Phone" action Show("phone")
 
 screen phone():
-    tag menu
+    modal True
+    zorder 10
+    default tab = "contacts"
     frame:
         align (0.5, 0.5)
-        padding (40, 30)
+        xsize 900
+        ysize 600
+        padding (30, 20)
         vbox:
             spacing 10
-            text "Contacts"
-            for who in sorted(met):
-                text "%s: level %d of %d" % (NAMES[who], levels[who], MAX_LEVEL[who])
-                if levels[who] < MAX_LEVEL[who]:
-                    text "   Next: %d more point(s)" % (levels[who] - points[who]) size 18
-            text "Strength %d  Agility %d  Charm %d  Wits %d" % (stats["strength"], stats["agility"], stats["charm"], stats["wits"])
-            textbutton "Close" action Return()
+            hbox:
+                spacing 30
+                textbutton "Contacts" action SetScreenVariable("tab", "contacts")
+                textbutton "Missions" action SetScreenVariable("tab", "missions")
+                textbutton "Stats" action SetScreenVariable("tab", "stats")
+                textbutton "Close" action Hide("phone")
+            viewport:
+                mousewheel True
+                draggable True
+                scrollbars "vertical"
+                vbox:
+                    spacing 8
+                    if tab == "contacts":
+                        for who in sorted(met):
+                            if CHARS[who]["kind"] != "rival":
+                                text "%s: level %d of %d" % (CHARS[who]["name"], level(who), cap(who))
+                                text "Next: " + next_needs(who) size 18
+                        if level("judy") >= 7 and "partner" not in flags:
+                            text "Something's bothering Nick."
+                    elif tab == "missions":
+                        for key, m in MISSIONS.items():
+                            if m["major"] and mission_visible(key):
+                                text m["title"]
+                                text "Where: " + place_name(m["place"]) size 18
+                                if m["need"]:
+                                    text "Needs: " + ", ".join(describe(c) for c in m["need"]) size 18
+                    else:
+                        for s in STATS:
+                            text "%s: %d" % (s.title(), stats[s])
 
-screen shop():
+screen shop(where_sold):
+    modal True
     use hud
     frame:
         align (0.5, 0.5)
-        padding (40, 30)
+        xsize 900
+        ysize 600
+        padding (30, 20)
         vbox:
             spacing 8
-            text "Shop"
-            for key in ITEMS:
-                $ name, price, once, desc = ITEMS[key]
-                $ owned = once and key in inventory
-                textbutton ("%s - owned" % name if owned else "%s - $%d" % (name, price)):
-                    action (Function(buy, key) if not owned and money >= price else None)
-                text desc size 18
             textbutton "Leave" action Return()
+            viewport:
+                mousewheel True
+                draggable True
+                scrollbars "vertical"
+                vbox:
+                    spacing 6
+                    for key, item in ITEMS.items():
+                        # The mansion and other gated items stay hidden until available.
+                        if item["where"] == where_sold and all_met(item["need"]):
+                            if item["once"] and key in inventory:
+                                text "%s (owned)" % item["name"]
+                            else:
+                                textbutton "%s - $%d" % (item["name"], price(key)):
+                                    action (Function(buy, key) if can_buy(key) else None)
+                            text item["desc"] size 18
 
 label city:
+    call story_events
     scene bg zootopia
     call screen city_map
-    if _return == "wait":
+    $ where = _return
+    if where == "wait":
         $ pass_time(1)
-    elif _return == "zpd":
-        jump zpd
-    elif _return == "shop":
-        call screen shop
-    jump city
+        jump city
 
-label zpd:
-    scene bg precinct
-    menu:
-        "ZPD Precinct"
-        "Chat with Judy" if slot < 3:
-            judy "Settling in okay? Tell me how it's going."
-            $ add_points("judy")
-            $ pass_time(1)
-        "Chat with Clawhauser":
-            claw "Pull up a chair! I have so much to tell you."
-            $ add_points("clawhauser")
-            $ pass_time(1)
-        "Give Judy carrots" if inventory.get("carrots", 0) and slot < 3:
-            $ inventory["carrots"] -= 1
-            judy "For me? That's sweet."
-            $ add_points("judy", 2)
-        "Give Clawhauser donuts" if inventory.get("donuts", 0):
-            $ inventory["donuts"] -= 1
-            claw "You are my new favorite."
-            $ add_points("clawhauser", 2)
-        "Ask Chief Bogo for work":
-            call patrol
-        "Back to the map":
-            jump city
-    jump zpd
+label location:
+    call story_events
+    $ renpy.scene()
+    $ renpy.show("bg " + where)
+    $ pick = renpy.display_menu(location_choices(where))
+    $ verb, target = pick
 
-label patrol:
-    $ job = renpy.random.choice(["a parking sweep", "a lost kit", "a noise complaint"])
-    bogo "I've got [job]. Don't make me regret this."
-    menu:
-        "Take the careful route":
-            $ won = True
-            $ pay = 15
-        "Improvise (wits, pays more)":
-            $ chance = success_chance("wits", 2)
-            "Success chance: [chance]%%"
-            $ won = stat_check("wits", 2)
-            $ pay = 30
-        "Not now":
+    if verb == "back":
+        jump city
+    elif verb == "talk":
+        call talk(target)
+    elif verb == "gift":
+        $ give_gift(target)
+        $ speaker = CHARS[target]["name"]
+        "[speaker] is pleased."
+    elif verb == "mission":
+        call run_mission(target)
+    elif verb == "shop":
+        call screen shop(target)
+    elif verb == "train":
+        $ train(target)
+        "You put in the work."
+    elif verb == "hint":
+        $ hint = next_hint()
+        "Nyx" "[hint]"
+    elif verb == "door":
+        jump chapter_end
+    jump location
+
+label talk(who):
+    $ speaker = CHARS[who]["name"]
+    $ line = CHARS[who]["lines"][min(2, (level(who) - 1) * 3 // cap(who))]
+    $ renpy.say(speaker, line)
+    if can_talk(who):
+        $ spend_time_with(who)
+    return
+
+label run_mission(key):
+    $ m = MISSIONS[key]
+    $ intro = m["intro"]
+    if intro:
+        "[intro]"
+    $ step = 0
+    $ won = True
+    while won and step < len(m["steps"]):
+        $ prompt = m["steps"][step][0]
+        "[prompt]"
+        $ pick = renpy.display_menu(step_choices(key, step))
+        if pick == "quit":
             return
-    $ pass_time(1)
+        $ won = stat_check(*pick)
+        $ step += 1
+
+    # Dying on a deadly mission rewinds to before you started. Train and retry.
+    if not won and m["deadly"]:
+        scene bg black
+        "They catch you. You don't walk out."
+        "You're back at the entrance, as if the night never started."
+        return
+
+    $ finish_mission(key, won)
     if won:
-        $ money += pay
-        "Job done. You earned $[pay]."
-        $ add_points("bogo")
+        $ win = m["win"] or "Job done."
+        "[win]"
+        $ pay_text = "You earned $%d." % mission_pay(key)
+        "[pay_text]"
+        if key == "confront":
+            call nick_leaves
+    elif m["risk"]:
+        "Everything goes black."
+        "You wake up in a hospital bed the next morning. No pay, but you can try again."
+        $ where = "hospital"
     else:
-        "It goes sideways. No pay this time."
+        "It goes sideways. No pay this time, but you can try again."
     return
