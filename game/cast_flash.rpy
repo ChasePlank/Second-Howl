@@ -1,6 +1,6 @@
 # Flash. All adults; nothing sexual is shown or described here.
 
-define say_flash = speaker("flash", "Flash")
+define say_flash = slow_speaker("flash", "Flash")
 
 label scene_flash_2:
     scene bg dmv

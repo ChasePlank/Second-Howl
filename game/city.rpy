@@ -143,7 +143,7 @@ label location:
 
 label talk(who):
     $ npc = CHARS[who]["kind"] == "npc"
-    $ voice = say_priscilla if who == "priscilla" else speaker(who, CHARS[who]["name"])
+    $ voice = {"flash": say_flash, "priscilla": say_priscilla}.get(who) or speaker(who, CHARS[who]["name"])
     if npc:
         $ line = renpy.random.choice(CHARS[who]["lines"])
     else:

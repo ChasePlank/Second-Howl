@@ -58,3 +58,11 @@ init -1 python:
 
     def speaker(key, name):
         return Character(name, callback=partial(focus, key))
+
+    # Slow talkers (the sloths): every word is its own bubble and needs a click.
+    def slow_speaker(key, name):
+        def say(what, **kwargs):
+            voice = speaker(key, name)
+            for word in what.split():
+                renpy.say(voice, word, **kwargs)
+        return say
