@@ -205,37 +205,37 @@ label mansion_area_chica:
 label mansion_first_willow:
     scene bg mansion
     $ stage("willow", "player")
-    say_willow "No alarms. No squeaky carts. I don't trust it yet."
+    say_willow "Oh, it's beautiful! It only needs some plants and a lot of blankets."
     $ clear_stage()
     return
 
 label mansion_room_willow:
     scene bg bedroom
     $ stage("willow", "player")
-    say_willow "Blackout curtains. You know I sleep days."
-    say_willow "That's the kindest thing anyone's built me."
+    say_willow "Blackout curtains, so I can sleep after night shifts."
+    say_willow "You thought about my whole day. Come here, you."
     $ clear_stage()
     return
 
 label mansion_area_willow:
     scene bg infirmary
     $ stage("willow", "player")
-    say_willow "A proper bed, stocked shelves and a good lamp."
-    say_willow "You're not allowed to need it often."
+    say_willow "My very own sick bay! I'm labelling every drawer."
+    say_willow "You still have to promise not to need it much."
     $ clear_stage()
     return
 
 label mansion_first_nyx:
     scene bg mansion
     $ stage("nyx", "player")
-    nyx "Thick walls, two exits. You can tell secrets in a house like this."
+    nyx "Not bad. I'll be rearranging it, naturally."
     $ clear_stage()
     return
 
 label mansion_room_nyx:
     scene bg bedroom
     $ stage("nyx", "player")
-    nyx "A door that locks and a window facing the street. You've been paying attention."
+    nyx "The biggest window and a door that locks. You're learning what I like."
     $ clear_stage()
     return
 
@@ -243,6 +243,6 @@ label mansion_area_nyx:
     scene bg lounge
     $ stage("nyx", "player")
     nyx "My own bar, and one stool."
-    nyx "That's yours. Nobody else drinks here unless you say."
+    nyx "That one is yours. Sit, darling. I pour, you tell me about your day."
     $ clear_stage()
     return

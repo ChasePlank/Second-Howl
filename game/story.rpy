@@ -39,6 +39,11 @@ label story_events:
         vanessa "Get to the control room after dark. If they catch you, you don't walk out."
         $ set_flag("vanessa_brief")
         $ met.add("vanessa")
+    if where == "bar" and "nyx_intro" not in flags and "nyx" in present("bar"):
+        $ seen_scenes.append(("nyx_intro", "Nyx: first meeting"))
+        call nyx_intro
+        $ set_flag("nyx_intro")
+        $ met.add("nyx")
     $ clear_stage()
     while scene_queue:
         $ who_up, level_up = scene_queue.pop(0)

@@ -96,10 +96,10 @@ init -2 python:
             "No touching unless you're buying.", "Fresh stock in back. Don't sniff it.",
             "Exact change is a love language."]),
         "willow": C("Nurse Willow", "main", "hospital", (3,), "gym_open", "coffee", [
-            "You again? Sit down.", "I keep a bed warm for you. That isn't a compliment.",
-            "Be careful out there. I mean it."]),
+            "Oh, hello! Let me see that scrape.", "I saved you the comfy chair.",
+            "Come home safe. I mean it, sweetheart."]),
         "nyx": C("Nyx", "main", "bar", LATE, "underside", "cherries", [
-            "Drinks are cheap. Talk isn't.", "You listen. That's rare.", "Your usual, and a whisper."]),
+            "Sit. I'll decide what you're drinking.", "Missed me? Don't answer, I can tell.", "There's my wolf. Come here."]),
         "freddy": C("Freddy", "side", "pizzaplex", ALL, "pizzaplex", None, [
             "Welcome, superstar!", "I am glad you are looking out for us.", "You will always have a place here."]),
         "monty": C("Monty", "side", "pizzaplex", LATE, "pizzaplex", None, [

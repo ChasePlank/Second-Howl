@@ -22,3 +22,22 @@ label win_shipment:
     say_mrbig "It is in bad shape. When you want rooms fixed, come to me. For a price."
     "Your map now shows the mansion."
     return
+
+# The first time the player sees Nyx at the bar
+label nyx_intro:
+    scene bg bar
+    $ stage("nyx", "player")
+    "A patron leans over the counter, grinning at the panther pouring drinks."
+    "\"Come on, gorgeous. One smile. What time do you get off?\""
+    nyx "No. Your drink's there. Enjoy it from your own side of the bar."
+    "He catches her wrist. \"Don't be like that.\""
+    "He is suddenly flat on the counter with his arm behind his back."
+    nyx "I said no. I don't say things twice for free."
+    "She marches him to the door by the scruff and puts him on the pavement."
+    nyx "Come back when you've learned to hear it."
+    "She straightens a glass, then notices you."
+    nyx "And you? Are you going to be trouble, or are you going to sit down?"
+    me "Sit down."
+    nyx "Good answer. I'm Nyx. I'll choose your drink."
+    $ clear_stage()
+    return

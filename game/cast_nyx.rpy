@@ -1,36 +1,40 @@
-# Nyx. All adults; nothing sexual is shown or described here.
+# Nyx: confident, proud, flirts first and takes the lead. All adults; nothing sexual is shown.
 
 label scene_nyx_2:
     scene bg bar
     $ stage("nyx", "player")
-    nyx "People talk to whoever's wiping the glass. I wipe a lot of glasses."
-    me "Heard anything about me?"
-    nyx "That you ask questions like someone with no past. Careful with that."
+    nyx "You came back. I told myself you would. I'm usually right."
+    me "Lucky guess?"
+    nyx "Darling, I don't guess. Sit where I can look at you."
     $ clear_stage()
     return
 
 label scene_nyx_3:
     scene bg bar
     $ stage("nyx", "player")
-    nyx "You want a rumor or a drink? The good ones come with both."
+    nyx "You want a rumor or a drink? Trick question. I've already chosen both."
     "She slides you a glass you didn't order. It's exactly what you wanted."
+    nyx "Say thank you."
+    me "Thank you."
+    nyx "Mm. Manners. We'll get along."
     $ clear_stage()
     return
 
 label scene_nyx_4:
     scene bg bar
     $ stage("nyx", "player")
-    nyx "I never repeat who told me. That goes for you too."
-    me "And what do you never tell anyone?"
-    nyx "Buy me a jar of the good cherries and ask again."
+    nyx "Walk me home after closing."
+    me "Are you asking?"
+    nyx "I'm telling you what you'd like to do. Am I wrong?"
+    "She isn't."
     $ clear_stage()
     return
 
 label scene_nyx_5:
     scene bg bar
     $ stage("nyx", "player")
-    nyx "Corner seat's yours. It sees both doors."
-    nyx "I used to sit there myself, watching for someone who didn't come back."
+    nyx "Corner seat's yours. I threw someone out of it for you."
+    nyx "Don't argue. I like looking after what I've picked out."
     $ clear_stage()
     return
 
@@ -38,44 +42,45 @@ label scene_nyx_7:
     scene bg bar
     $ stage("nyx", "player")
     "The last customer is gone. She turns the sign and comes around the counter."
-    nyx "I've had a bar between us all this time. It was convenient."
-    "Her tail loops around your ankle as she kisses you."
-    nyx "Don't look so pleased. ...Fine. A little pleased."
+    nyx "I've been patient with you. I'm finished being patient."
+    "She lifts your chin with one claw, waits just long enough for you to lean in, and kisses you."
+    nyx "You may breathe now."
     $ clear_stage()
     return
 
 label scene_nyx_8:
     scene bg bar
     $ stage("nyx", "player")
-    nyx "I trade in secrets, so here's one for free."
-    nyx "I listen for your step on the stairs. Every night."
-    me "What do I get charged for that one?"
-    nyx "Stay until closing. Then we're even."
+    nyx "Here's a secret, free of charge. I listen for your step on the stairs."
+    nyx "You'll keep that to yourself, won't you, wolf?"
+    me "Of course."
+    nyx "Good. Now stay until closing. I'm not done with you."
     $ clear_stage()
     return
 
 label scene_nyx_10:
     scene bg bar
     $ stage("nyx", "player")
-    nyx "Everyone in this city has told me something they love. I just nod."
-    nyx "I wasn't going to hand mine to anyone."
-    nyx "It's you. I love you. Say it back where only I can hear."
-    "You lean close and tell her."
-    nyx "There. That one I'm keeping."
+    nyx "I run this room. I decide who drinks, who talks and who leaves."
+    nyx "And I've decided on you. You stay."
+    nyx "I love you. Now say it, and look at me while you do."
+    me "I love you, Nyx."
+    "For once it takes her a moment to answer."
+    nyx "...Yes. That's the one I'm keeping."
     $ clear_stage()
     return
 
 label date_nyx(pick):
     if pick == "movies":
-        nyx "Old mysteries. I'll whisper who did it, and I'll be right."
+        nyx "Sit close. I'll tell you who did it when I feel like it."
     elif pick == "restaurant":
-        nyx "Someone else is pouring tonight. I'm judging them."
+        nyx "I've already ordered for us. You'll love it."
     elif pick == "park":
-        nyx "Daylight hates me, but the company helps."
+        nyx "Carry the basket, darling. You look good doing it."
     elif pick == "icecream":
-        nyx "Black cherry. Don't act surprised."
+        nyx "Black cherry for me. You'll try it too."
     elif pick == "stroll":
-        nyx "Every doorway has a story. Keep walking and I'll tell you three."
+        nyx "Take my arm. Now walk at my pace."
     elif pick == "arcade":
-        nyx "Lights and noise. Nobody can eavesdrop. I like it more than I expected."
+        nyx "I intend to beat you at every machine. You may watch me do it."
     return
