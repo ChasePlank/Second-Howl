@@ -1,0 +1,96 @@
+# Second Howl - intro, tour and starter chase
+
+default persistent.locked = False
+default player_name = "Wolf"
+
+define me = Character("[player_name]")
+define judy = Character("Judy")
+define claw = Character("Clawhauser")
+define bogo = Character("Chief Bogo")
+
+label splashscreen:
+    if persistent.locked:
+        $ renpy.quit()
+    return
+
+label start:
+    scene bg black
+    "This game is for adults only (18+). Everyone in it who can be romanced is an adult."
+    "It is a free, unofficial fan game."
+
+label age_gate:
+    menu:
+        "Are you 18 or older?"
+        "Yes":
+            pass
+        "No":
+            menu:
+                "Are you sure? Answering no will lock the game."
+                "I am under 18":
+                    $ persistent.locked = True
+                    $ renpy.save_persistent()
+                    $ renpy.quit()
+                "Go back":
+                    jump age_gate
+
+    $ player_name = renpy.input("What's your name?", default="Wolf", length=16).strip() or "Wolf"
+    $ player_name = player_name.replace("[", "[[").replace("{", "{{")
+
+label intro:
+    scene bg street_old
+    "Headlights. A horn. A very large truck with no intention of stopping."
+    scene bg black
+    "..."
+
+    scene bg zootopia
+    "You wake up on a sidewalk. Animals in work clothes step around you."
+    "You have paws. A tail. A wolf's nose. You can't remember what you had before."
+    "You wander until a big building with a badge over the door looks like it might help."
+
+    scene bg precinct
+    claw "Hi there! Welcome to the ZPD! Ooh, you look like you've had a day."
+    me "I don't know where I am. Or... much of anything."
+    claw "Oh, you poor thing. Okay. Do you have a name?"
+    me "[player_name]. That's the one thing I've got."
+    judy "Clawhauser? Everything all right?"
+    claw "Judy! [player_name] here is really lost."
+    judy "Then let's start with where you are. Come on, I'll show you around."
+
+label tour:
+    "Judy hands you a folded city map."
+    judy "Gray spots aren't open to you yet. That changes as you get your feet under you."
+    judy "This is the ZPD. Clawhauser's at the desk, and Chief Bogo hands out the work."
+    judy "That's City Hall. Mayor Foxington doesn't see just anyone."
+    judy "My apartment's over there. We are not at that stage."
+    judy "The old warehouse is boarded up. Nobody goes in."
+    judy "What's your number, in case you get lost again?"
+    me "I don't think I own a phone."
+    judy "We'll have to fix that. The shop sells them."
+
+label chase:
+    scene bg zootopia
+    "An engine screams. A car tears past, close enough to ruffle your fur."
+    judy "Hey! Stop! [player_name], stay with me!"
+
+label chase_try:
+    "The driver swerves into the market district."
+    menu:
+        "Cut through the alley"(req="agility"):
+            $ won = stat_check("agility", 1)
+        "Shove a cart into the road"(req="strength"):
+            $ won = stat_check("strength", 1)
+        "Watch where the car is heading"(req="wits"):
+            $ won = stat_check("wits", 1)
+
+    $ pass_time(1)
+    if not won:
+        judy "Lost them! Wait, there, they're stuck in traffic. Go again!"
+        jump chase_try
+
+    "The car jolts to a stop. The driver bolts, and something small clatters to the pavement."
+    "It's a charm, warm to the touch, carved with a symbol neither of you knows."
+    judy "Huh. That's not like anything I've seen."
+    $ money += 60
+    judy "Consultant's fee. Sixty bucks. You earned it."
+    $ met.update(["judy", "clawhauser"])
+    jump city
