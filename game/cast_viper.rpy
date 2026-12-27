@@ -25,7 +25,7 @@ label scene_viper_4:
     $ stage("viper", "player")
     say_viper "Did you know I was born without fangs?"
     me "I didn't."
-    say_viper "My daddy thought I couldn't protect anybody. So I learned to dance."
+    say_viper "My daddy thought I couldn't protect anybody. But I loved ribbon dancing, and one night that was enough."
     say_viper "Turns out nobody expects the ribbon."
     $ clear_stage()
     return
