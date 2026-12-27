@@ -142,9 +142,7 @@ init python:
 
     def price(key):
         base = ITEMS[key]["price"]
-        if ITEMS[key]["where"] != "shop" or key == "phone":
-            return base
-        return base * (100 - 5 * (level("rita") - 1)) // 100
+        return base
 
     def can_buy(key):
         item = ITEMS[key]

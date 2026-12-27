@@ -201,3 +201,48 @@ label mansion_area_chica:
     say_chica "Two ovens! TWO! We're making you dinner first."
     $ clear_stage()
     return
+
+label mansion_first_willow:
+    scene bg mansion
+    $ stage("willow", "player")
+    say_willow "No alarms. No squeaky carts. I don't trust it yet."
+    $ clear_stage()
+    return
+
+label mansion_room_willow:
+    scene bg bedroom
+    $ stage("willow", "player")
+    say_willow "Blackout curtains. You know I sleep days."
+    say_willow "That's the kindest thing anyone's built me."
+    $ clear_stage()
+    return
+
+label mansion_area_willow:
+    scene bg infirmary
+    $ stage("willow", "player")
+    say_willow "A proper bed, stocked shelves and a good lamp."
+    say_willow "You're not allowed to need it often."
+    $ clear_stage()
+    return
+
+label mansion_first_nyx:
+    scene bg mansion
+    $ stage("nyx", "player")
+    nyx "Thick walls, two exits. You can tell secrets in a house like this."
+    $ clear_stage()
+    return
+
+label mansion_room_nyx:
+    scene bg bedroom
+    $ stage("nyx", "player")
+    nyx "A door that locks and a window facing the street. You've been paying attention."
+    $ clear_stage()
+    return
+
+label mansion_area_nyx:
+    scene bg lounge
+    $ stage("nyx", "player")
+    nyx "My own bar, and one stool."
+    nyx "That's yours. Nobody else drinks here unless you say."
+    $ clear_stage()
+    return

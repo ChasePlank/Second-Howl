@@ -92,13 +92,13 @@ init -2 python:
             "What are you lookin' at?", "Cash first. Questions never.", "You're alright. Tell nobody."]),
         "mrbig": C("Mr. Big", "side", "estate", LATE, "underside", None, [
             "You come to my house. Be respectful.", "You did right by me.", "You are practically family."]),
-        "rita": C("Rita", "side", "shop", DAY, "chase", "donuts", [
-            "No touching unless you're buying.", "Regulars get a little something off.",
-            "For you? Family price."]),
-        "willow": C("Nurse Willow", "side", "hospital", (3,), "gym_open", "coffee", [
+        "rita": C("Rita", "npc", "shop", DAY, "chase", "donuts", [
+            "No touching unless you're buying.", "Fresh stock in back. Don't sniff it.",
+            "Exact change is a love language."]),
+        "willow": C("Nurse Willow", "main", "hospital", (3,), "gym_open", "coffee", [
             "You again? Sit down.", "I keep a bed warm for you. That isn't a compliment.",
             "Be careful out there. I mean it."]),
-        "nyx": C("Nyx", "side", "bar", LATE, "underside", None, [
+        "nyx": C("Nyx", "main", "bar", LATE, "underside", "cherries", [
             "Drinks are cheap. Talk isn't.", "You listen. That's rare.", "Your usual, and a whisper."]),
         "freddy": C("Freddy", "side", "pizzaplex", ALL, "pizzaplex", None, [
             "Welcome, superstar!", "I am glad you are looking out for us.", "You will always have a place here."]),
@@ -123,6 +123,8 @@ init -2 python:
         "carmelita": {4: [("stat", "wits", 5)], 8: [("stat", "agility", 7)]},
         "roxy": {3: [("stat", "charm", 3)], 7: [("stat", "agility", 6)]},
         "chica": {3: [("item", "phone")], 6: [("stat", "charm", 4)]},
+        "willow": {4: [("stat", "wits", 4)], 8: [("stat", "strength", 6)]},
+        "nyx": {3: [("stat", "charm", 3)], 7: [("stat", "wits", 6)]},
     }
 
     # Judy's apartment opens at this level.
@@ -137,6 +139,7 @@ init -2 python:
     ITEMS = {
         "phone": I("Phone", 50, True, "Tracks who you've met, their level and what they need."),
         "carrots": I("Carrot bundle", 10, False, "Fresh from the market."),
+        "cherries": I("Jar of cherries", 15, False, "The dark, expensive kind.", need=[("flag", "underside")]),
         "donuts": I("Box of donuts", 12, False, "Sprinkled. Extremely sprinkled."),
         "coffee": I("Good coffee", 8, False, "For anyone working late."),
         "dumplings": I("Dumplings", 14, False, "Warm, plain and filling.", need=[("flag", "gym_open")]),
@@ -146,8 +149,8 @@ init -2 python:
         "book": I("Hardback book", 22, False, "Something thoughtful.", need=[("flag", "city_open")]),
         "grooming": I("Grooming kit", 24, False, "Only the best brushes.", need=[("flag", "pizzaplex")]),
         "pizza": I("Party pizza", 18, False, "Extra everything.", need=[("flag", "pizzaplex")]),
-        "outfit": I("Sharp outfit", 120, True, "Charm +1.", need=[("level", "rita", 2)], stat="charm"),
-        "suit": I("Tailored suit", 350, True, "Charm +1.", need=[("level", "rita", 4)], stat="charm"),
+        "outfit": I("Sharp outfit", 120, True, "Charm +1.", need=[("flag", "gym_open")], stat="charm"),
+        "suit": I("Tailored suit", 350, True, "Charm +1.", need=[("flag", "city_open")], stat="charm"),
         "grapple": I("Grapple line", 200, True, "Agility +1.", where="van", stat="agility"),
         "earpiece": I("Scanner earpiece", 220, True, "Wits +1.", where="van", stat="wits"),
     }
@@ -251,7 +254,8 @@ init -2 python:
     }
     # A favorite date is worth one extra point.
     FAVORITES = {"judy": "stroll", "tigress": "park", "viper": "icecream", "gazelle": "restaurant",
-                 "kitty": "stroll", "diane": "restaurant", "carmelita": "movies", "roxy": "arcade", "chica": "icecream"}
+                 "kitty": "stroll", "diane": "restaurant", "carmelita": "movies", "roxy": "arcade", "chica": "icecream",
+                 "willow": "park", "nyx": "movies"}
 
     HINTS = [
         ("p1", "'Somebody pays well for odd jewelry. Start with whoever drove that car.'"),
@@ -273,7 +277,7 @@ init -2 python:
                      "judy_tour": "side", "judy_backup": "side", "judy_pickup": "side", "judy_team": "side"}
 
     # Mansion rooms, bought through Mr. Big. They go in ITEMS so the shop screen can sell them.
-    MOVERS = ["judy", "tigress", "viper", "gazelle", "kitty", "diane", "carmelita", "roxy", "chica"]
+    MOVERS = ["judy", "tigress", "viper", "gazelle", "kitty", "diane", "carmelita", "roxy", "chica", "willow", "nyx"]
     for who in MOVERS:
         ITEMS["bed_" + who] = I("%s's room" % CHARS[who]["name"], 300, True, "A room of her own.",
                                 where="rooms", need=[("level", who, 10)])
@@ -285,6 +289,8 @@ init -2 python:
         "studio": ("Music studio", 900, ("flag", "concert"), ["gazelle", "roxy"]),
         "study": ("Study", 800, ("flag", "diane"), ["diane", "carmelita"]),
         "rooftop": ("Rooftop lookout", 700, ("flag", "kitty"), ["kitty"]),
+        "infirmary": ("Sick bay", 700, ("flag", "gym_open"), ["willow"]),
+        "lounge": ("Home bar", 800, ("flag", "underside"), ["nyx"]),
     }
     for key, (name, cost, need, owners) in AREAS.items():
         ITEMS[key] = I(name, cost, True, "An upgrade for the mansion.", where="rooms", need=[need])

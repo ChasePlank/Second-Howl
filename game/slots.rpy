@@ -98,3 +98,23 @@ label scene_chica_9:
     $ slot_art("chica", 9, "bedroom")
     "[[Private slot: Chica, level 9]"
     return
+
+label scene_willow_6:
+    $ slot_art("willow", 6, "hotel")
+    "[[Private slot: Nurse Willow, level 6]"
+    return
+
+label scene_willow_9:
+    $ slot_art("willow", 9, "bedroom")
+    "[[Private slot: Nurse Willow, level 9]"
+    return
+
+label scene_nyx_6:
+    $ slot_art("nyx", 6, "hotel")
+    "[[Private slot: Nyx, level 6]"
+    return
+
+label scene_nyx_9:
+    $ slot_art("nyx", 9, "bedroom")
+    "[[Private slot: Nyx, level 9]"
+    return
