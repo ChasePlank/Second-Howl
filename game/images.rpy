@@ -28,6 +28,12 @@ init python:
         ("park", "#3a6a3a"),
         ("icecream", "#7a5a6a"),
         ("arcade", "#1a1a5a"),
+        ("garden", "#3f6b35"),
+        ("training", "#5a3a30"),
+        ("kitchen", "#7a6a48"),
+        ("studio", "#2f2f55"),
+        ("study", "#4a3a2a"),
+        ("rooftop", "#20304a"),
     ]:
         path = "images/bg/%s.png" % name
         renpy.image("bg " + name, path if renpy.loadable(path) else Solid(color))

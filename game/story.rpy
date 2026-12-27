@@ -44,11 +44,13 @@ label story_events:
         $ who_up, level_up = scene_queue.pop(0)
         $ scene_label = "scene_%s_%d" % (who_up, level_up)
         if renpy.has_label(scene_label):
-            $ renpy.call_in_new_context(scene_label)
+            $ seen_scenes.append((scene_label, "%s, level %d" % (CHARS[who_up]["name"], level_up)))
+            call expression scene_label
         # Reactions that follow a scene, such as Nick noticing.
         $ after_label = "after_%s_%d" % (who_up, level_up)
         if renpy.has_label(after_label):
-            $ renpy.call_in_new_context(after_label)
+            $ seen_scenes.append((after_label, "%s, level %d: Nick" % (CHARS[who_up]["name"], level_up)))
+            call expression after_label
     return
 
 label nick_leaves:

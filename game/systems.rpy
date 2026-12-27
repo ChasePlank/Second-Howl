@@ -12,6 +12,9 @@ default flags = set()
 default talked = {}
 default gifted = {}
 default dated = {}
+default known = set()
+default seen_scenes = []
+default groups_done = set()
 default scene_queue = []
 
 init python:
@@ -114,6 +117,7 @@ init python:
     def give_gift(who):
         store.inventory[CHARS[who]["gift"]] -= 1
         store.gifted[who] = store.day
+        store.known.add((who, "gift"))
         add_points(who, 2)
 
     def can_date(who):
@@ -131,6 +135,8 @@ init python:
     def go_on_date(who, key):
         store.money -= DATES[key][1]
         store.dated[who] = store.day
+        if FAVORITES.get(who) == key:
+            store.known.add((who, "date"))
         add_points(who, 3 if FAVORITES.get(who) == key else 2)
         pass_time(1)
 
@@ -154,8 +160,6 @@ init python:
         store.inventory[key] = store.inventory.get(key, 0) + 1
         if item["stat"]:
             raise_stat(item["stat"])
-        if key == "mansion_deed":
-            set_flag("mansion")
         renpy.notify("Bought: " + item["name"])
 
     def raise_stat(name):
@@ -208,18 +212,26 @@ init python:
                 store.slot = 0
             set_flag("gym_open")
 
+    def lives_at_mansion(who):
+        return "mansion" in store.flags and CHARS[who]["kind"] == "main" and level(who) >= cap(who)
+
     def present(place):
         out = []
         for who, c in CHARS.items():
-            home = c["place"]
             if who == "nick" and "partner" in store.flags:
                 continue
-            if "mansion" in store.flags and c["kind"] == "main" and store.slot in LATE:
-                if level(who) >= cap(who):
-                    home = "mansion"
-            if home == place and c["flag"] in store.flags and (store.slot in c["slots"] or home == "mansion"):
+            if c["flag"] not in store.flags:
+                continue
+            # Maxed mains keep their jobs, and are at the mansion the rest of the time.
+            if store.slot in c["slots"]:
+                home = c["place"]
+            elif lives_at_mansion(who):
+                home = "mansion"
+            else:
+                continue
+            if home == place:
                 out.append(who)
-        if place == "apartment" and store.slot in LATE and "judy" not in present("mansion"):
+        if place == "apartment" and store.slot == 3 and not lives_at_mansion("judy"):
             out.append("judy")
         return out
 
@@ -252,13 +264,23 @@ init python:
                 out.append(("Give %s: %s" % (name, ITEMS[CHARS[who]["gift"]]["name"]), ("gift", who)))
         for key, m in MISSIONS.items():
             if m["place"] == place and mission_visible(key):
-                mark = "[[Major] " if m["major"] else ""
+                kind = mission_mark(key)
+                mark = "{color=%s}!{/color} " % MARK_COLORS[kind] if kind else ""
                 if all_met(m["need"]):
                     out.append(("%s%s ($%d)" % (mark, m["title"], mission_pay(key)), ("mission", key)))
                 else:
                     needs = ", ".join(describe(c) for c in m["need"] if not met_need(c))
                     # A value of None shows as a caption that can't be picked.
                     out.append(("%s%s - needs %s" % (mark, m["title"], needs), None))
+        for key, g in GROUPS.items():
+            if g["place"] == place and group_visible(key):
+                if group_ready(key):
+                    out.append(("{color=%s}Group:{/color} %s" % (MARK_COLORS["other"], g["title"]), ("group", key)))
+                else:
+                    needs = ", ".join("%s level %d" % (CHARS[w]["name"], n) for w, n in g["need"] if level(w) < n)
+                    out.append(("Group: %s - needs %s" % (g["title"], needs), None))
+        if place == "estate" and "mansion" in store.flags:
+            out.append(("Talk renovations with Mr. Big", ("shop", "rooms")))
         extra = {
             "shop": [("Browse the shop", ("shop", "shop"))],
             "van": [("See what's in the back", ("shop", "van"))],

@@ -150,7 +150,6 @@ init -2 python:
         "suit": I("Tailored suit", 350, True, "Charm +1.", need=[("level", "rita", 4)], stat="charm"),
         "grapple": I("Grapple line", 200, True, "Agility +1.", where="van", stat="agility"),
         "earpiece": I("Scanner earpiece", 220, True, "Wits +1.", where="van", stat="wits"),
-        "mansion_deed": I("Mansion deed", 1500, True, "A house of your own.", need=[("flag", "p4")]),
     }
 
     def M(title, place, pay, steps, need=(), after=(), major=False, blocks=1, sets=(),
@@ -176,7 +175,7 @@ init -2 python:
         "shipment": M("Mr. Big's stolen shipment", "estate", 150, [
             ("Flash offers to drive.", [("Call out the turns", "wits", 3), ("Lean into the corners", "agility", 2)]),
             ("The thieves bail at the docks.", [("Cut them off", "agility", 3), ("Hold the gate", "strength", 4)])],
-            need=[("stat", "agility", 2)], after=["underside"], major=True, sets=["p3"], risk=True, blocks=2,
+            need=[("stat", "agility", 2)], after=["underside"], major=True, sets=["p3", "mansion"], risk=True, blocks=2,
             intro="Mr. Big wants his shipment back. He has arranged a driver.",
             win="Flash hits top speed and beams about it very slowly. The crates hold more charms."),
         "pizza_case": M("Survive the night at the Pizzaplex", "pizzaplex", 200, [
@@ -205,14 +204,13 @@ init -2 python:
             ("Carmelita is pinned down.", [("Draw fire away", "agility", 4), ("Lift the shutter", "strength", 5)])],
             after=["carmelita"], major=True, sets=["p4"], risk=True, blocks=2,
             intro="A charm is on display tonight. Someone powerful wants it.",
-            win="You save Carmelita, but the thief escapes. She wore diamonds."),
-        "raid": M("Raid on Diamond Temptation", "zpd", 400, [
+            win="You save Carmelita, but the thief escapes, leaving a tuft of white wool behind."),
+        "raid": M("Raid on Bellwether", "zpd", 400, [
             ("Her guards hold the stairs.", [("Break through", "strength", 5), ("Go over them", "agility", 5)]),
             ("She offers you a deal.", [("Turn her down", "charm", 5)]),
             ("The charms are in a puzzle vault.", [("Solve the lock", "wits", 5)])],
             need=[("allies", 3, 3)], after=["p4"], major=True, sets=["p5"], risk=True, blocks=2,
-            intro="You know who the collector is. Bring friends.",
-            win="Diamond Temptation is arrested. The charms tug, all together, toward the old warehouse."),
+            win="Bellwether goes back in cuffs. The charms tug, all together, toward the old warehouse."),
         "confront": M("Something's bothering Nick", "zpd", 250, [
             ("Nick picks a fight in the middle of a stakeout.", [("Keep your eyes on the job", None, 0)]),
             ("The suspect bolts while he's talking.", [("Cover Judy", None, 0)])],
@@ -263,5 +261,43 @@ init -2 python:
         ("kitty", "'Things vanish at the night market after dark.'"),
         ("diane", "'The top office listens to people with two good stories.'"),
         ("p4", "'Old things behind glass. Not for long.'"),
-        ("p5", "'Diamonds don't climb stairs alone. Neither should you.'"),
+        ("p5", "'Little lamb, big plans. Don't climb her stairs alone.'"),
     ]
+
+    # Map marker colors.
+    MARK_COLORS = {"main": "#ffd34d", "unlock": "#6ee06e", "side": "#6ab8ff", "other": "#d68cff"}
+    MARK_NAMES = [("main", "Main story"), ("unlock", "Unlock"), ("side", "Side mission"), ("other", "Group or mansion scene")]
+    MISSION_MARKS = {"getaway": "main", "shipment": "main", "raid": "main",
+                     "rematch": "unlock", "concert": "unlock", "heist": "unlock", "mayor": "unlock",
+                     "exhibit": "unlock", "pizza_case": "unlock", "confront": "side",
+                     "judy_tour": "side", "judy_backup": "side", "judy_pickup": "side", "judy_team": "side"}
+
+    # Mansion rooms, bought through Mr. Big. They go in ITEMS so the shop screen can sell them.
+    MOVERS = ["judy", "tigress", "viper", "gazelle", "kitty", "diane", "carmelita", "roxy", "chica"]
+    for who in MOVERS:
+        ITEMS["bed_" + who] = I("%s's room" % CHARS[who]["name"], 300, True, "A room of her own.",
+                                where="rooms", need=[("level", who, 10)])
+    # key: (name, cost, what is needed first, who gets a scene there)
+    AREAS = {
+        "training": ("Training room", 900, ("flag", "p4"), ["tigress", "viper"]),
+        "kitchen": ("Big kitchen", 700, ("flag", "pizzaplex"), ["chica"]),
+        "garden": ("Garden", 600, ("flag", "city_open"), ["judy"]),
+        "studio": ("Music studio", 900, ("flag", "concert"), ["gazelle", "roxy"]),
+        "study": ("Study", 800, ("flag", "diane"), ["diane", "carmelita"]),
+        "rooftop": ("Rooftop lookout", 700, ("flag", "kitty"), ["kitty"]),
+    }
+    for key, (name, cost, need, owners) in AREAS.items():
+        ITEMS[key] = I(name, cost, True, "An upgrade for the mansion.", where="rooms", need=[need])
+    AREA_OF = dict((w, k) for k, a in AREAS.items() for w in a[3])
+
+    # Group scenes: once each, everyone needs the level shown, and everyone gets closer.
+    def G(title, place, slots, need):
+        return {"title": title, "place": place, "slots": slots, "need": need}
+
+    GROUPS = {
+        "spar": G("Tigress and Viper spar", "gym", DAY, [("tigress", 3), ("viper", 3)]),
+        "encore": G("Judy meets the pop star", "concert", (2,), [("judy", 3), ("gazelle", 3)]),
+        "sloths": G("Flash and Priscilla on break", "dmv", (0, 1), [("flash", 2), ("priscilla", 1)]),
+        "potluck": G("Precinct potluck", "zpd", DAY, [("judy", 3), ("clawhauser", 3), ("bogo", 3)]),
+        "band": G("Pizzaplex band night", "pizzaplex", LATE, [("roxy", 3), ("chica", 3), ("freddy", 2), ("monty", 2)]),
+    }

@@ -6,30 +6,82 @@ screen hud():
     frame:
         align (1.0, 0.0)
         vbox:
-            text "Day [day], [SLOTS[slot]]"
+            text "Day %d, %s" % (day, SLOTS[slot])
             text "$[money]"
 
+screen who_icon(who):
+    button:
+        xysize (44, 44)
+        padding (0, 0)
+        action Show("contact", who=who)
+        add icon_for(who)
+
 screen city_map():
-    use hud
     frame:
-        align (0.5, 0.5)
-        padding (40, 20)
+        align (0.5, 0.3)
+        padding (24, 10)
         vbox:
-            spacing 6
-            text "Zootopia"
+            spacing 8
             hbox:
-                spacing 60
-                for column in (open_places()[0::2], open_places()[1::2]):
-                    vbox:
-                        spacing 4
-                        for key, name in column:
-                            # Locked places have no action, so they show grayed out.
-                            textbutton name action (Return(key) if place_open(key) else None)
+                spacing 20
+                text "Zootopia"
+                for kind, label_text in MARK_NAMES:
+                    text "{color=%s}!{/color} %s" % (MARK_COLORS[kind], label_text) size 18 yalign 0.5
+                text "Day %d, %s   $%d" % (day, SLOTS[slot], money) yalign 0.5
+            viewport:
+                xysize (1180, 560)
+                mousewheel True
+                scrollbars "vertical"
+                draggable True
+                vpgrid:
+                    cols 4
+                    spacing 10
+                    for key, name in open_places():
+                        vbox:
+                            xsize 285
+                            spacing 2
+                            hbox:
+                                spacing 6
+                                # Locked places have no action, so they show grayed out.
+                                textbutton name:
+                                    text_size 22
+                                    action (Return(key) if place_open(key) else None)
+                                for kind in place_marks(key):
+                                    text "{b}{color=%s}!{/color}{/b}" % MARK_COLORS[kind] yalign 0.5
+                            # Who is there right now, alphabetical, in rows of four.
+                            for row in who_rows(key):
+                                hbox:
+                                    spacing 4
+                                    for who in row:
+                                        use who_icon(who)
             hbox:
                 spacing 40
                 textbutton "Wait" action Return("wait")
+                textbutton "Back" action Rollback()
                 if "phone" in inventory:
                     textbutton "Phone" action Show("phone")
+
+screen contact(who):
+    modal True
+    zorder 20
+    frame:
+        align (0.5, 0.5)
+        xsize 620
+        padding (30, 20)
+        vbox:
+            spacing 8
+            text CHARS[who]["name"]
+            if CHARS[who]["kind"] == "rival":
+                text "Rival" size 20
+            elif CHARS[who]["kind"] != "npc":
+                text "Level %d of %d" % (level(who), cap(who)) size 20
+                text "Next: " + next_needs(who) size 20
+            text "Right now: " + where_is(who) size 20
+            if (who, "gift") in known:
+                text "Favorite gift: " + ITEMS[CHARS[who]["gift"]]["name"] size 20
+            if (who, "date") in known:
+                text "Favorite date: " + DATES[FAVORITES[who]][0] size 20
+            textbutton "Close" action Hide("contact")
 
 screen phone():
     modal True
@@ -47,6 +99,7 @@ screen phone():
                 textbutton "Contacts" action SetScreenVariable("tab", "contacts")
                 textbutton "Missions" action SetScreenVariable("tab", "missions")
                 textbutton "Stats" action SetScreenVariable("tab", "stats")
+                textbutton "Gallery" action SetScreenVariable("tab", "gallery")
                 textbutton "Close" action Hide("phone")
             viewport:
                 mousewheel True
@@ -55,9 +108,9 @@ screen phone():
                 vbox:
                     spacing 8
                     if tab == "contacts":
-                        for who in sorted(met):
+                        for who in sorted(met, key=lambda w: CHARS[w]["name"]):
                             if CHARS[who]["kind"] not in ("rival", "npc"):
-                                text "%s: level %d of %d" % (CHARS[who]["name"], level(who), cap(who))
+                                textbutton "%s: level %d of %d" % (CHARS[who]["name"], level(who), cap(who)) action Show("contact", who=who)
                                 text "Next: " + next_needs(who) size 18
                         if level("judy") >= 7 and "partner" not in flags:
                             text "Something's bothering Nick."
@@ -68,6 +121,11 @@ screen phone():
                                 text "Where: " + place_name(m["place"]) size 18
                                 if m["need"]:
                                     text "Needs: " + ", ".join(describe(c) for c in m["need"]) size 18
+                    elif tab == "gallery":
+                        if not seen_scenes:
+                            text "Scenes you unlock show up here."
+                        for scene_label, title in seen_scenes:
+                            textbutton title action Replay(scene_label, scope={"player_name": player_name}, locked=False)
                     else:
                         for s in STATS:
                             text "%s: %d" % (s.title(), stats[s])
@@ -112,6 +170,7 @@ label location:
     call story_events
     $ renpy.scene()
     $ renpy.show("bg " + where)
+    call mansion_events
     $ pick = renpy.display_menu(location_choices(where))
     $ verb, target = pick
 
@@ -127,6 +186,8 @@ label location:
         "[gift_name] is pleased."
     elif verb == "mission":
         call run_mission(target)
+    elif verb == "group":
+        call run_group(target)
     elif verb == "shop":
         call screen shop(target)
     elif verb == "train":

@@ -24,8 +24,9 @@ init -1 python:
         else:
             left = others[::2]
             right = others[1::2]
+        step = min(0.3, 0.62 / max(1, len(left) - 1))
         for i, k in enumerate(left):
-            out[k] = 0.08 + 0.3 * i
+            out[k] = 0.08 + step * i
         for i, k in enumerate(right):
             out[k] = 0.92 - 0.3 * i
         return out

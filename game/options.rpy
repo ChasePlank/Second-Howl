@@ -211,3 +211,7 @@ init python:
 ## separated by a slash.
 
 # define build.itch_project = "renpytom/test-project"
+
+## Back can rewind a long way, so players can skip an event they aren't ready for.
+define config.hard_rollback_limit = 256
+define config.rollback_length = 512

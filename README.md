@@ -30,3 +30,7 @@ Chapter 2 (Hell) is not built yet.
 | `game/slots.rpy` | Blank private slots |
 | `game/stage.rpy` | Conversation display |
 | `game/images.rpy` | Backdrops |
+
+## Art files
+
+Map icons are optional: `game/images/icon/<name>.png`, square. Mansion rooms use the backdrops `garden`, `training`, `kitchen`, `studio`, `study` and `rooftop`.
