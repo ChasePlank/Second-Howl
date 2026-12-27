@@ -10,15 +10,6 @@ define say_carmelita = speaker("carmelita", "Carmelita")
 define say_roxy = speaker("roxy", "Roxy")
 define say_chica = speaker("chica", "Chica")
 
-label scene_judy_3:
-    scene bg apartment
-    $ stage("judy", "player")
-    say_judy "You can head home, you know. I'm only finishing reports."
-    me "I don't mind staying."
-    say_judy "Good. I was hoping you'd say that. Don't make it a thing."
-    $ clear_stage()
-    return
-
 label scene_tigress_3:
     scene bg gym
     $ stage("tigress", "player")

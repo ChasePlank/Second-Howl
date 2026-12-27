@@ -41,9 +41,14 @@ label story_events:
         $ met.add("vanessa")
     $ clear_stage()
     while scene_queue:
-        $ scene_label = "scene_%s_%d" % scene_queue.pop(0)
+        $ who_up, level_up = scene_queue.pop(0)
+        $ scene_label = "scene_%s_%d" % (who_up, level_up)
         if renpy.has_label(scene_label):
             $ renpy.call_in_new_context(scene_label)
+        # Reactions that follow a scene, such as Nick noticing.
+        $ after_label = "after_%s_%d" % (who_up, level_up)
+        if renpy.has_label(after_label):
+            $ renpy.call_in_new_context(after_label)
     return
 
 label nick_leaves:

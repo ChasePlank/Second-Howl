@@ -119,6 +119,8 @@ label location:
         jump city
     elif verb == "talk":
         call talk(target)
+    elif verb == "date":
+        call date(target)
     elif verb == "gift":
         $ give_gift(target)
         $ gift_name = CHARS[target]["name"]
@@ -149,8 +151,29 @@ label talk(who):
         $ spend_time_with(who)
     return
 
+label date(who):
+    $ pick = renpy.display_menu(date_choices(who))
+    if pick == "back":
+        return
+    $ date_name, date_cost, backdrop, date_slots, date_text = DATES[pick]
+    $ go_on_date(who, pick)
+    $ renpy.scene()
+    $ renpy.show("bg " + backdrop)
+    $ stage(who, "player")
+    "[date_text]"
+    if renpy.has_label("date_" + who):
+        call expression "date_" + who pass (pick)
+    else:
+        $ voice = speaker(who, CHARS[who]["name"])
+        $ line = CHARS[who]["lines"][min(2, (level(who) - 1) * 3 // cap(who))]
+        $ renpy.say(voice, line)
+    $ clear_stage()
+    return
+
 label run_mission(key):
     $ m = MISSIONS[key]
+    if renpy.has_label("intro_" + key):
+        call expression "intro_" + key
     $ intro = m["intro"]
     if intro:
         "[intro]"
@@ -178,6 +201,9 @@ label run_mission(key):
         "[win]"
         $ pay_text = "You earned $%d." % mission_pay(key)
         "[pay_text]"
+        if renpy.has_label("win_" + key):
+            call expression "win_" + key
+            $ clear_stage()
         if key == "confront":
             call nick_leaves
     elif m["risk"]:

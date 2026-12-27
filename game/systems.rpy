@@ -11,6 +11,7 @@ default inventory = {}
 default flags = set()
 default talked = {}
 default gifted = {}
+default dated = {}
 default scene_queue = []
 
 init python:
@@ -54,6 +55,10 @@ init python:
             return "go at night"
         if kind == "allies":
             return "%d main characters at level %d" % (cond[1], cond[2])
+        if kind == "flag":
+            for m in MISSIONS.values():
+                if cond[1] in m["sets"]:
+                    return m["title"]
         return "story progress"
 
     def pass_time(blocks=1):
@@ -110,6 +115,24 @@ init python:
         store.inventory[CHARS[who]["gift"]] -= 1
         store.gifted[who] = store.day
         add_points(who, 2)
+
+    def can_date(who):
+        return (CHARS[who]["kind"] == "main" and level(who) >= DATE_LEVEL
+                and store.dated.get(who) != store.day)
+
+    def date_choices(who):
+        out = []
+        for key, (name, cost, backdrop, slots, text) in DATES.items():
+            if store.slot in slots and store.money >= cost:
+                out.append(("%s ($%d)" % (name, cost) if cost else name, key))
+        out.append(("Never mind", "back"))
+        return out
+
+    def go_on_date(who, key):
+        store.money -= DATES[key][1]
+        store.dated[who] = store.day
+        add_points(who, 3 if FAVORITES.get(who) == key else 2)
+        pass_time(1)
 
     def price(key):
         base = ITEMS[key]["price"]
@@ -220,6 +243,8 @@ init python:
         for who in present(place):
             name = CHARS[who]["name"]
             out.append((("Spend time with %s" if can_talk(who) else "Say hi to %s") % name, ("talk", who)))
+            if can_date(who):
+                out.append(("Ask %s on a date" % name, ("date", who)))
             if can_gift(who):
                 out.append(("Give %s: %s" % (name, ITEMS[CHARS[who]["gift"]]["name"]), ("gift", who)))
         for key, m in MISSIONS.items():

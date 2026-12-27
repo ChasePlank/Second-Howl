@@ -111,7 +111,8 @@ init -2 python:
 
     # Extra conditions to REACH a level. Levels not listed only need time spent.
     GATES = {
-        "judy": {3: [("flag", "p1")], 5: [("stat", "wits", 3)], 7: [("flag", "p3")],
+        "judy": {3: [("flag", "p1"), ("flag", "j_tour")], 5: [("stat", "wits", 3), ("flag", "j_backup")],
+                 6: [("flag", "j_pickup")], 7: [("flag", "p3")], 8: [("flag", "j_team")],
                  9: [("flag", "p4")], 10: [("flag", "partner")]},
         "tigress": {3: [("stat", "strength", 4)], 6: [("stat", "strength", 6)], 9: [("stat", "strength", 8)]},
         "viper": {3: [("stat", "agility", 3)], 6: [("stat", "agility", 6)], 9: [("stat", "agility", 8)]},
@@ -217,6 +218,15 @@ init -2 python:
             need=[("level", "judy", 9), ("level", "bogo", 4), ("level", "clawhauser", 4)],
             after=["chase"], major=True, sets=["partner"], intro="Bogo sends all three of you out together.",
             win="Judy has to choose a partner for the case file. She writes your name."),
+        # Judy's story quests
+        "judy_tour": M("Judy's city tour", "zpd", 30, [("Judy wants to show you her Zootopia.", [("Ask about everything", None, 0)])],
+            need=[("level", "judy", 2)], after=["chase"], major=True, sets=["j_tour"]),
+        "judy_backup": M("Stakeout with Judy", "zpd", 80, [("The suspect spots you and bolts.", [("Head him off", "agility", 2), ("Read his route", "wits", 2)])],
+            need=[("level", "judy", 4), ("night",)], after=["p1"], major=True, sets=["j_backup"], risk=True),
+        "judy_pickup": M("Pick Judy up for the early shift", "apartment", 60, [("A traffic jam stands between you and the precinct.", [("Take the side streets", "wits", 3), ("Run for it", "agility", 3)])],
+            need=[("level", "judy", 5)], after=["j_backup"], major=True, sets=["j_pickup"]),
+        "judy_team": M("The warehouse district case", "zpd", 120, [("A charm smuggler has friends.", [("Cover Judy", "strength", 3), ("Talk them down", "charm", 3)])],
+            need=[("level", "judy", 7)], after=["p3"], major=True, sets=["j_team"], risk=True),
         # Repeatable work
         "sweep": M("Parking sweep", "zpd", 20, [("Tickets won't write themselves.", [("Do it by the book", None, 0)])], after=["chase"], bogo=True),
         "patrol": M("Noise complaint", "zpd", 35, [("Neighbors are yelling.", [("Smooth it over", "charm", 2), ("Wait them out", None, 0)])], after=["chase"], bogo=True),
@@ -228,6 +238,21 @@ init -2 python:
         "errand": M("DMV errand", "dmv", 45, [("One form. Seven windows.", [("Wait it out", None, 0)])], after=["p3"], blocks=2),
         "getaway_run": M("High-speed delivery with Flash", "dmv", 90, [("Flash floors it.", [("Navigate", "wits", 3)])], after=["p3"], risk=True),
     }
+
+    # Dates open for romance characters at this level.
+    DATE_LEVEL = 4
+    # key: (name, cost, backdrop, time slots, what happens)
+    DATES = {
+        "movies": ("Movies", 25, "theater", (2, 3), "You share a tub of popcorn in the dark and argue about the ending."),
+        "restaurant": ("Restaurant", 45, "restaurant", (1, 2, 3), "A corner table, good food and no hurry at all."),
+        "park": ("The park", 0, "park", (0, 1, 2), "You walk the paths until you find a bench in the sun."),
+        "icecream": ("Ice cream", 10, "icecream", (0, 1, 2), "You trade bites and lose track of whose cone is whose."),
+        "stroll": ("Stroll in the city", 0, "zootopia", (0, 1, 2, 3), "You wander wherever the lights look interesting."),
+        "arcade": ("Arcade", 20, "arcade", (1, 2, 3), "Tickets pile up. Someone gets very competitive."),
+    }
+    # A favorite date is worth one extra point.
+    FAVORITES = {"judy": "stroll", "tigress": "park", "viper": "icecream", "gazelle": "restaurant",
+                 "kitty": "stroll", "diane": "restaurant", "carmelita": "movies", "roxy": "arcade", "chica": "icecream"}
 
     HINTS = [
         ("p1", "'Somebody pays well for odd jewelry. Start with whoever drove that car.'"),
