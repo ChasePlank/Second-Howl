@@ -33,4 +33,4 @@ Chapter 2 (Hell) is not built yet.
 
 ## Art files
 
-Map icons are optional: `game/images/icon/<name>.png`, square. Mansion rooms use the backdrops `garden`, `training`, `kitchen`, `studio`, `study`, `rooftop`, `infirmary` and `lounge`, `infirmary` and `lounge`.
+Map icons are optional: `game/images/icon/<name>.png`, square. Mansion rooms use the backdrops `garden`, `training`, `kitchen`, `studio`, `study`, `rooftop`, `infirmary` and `lounge`.
