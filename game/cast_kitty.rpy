@@ -71,6 +71,15 @@ label scene_kitty_8:
     $ clear_stage()
     return
 
+label scene_kitty_9:
+    scene bg market
+    $ stage("kitty", "player")
+    say_kitty "I brought something. Don't make a face."
+    "It's a small bag with her things in it."
+    say_kitty "I'm not saying I'm staying. I'm saying ask me to."
+    $ clear_stage()
+    return
+
 label scene_kitty_10:
     scene bg market
     $ stage("kitty", "player")

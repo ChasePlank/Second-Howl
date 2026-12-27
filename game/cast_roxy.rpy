@@ -70,6 +70,15 @@ label scene_roxy_8:
     $ clear_stage()
     return
 
+label scene_roxy_9:
+    scene bg pizzaplex
+    $ stage("roxy", "player")
+    say_roxy "After closing the whole place is ours."
+    "She has dimmed every light but one, and there isn't a mirror in sight."
+    say_roxy "I don't need an audience tonight. Just you."
+    $ clear_stage()
+    return
+
 label scene_roxy_10:
     scene bg pizzaplex
     $ stage("roxy", "player")

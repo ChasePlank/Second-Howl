@@ -130,6 +130,15 @@ label after_judy_9:
     $ clear_stage()
     return
 
+label scene_judy_9:
+    scene bg apartment
+    $ stage("judy", "player")
+    "There's a second toothbrush on her sink, still in the packet."
+    judy "I bought it weeks ago. I kept losing my nerve."
+    judy "Stay tonight? I want to wake up and find you're still here."
+    $ clear_stage()
+    return
+
 label scene_judy_10:
     scene bg zootopia
     $ stage("judy", "player")

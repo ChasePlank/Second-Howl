@@ -70,6 +70,15 @@ label scene_gazelle_8:
     $ clear_stage()
     return
 
+label scene_gazelle_9:
+    scene bg concert
+    $ stage("gazelle", "player")
+    say_gazelle "I cancelled tomorrow. All of it."
+    me "Can you do that?"
+    say_gazelle "I just did. Tonight I'm nobody's but yours."
+    $ clear_stage()
+    return
+
 label scene_gazelle_10:
     scene bg concert
     $ stage("gazelle", "player")

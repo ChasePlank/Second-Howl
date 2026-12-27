@@ -69,6 +69,15 @@ label scene_willow_8:
     $ clear_stage()
     return
 
+label scene_willow_9:
+    scene bg hospital
+    $ stage("willow", "player")
+    say_willow "I have two whole days off. I checked three times."
+    say_willow "I made soup, and the good blankets are clean."
+    say_willow "Would you come and spend them with me?"
+    $ clear_stage()
+    return
+
 label scene_willow_10:
     scene bg hospital
     $ stage("willow", "player")

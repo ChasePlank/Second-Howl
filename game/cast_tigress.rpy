@@ -73,6 +73,15 @@ label scene_tigress_8:
     $ clear_stage()
     return
 
+label scene_tigress_9:
+    scene bg gym
+    $ stage("tigress", "player")
+    say_tigress "The gym is closed. I locked it myself."
+    "She sets two cups of tea on the mat and sits beside you, shoulder to shoulder."
+    say_tigress "I do not wish to say goodnight. Come home with me."
+    $ clear_stage()
+    return
+
 label scene_tigress_10:
     scene bg gym
     $ stage("tigress", "player")

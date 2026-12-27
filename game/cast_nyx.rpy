@@ -70,6 +70,15 @@ label scene_nyx_8:
     $ clear_stage()
     return
 
+label scene_nyx_9:
+    scene bg bar
+    $ stage("nyx", "player")
+    "She sets a key on the bar and covers it with one claw."
+    nyx "Upstairs. Nobody goes up there."
+    nyx "Lock the front when you're done admiring me, then follow."
+    $ clear_stage()
+    return
+
 label scene_nyx_10:
     scene bg bar
     $ stage("nyx", "player")

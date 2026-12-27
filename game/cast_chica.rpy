@@ -68,6 +68,15 @@ label scene_chica_8:
     $ clear_stage()
     return
 
+label scene_chica_9:
+    scene bg pizzaplex
+    $ stage("chica", "player")
+    say_chica "Sleepover! I packed blankets, pillows and three kinds of snacks."
+    me "Only three?"
+    say_chica "Okay, seven. I want you to stay all night. Will you?"
+    $ clear_stage()
+    return
+
 label scene_chica_10:
     scene bg pizzaplex
     $ stage("chica", "player")

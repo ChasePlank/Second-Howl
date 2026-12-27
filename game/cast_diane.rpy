@@ -72,6 +72,15 @@ label scene_diane_8:
     $ clear_stage()
     return
 
+label scene_diane_9:
+    scene bg cityhall
+    $ stage("diane", "player")
+    say_diane "My calendar says I'm at a zoning dinner."
+    me "Are you?"
+    say_diane "It's a very private zoning matter. Bring your coat."
+    $ clear_stage()
+    return
+
 label scene_diane_10:
     scene bg cityhall
     $ stage("diane", "player")

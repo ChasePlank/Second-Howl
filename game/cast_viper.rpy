@@ -70,6 +70,15 @@ label scene_viper_8:
     $ clear_stage()
     return
 
+label scene_viper_9:
+    scene bg dojo
+    $ stage("viper", "player")
+    say_viper "I hung the lanterns myself. Do you know how long that takes without paws?"
+    "She sways to music only she has been humming."
+    say_viper "One dance, and then you're not going anywhere, sweetie."
+    $ clear_stage()
+    return
+
 label scene_viper_10:
     scene bg dojo
     $ stage("viper", "player")

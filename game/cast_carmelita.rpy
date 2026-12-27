@@ -68,6 +68,15 @@ label scene_carmelita_8:
     $ clear_stage()
     return
 
+label scene_carmelita_9:
+    scene bg zpd
+    $ stage("carmelita", "player")
+    carmelita "Shift's over. Radio's off. Don't say anything clever."
+    "She hands you a helmet and waits by her bike."
+    carmelita "Come on. I'm cooking, and you're staying."
+    $ clear_stage()
+    return
+
 label scene_carmelita_10:
     scene bg zpd
     $ stage("carmelita", "player")
