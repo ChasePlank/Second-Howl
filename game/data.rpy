@@ -85,8 +85,9 @@ init -2 python:
             "New partner audition? Cute.", "Still hanging around, huh?", "Don't get comfortable."]),
         "flash": C("Flash", "side", "dmv", (0, 1, 2), "p3", None, [
             "Hello... there.", "Want... to hear... a joke?", "You're... my fastest... friend."]),
-        "priscilla": C("Priscilla", "side", "dmv", (0, 1), "p3", None, [
-            "Take... a number.", "You're... back.", "I saved... your form."]),
+        "priscilla": C("Priscilla", "npc", "dmv", (0, 1), "p3", None, [
+            "Take... a number.", "Flash told... a joke. I am... still... laughing.",
+            "Your form... is on... the top. It will be... Friday."]),
         "finnick": C("Finnick", "side", "van", ALL, "underside", None, [
             "What are you lookin' at?", "Cash first. Questions never.", "You're alright. Tell nobody."]),
         "mrbig": C("Mr. Big", "side", "estate", LATE, "underside", None, [
@@ -107,7 +108,7 @@ init -2 python:
             "We're closed.", "Nights are long. Company helps.", "Thanks for believing me."]),
     }
 
-    MAX_LEVEL = {"main": 10, "side": 5, "rival": 1}
+    MAX_LEVEL = {"main": 10, "side": 5, "rival": 1, "npc": 1}
 
     # Extra conditions to REACH a level. Levels not listed only need time spent.
     GATES = {

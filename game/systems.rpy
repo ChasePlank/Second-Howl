@@ -242,7 +242,10 @@ init python:
         out = []
         for who in present(place):
             name = CHARS[who]["name"]
-            out.append((("Spend time with %s" if can_talk(who) else "Say hi to %s") % name, ("talk", who)))
+            if CHARS[who]["kind"] == "npc":
+                out.append(("Talk to %s" % name, ("talk", who)))
+            else:
+                out.append((("Spend time with %s" if can_talk(who) else "Say hi to %s") % name, ("talk", who)))
             if can_date(who):
                 out.append(("Ask %s on a date" % name, ("date", who)))
             if can_gift(who):

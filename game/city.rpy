@@ -56,7 +56,7 @@ screen phone():
                     spacing 8
                     if tab == "contacts":
                         for who in sorted(met):
-                            if CHARS[who]["kind"] != "rival":
+                            if CHARS[who]["kind"] not in ("rival", "npc"):
                                 text "%s: level %d of %d" % (CHARS[who]["name"], level(who), cap(who))
                                 text "Next: " + next_needs(who) size 18
                         if level("judy") >= 7 and "partner" not in flags:
@@ -142,12 +142,16 @@ label location:
     jump location
 
 label talk(who):
-    $ voice = speaker(who, CHARS[who]["name"])
-    $ line = CHARS[who]["lines"][min(2, (level(who) - 1) * 3 // cap(who))]
+    $ npc = CHARS[who]["kind"] == "npc"
+    $ voice = say_priscilla if who == "priscilla" else speaker(who, CHARS[who]["name"])
+    if npc:
+        $ line = renpy.random.choice(CHARS[who]["lines"])
+    else:
+        $ line = CHARS[who]["lines"][min(2, (level(who) - 1) * 3 // cap(who))]
     $ stage(who, "player")
     $ renpy.say(voice, line)
     $ clear_stage()
-    if can_talk(who):
+    if not npc and can_talk(who):
         $ spend_time_with(who)
     return
 
