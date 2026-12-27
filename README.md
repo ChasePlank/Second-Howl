@@ -25,5 +25,7 @@ Chapter 2 (Hell) is not built yet.
 | --- | --- |
 | `game/data.rpy` | Characters, requirements, items, missions |
 | `game/story.rpy` | Story events and finales |
-| `game/scenes.rpy` | Private scene slots |
-| `game/images.rpy` | Placeholder backgrounds |
+| `game/scenes.rpy` | Level scenes |
+| `game/slots.rpy` | Blank private slots |
+| `game/stage.rpy` | Conversation display |
+| `game/images.rpy` | Backdrops |

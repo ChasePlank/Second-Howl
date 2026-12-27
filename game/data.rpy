@@ -125,8 +125,8 @@ init -2 python:
 
     # Judy's apartment opens at this level.
     APARTMENT_LEVEL = 4
-    # Women who reach this level get a private scene slot.
-    PRIVATE_LEVEL = 8
+    # Story stages for romance paths: trust 1-3, relationship 4-7, love 8-10.
+    # Scenes are labels named scene_<key>_<level>. See scenes.rpy and slots.rpy.
 
     def I(name, price, once, desc, where="shop", need=(), stat=None):
         return {"name": name, "price": price, "once": once, "desc": desc,

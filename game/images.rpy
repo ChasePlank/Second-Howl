@@ -1,23 +1,28 @@
-# Placeholder backgrounds. Replace each with art, for example:
-# image bg gym = "images/gym.png"
+# Backdrops. Drop art at game/images/bg/<name>.png (1280x720) and it's used automatically.
 
-image bg zootopia = Solid("#3f6f8f")
-image bg precinct = Solid("#4a4a5e")
-image bg street_old = Solid("#2b2b33")
-image bg black = Solid("#000000")
-image bg zpd = Solid("#4a4a5e")
-image bg shop = Solid("#6b5a3f")
-image bg cityhall = Solid("#5a5a70")
-image bg gym = Solid("#5f4040")
-image bg hospital = Solid("#7f9f9f")
-image bg dojo = Solid("#40604a")
-image bg van = Solid("#4f4436")
-image bg bar = Solid("#33203a")
-image bg estate = Solid("#2f2f2f")
-image bg dmv = Solid("#66665a")
-image bg concert = Solid("#4a2f5f")
-image bg market = Solid("#2a2a55")
-image bg pizzaplex = Solid("#6a2a6a")
-image bg apartment = Solid("#6f5560")
-image bg warehouse = Solid("#2a2420")
-image bg mansion = Solid("#31504a")
+init python:
+    for name, color in [
+        ("black", "#000000"),
+        ("street_old", "#2b2b33"),
+        ("zootopia", "#3f6f8f"),
+        ("zpd", "#4a4a5e"),
+        ("shop", "#6b5a3f"),
+        ("cityhall", "#5a5a70"),
+        ("gym", "#5f4040"),
+        ("hospital", "#7f9f9f"),
+        ("dojo", "#40604a"),
+        ("van", "#4f4436"),
+        ("bar", "#33203a"),
+        ("estate", "#2f2f2f"),
+        ("dmv", "#66665a"),
+        ("concert", "#4a2f5f"),
+        ("market", "#2a2a55"),
+        ("pizzaplex", "#6a2a6a"),
+        ("apartment", "#6f5560"),
+        ("warehouse", "#2a2420"),
+        ("mansion", "#31504a"),
+        ("bedroom", "#503848"),
+        ("hotel", "#4a4038"),
+    ]:
+        path = "images/bg/%s.png" % name
+        renpy.image("bg " + name, path if renpy.loadable(path) else Solid(color))

@@ -11,7 +11,7 @@ default inventory = {}
 default flags = set()
 default talked = {}
 default gifted = {}
-default private_queue = []
+default scene_queue = []
 
 init python:
     def level(who):
@@ -83,8 +83,7 @@ init python:
         renpy.notify("%s is now level %d" % (CHARS[who]["name"], store.levels[who]))
         if who == "judy" and store.levels[who] >= APARTMENT_LEVEL:
             set_flag("apartment")
-        if CHARS[who]["kind"] == "main" and store.levels[who] == PRIVATE_LEVEL:
-            store.private_queue.append(who)
+        store.scene_queue.append((who, store.levels[who]))
         return True
 
     def add_points(who, amount=1):

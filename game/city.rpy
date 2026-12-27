@@ -121,8 +121,8 @@ label location:
         call talk(target)
     elif verb == "gift":
         $ give_gift(target)
-        $ speaker = CHARS[target]["name"]
-        "[speaker] is pleased."
+        $ gift_name = CHARS[target]["name"]
+        "[gift_name] is pleased."
     elif verb == "mission":
         call run_mission(target)
     elif verb == "shop":
@@ -132,15 +132,19 @@ label location:
         "You put in the work."
     elif verb == "hint":
         $ hint = next_hint()
-        "Nyx" "[hint]"
+        $ stage("nyx", "player")
+        nyx "[hint]"
+        $ clear_stage()
     elif verb == "door":
         jump chapter_end
     jump location
 
 label talk(who):
-    $ speaker = CHARS[who]["name"]
+    $ voice = speaker(who, CHARS[who]["name"])
     $ line = CHARS[who]["lines"][min(2, (level(who) - 1) * 3 // cap(who))]
-    $ renpy.say(speaker, line)
+    $ stage(who, "player")
+    $ renpy.say(voice, line)
+    $ clear_stage()
     if can_talk(who):
         $ spend_time_with(who)
     return

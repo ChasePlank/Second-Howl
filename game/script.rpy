@@ -3,10 +3,15 @@
 default persistent.locked = False
 default player_name = "Wolf"
 
-define me = Character("[player_name]")
-define judy = Character("Judy")
-define claw = Character("Clawhauser")
-define bogo = Character("Chief Bogo")
+define me = speaker("player", "[player_name]")
+define judy = speaker("judy", "Judy")
+define claw = speaker("clawhauser", "Clawhauser")
+define bogo = speaker("bogo", "Chief Bogo")
+define nick = speaker("nick", "Nick")
+define carmelita = speaker("carmelita", "Carmelita")
+define vanessa = speaker("vanessa", "Vanessa")
+define blitzo = speaker("blitzo", "Blitzø")
+define nyx = speaker("nyx", "Nyx")
 
 label splashscreen:
     if persistent.locked:
@@ -47,16 +52,19 @@ label intro:
     "You have paws. A tail. A wolf's nose. You can't remember what you had before."
     "You wander until a big building with a badge over the door looks like it might help."
 
-    scene bg precinct
+    scene bg zpd
+    $ stage("clawhauser", "player")
     claw "Hi there! Welcome to the ZPD! Ooh, you look like you've had a day."
     me "I don't know where I am. Or... much of anything."
     claw "Oh, you poor thing. Okay. Do you have a name?"
     me "[player_name]. That's the one thing I've got."
+    $ stage("clawhauser", "judy", "player")
     judy "Clawhauser? Everything all right?"
     claw "Judy! [player_name] here is really lost."
     judy "Then let's start with where you are. Come on, I'll show you around."
 
 label tour:
+    $ stage("judy", "player")
     "Judy hands you a folded city map."
     judy "Gray spots aren't open to you yet. That changes as you get your feet under you."
     judy "This is the ZPD. Clawhauser's at the desk, and Chief Bogo hands out the work."
@@ -69,6 +77,7 @@ label tour:
     judy "We'll have to fix that. The shop sells them."
 
 label chase:
+    $ clear_stage()
     scene bg zootopia
     "An engine screams. A car tears past, close enough to ruffle your fur."
     judy "Hey! Stop! [player_name], stay with me!"
@@ -90,9 +99,11 @@ label chase_try:
 
     "The car jolts to a stop. The driver bolts, and something small clatters to the pavement."
     "It's a charm, warm to the touch, carved with a symbol neither of you knows."
+    $ stage("judy", "player")
     judy "Huh. That's not like anything I've seen."
     $ money += 60
     judy "Consultant's fee. Sixty bucks. Get yourself that phone."
+    $ clear_stage()
     $ set_flag("chase")
     $ met.update(["judy", "clawhauser"])
     jump city
