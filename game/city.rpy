@@ -35,7 +35,7 @@ screen phone():
                 text "%s: level %d of %d" % (NAMES[who], levels[who], MAX_LEVEL[who])
                 if levels[who] < MAX_LEVEL[who]:
                     text "   Next: %d more point(s)" % (levels[who] - points[who]) size 18
-            text "Strength [stats[strength]]  Agility [stats[agility]]  Charm [stats[charm]]  Wits [stats[wits]]"
+            text "Strength %d  Agility %d  Charm %d  Wits %d" % (stats["strength"], stats["agility"], stats["charm"], stats["wits"])
             textbutton "Close" action Return()
 
 screen shop():

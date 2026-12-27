@@ -34,7 +34,7 @@ label age_gate:
                     jump age_gate
 
     $ player_name = renpy.input("What's your name?", default="Wolf", length=16).strip() or "Wolf"
-    $ player_name = player_name.replace("[", "[[").replace("{", "{{")
+    $ player_name = player_name.replace("{", "{{")
 
 label intro:
     scene bg street_old
@@ -75,11 +75,11 @@ label chase:
 label chase_try:
     "The driver swerves into the market district."
     menu:
-        "Cut through the alley"(req="agility"):
+        "Cut through the alley":
             $ won = stat_check("agility", 1)
-        "Shove a cart into the road"(req="strength"):
+        "Shove a cart into the road":
             $ won = stat_check("strength", 1)
-        "Watch where the car is heading"(req="wits"):
+        "Watch where the car is heading":
             $ won = stat_check("wits", 1)
 
     $ pass_time(1)
