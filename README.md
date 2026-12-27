@@ -34,3 +34,7 @@ Chapter 2 (Hell) is not built yet.
 ## Art files
 
 Map icons are optional: `game/images/icon/<name>.png`, square. Mansion rooms use the backdrops `garden`, `training`, `kitchen`, `studio`, `study`, `rooftop`, `infirmary` and `lounge`.
+
+## Relationship stages (main characters)
+
+Levels 1 to 4 build up. Level 5 makes it official and unlocks dates. Level 6 is a light kiss and level 7 a full one. Levels 8, 9 and 10 each have a blank private slot, with optional art at `game/images/scenes/<name>_8.png`, `_9.png` and `_10.png`.

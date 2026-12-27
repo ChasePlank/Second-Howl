@@ -31,19 +31,30 @@ label scene_carmelita_4:
 label scene_carmelita_5:
     scene bg zpd
     $ stage("carmelita", "player")
-    carmelita "There's music at a place by the docks. I dance. Don't look surprised."
-    "She leads. She is very good, and she knows it."
-    carmelita "You're keeping up. That's annoying."
+    carmelita "I need a straight answer. Are we something, or am I wasting my evenings?"
+    me "We're something."
+    carmelita "Then we're official. I don't do halfway."
+    "She grabs your paw and marches down the street with it, daring anyone to comment."
+    carmelita "What? Keep walking."
+    $ clear_stage()
+    return
+
+label scene_carmelita_6:
+    scene bg zpd
+    $ stage("carmelita", "player")
+    carmelita "Hold still. You've got my report in your teeth."
+    "A quick, light kiss lands at the corner of your mouth."
+    carmelita "Don't read into it. ...Read into it a little."
     $ clear_stage()
     return
 
 label scene_carmelita_7:
     scene bg zpd
     $ stage("carmelita", "player")
-    carmelita "You jumped in front of me today. Never do that again."
-    me "I'd do it again."
-    carmelita "¡Ay! You impossible..."
-    "She grabs your shirt and kisses you hard, then fixes your collar as if it were evidence."
+    carmelita "You've been looking at me like that all shift."
+    "She shuts the file, pulls you up out of the chair and kisses you properly, with all the fire she usually saves for suspects."
+    "Her tail gives her away the entire time."
+    carmelita "If you tell Bogo, I'll deny it and then arrest you."
     $ clear_stage()
     return
 

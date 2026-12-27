@@ -33,20 +33,31 @@ label scene_kitty_4:
 label scene_kitty_5:
     scene bg market
     $ stage("kitty", "player")
-    say_kitty "Dance with me. Step on my boots and you lose a whisker."
-    "You manage three whole turns. She lets the fourth end against her."
-    say_kitty "Not bad. Who taught you?"
-    me "You. Just now."
+    say_kitty "I don't do labels. Labels are how they find you."
+    "Her paw slides into yours, and this time she isn't checking for a ring."
+    say_kitty "...So don't lose this one. I'm yours. Say it back."
+    me "And I'm yours."
+    say_kitty "Good. Hold on. I might still try to run, out of habit."
+    $ clear_stage()
+    return
+
+label scene_kitty_6:
+    scene bg market
+    $ stage("kitty", "player")
+    say_kitty "You're too easy to sneak up on."
+    "A kiss brushes your mouth, and she is three steps away before you blink."
+    say_kitty "If you want it back, catch me."
     $ clear_stage()
     return
 
 label scene_kitty_7:
     scene bg market
     $ stage("kitty", "player")
-    say_kitty "I always keep an exit. Window, roof, back door."
-    say_kitty "I just noticed I haven't looked for one all night."
-    "She pulls you down by the collar and kisses you."
-    say_kitty "Don't make that face. I'll take it back."
+    say_kitty "I'm not running this time."
+    "She backs you against the wall of the stall and kisses you properly, long and slow, claws nowhere and tail wrapped round your leg."
+    say_kitty "Don't you dare look smug."
+    me "Who, me?"
+    say_kitty "Fine. Look smug. You've earned it."
     $ clear_stage()
     return
 

@@ -51,6 +51,11 @@ label story_events:
         if renpy.has_label(scene_label):
             $ seen_scenes.append((scene_label, "%s, level %d" % (CHARS[who_up]["name"], level_up)))
             call expression scene_label
+        # Private slot, after the written scene if there is one.
+        $ private_label = "private_%s_%d" % (who_up, level_up)
+        if renpy.has_label(private_label):
+            $ seen_scenes.append((private_label, "%s, level %d: private" % (CHARS[who_up]["name"], level_up)))
+            call expression private_label
         # Reactions that follow a scene, such as Nick noticing.
         $ after_label = "after_%s_%d" % (who_up, level_up)
         if renpy.has_label(after_label):

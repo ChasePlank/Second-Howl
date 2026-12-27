@@ -33,20 +33,30 @@ label scene_gazelle_4:
 label scene_gazelle_5:
     scene bg concert
     $ stage("gazelle", "player")
-    "She hums a melody you haven't heard, watching you to see what you think."
-    say_gazelle "It isn't finished. It might be about someone."
-    me "Anyone I know?"
-    say_gazelle "He has very good ears."
+    say_gazelle "I've been asked a hundred times if I'm seeing someone. I want to be able to say yes."
+    me "Then say yes."
+    say_gazelle "Is that you asking me?"
+    me "It is."
+    "She laces her fingers with yours and walks you out the front door, cameras and all."
+    $ clear_stage()
+    return
+
+label scene_gazelle_6:
+    scene bg concert
+    $ stage("gazelle", "player")
+    say_gazelle "The car's waiting. I have thirty seconds."
+    "She spends them well: one soft kiss, light as a hum."
+    say_gazelle "Twenty of those seconds were nerves."
     $ clear_stage()
     return
 
 label scene_gazelle_7:
     scene bg concert
     $ stage("gazelle", "player")
-    "The stage lights are off. Her shoes are in her hand."
-    say_gazelle "Out there I belong to everybody."
-    say_gazelle "I'd like one thing that's only mine."
-    "She kisses you in the dark between the curtains."
+    say_gazelle "No curtain call, no car, nowhere to be."
+    "She steps close, takes your face in her hands and kisses you the way she sings a last verse, with all of it."
+    "It goes on until the stage lights time out."
+    say_gazelle "I don't think I could write that down if I tried."
     $ clear_stage()
     return
 

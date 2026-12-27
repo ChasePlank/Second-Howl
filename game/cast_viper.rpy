@@ -33,21 +33,30 @@ label scene_viper_4:
 label scene_viper_5:
     scene bg dojo
     $ stage("viper", "player")
-    "She loops loosely around your shoulders while you stretch."
-    say_viper "Too much? Tell me if it is."
-    me "It's nice."
-    say_viper "Good. You're warm, and I'm not in any hurry."
+    say_viper "Sweetie, what are we? And don't say 'stretching partners'."
+    me "Together, if you want."
+    say_viper "If I want! I've wanted for ages."
+    "She doesn't have hands, so she winds the end of her tail snugly around your fingers."
+    say_viper "There. That's how I hold hands."
+    $ clear_stage()
+    return
+
+label scene_viper_6:
+    scene bg dojo
+    $ stage("viper", "player")
+    say_viper "Lean down, you're too tall. A little more."
+    "She gives you the lightest kiss, right on the nose, then one on the lips."
+    say_viper "Two! I'm very generous today."
     $ clear_stage()
     return
 
 label scene_viper_7:
     scene bg dojo
     $ stage("viper", "player")
-    say_viper "You always ask how my day was. And then you actually wait."
-    "She rises until you're eye to eye."
-    say_viper "I'm going to kiss you now. Speak up if that's a problem."
-    me "No problem."
-    "It's soft, and she is giggling before it ends."
+    say_viper "I've been giving you little pecks and being so well behaved."
+    "She loops behind your neck and draws you into a long, proper kiss, warm and unhurried."
+    "For once she has nothing bright to say right away."
+    say_viper "Oh my. Give me a second, sweetie. All my coils went soft."
     $ clear_stage()
     return
 

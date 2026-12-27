@@ -33,8 +33,20 @@ label scene_nyx_4:
 label scene_nyx_5:
     scene bg bar
     $ stage("nyx", "player")
-    nyx "Corner seat's yours. I threw someone out of it for you."
-    nyx "Don't argue. I like looking after what I've picked out."
+    nyx "Let's not be vague. I don't share a stool with maybes."
+    me "So what am I?"
+    nyx "Mine. And I'm yours, which I don't say to just anyone. Agreed?"
+    me "Agreed."
+    "She takes your paw on top of the bar, in front of the whole room, and keeps it there while she pours one-handed."
+    $ clear_stage()
+    return
+
+label scene_nyx_6:
+    scene bg bar
+    $ stage("nyx", "player")
+    nyx "Closing time. You may have one."
+    "She tips your chin up and brushes a light kiss across your mouth."
+    nyx "One. Come back tomorrow and see if I'm generous."
     $ clear_stage()
     return
 
@@ -42,8 +54,8 @@ label scene_nyx_7:
     scene bg bar
     $ stage("nyx", "player")
     "The last customer is gone. She turns the sign and comes around the counter."
-    nyx "I've been patient with you. I'm finished being patient."
-    "She lifts your chin with one claw, waits just long enough for you to lean in, and kisses you."
+    nyx "I've been rationing you. I'm finished."
+    "She walks you back against the bar, lifts your chin and kisses you deeply, taking her time, entirely in charge of when it ends."
     nyx "You may breathe now."
     $ clear_stage()
     return

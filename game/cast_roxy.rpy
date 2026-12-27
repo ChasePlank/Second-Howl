@@ -33,19 +33,31 @@ label scene_roxy_4:
 label scene_roxy_5:
     scene bg pizzaplex
     $ stage("roxy", "player")
-    "She takes you around Roxy Raceway and lets you win the last lap."
-    me "You let me win."
-    say_roxy "I did not! ...Did you like it, though?"
+    say_roxy "So people are asking if I'm taken. Obviously everybody wants me."
+    me "Are you taken?"
+    say_roxy "I could be. If someone asked right."
+    me "Be mine?"
+    "She grabs your paw and holds it up like a trophy."
+    say_roxy "Yes! Finally. You're so slow for a wolf."
+    $ clear_stage()
+    return
+
+label scene_roxy_6:
+    scene bg pizzaplex
+    $ stage("roxy", "player")
+    say_roxy "Lipstick check. Come here."
+    "She plants a light kiss and inspects you."
+    say_roxy "Purple's your color. Keep it on."
     $ clear_stage()
     return
 
 label scene_roxy_7:
     scene bg pizzaplex
     $ stage("roxy", "player")
-    say_roxy "When the crowd goes home, I look in the mirror and tell myself I'm the best."
-    say_roxy "With you here I forgot to."
-    "She kisses you, then checks your eyes for the answer."
-    me "Still the best."
+    say_roxy "I practiced this in the mirror. Don't laugh."
+    "Then she forgets whatever she practiced, pulls you close and kisses you long and deep, her claws careful at your back."
+    "She doesn't check the mirror afterward. Not once."
+    say_roxy "...Was I good? No. Don't answer. I could tell."
     $ clear_stage()
     return
 

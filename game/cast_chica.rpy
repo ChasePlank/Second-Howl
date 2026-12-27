@@ -32,19 +32,30 @@ label scene_chica_4:
 label scene_chica_5:
     scene bg pizzaplex
     $ stage("chica", "player")
-    say_chica "Morning stretches! Partner stretches!"
-    "She counts to eight, loses her place and simply leans on you."
-    say_chica "This one's called the long lean. Very advanced."
+    say_chica "I wrote 'Chica's favorite' on a name tag. It's for you. Is that okay?"
+    me "Only if it's official."
+    say_chica "Super official! Paw, please!"
+    "She swings your joined paws all the way down the main hall."
+    say_chica "Everyone look! I got a wolf!"
+    $ clear_stage()
+    return
+
+label scene_chica_6:
+    scene bg pizzaplex
+    $ stage("chica", "player")
+    say_chica "You've got sauce on your lip."
+    "She takes care of it with a little kiss that clicks."
+    say_chica "Mm. Pepperoni. And you."
     $ clear_stage()
     return
 
 label scene_chica_7:
     scene bg pizzaplex
     $ stage("chica", "player")
-    say_chica "I saved you something that isn't food."
-    me "Is that possible?"
-    say_chica "I know! It surprised me too."
-    "She gives you a quick kiss with a clack of her beak, then a slower one."
+    say_chica "I'm not hungry. Isn't that weird? I just want this."
+    "She wraps you up in both arms and kisses you properly, slow and warm, until the oven timer gives up."
+    say_chica "Oh no, the pizza!"
+    "She doesn't move an inch toward it."
     $ clear_stage()
     return
 

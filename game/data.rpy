@@ -129,8 +129,8 @@ init -2 python:
 
     # Judy's apartment opens at this level.
     APARTMENT_LEVEL = 4
-    # Story stages for romance paths: trust 1-3, relationship 4-7, love 8-10.
-    # Scenes are labels named scene_<key>_<level>. See scenes.rpy and slots.rpy.
+    # Mains: levels 1-4 build up, 5 is official (dates unlock), 6 a light kiss, 7 a full kiss,
+    # 8-10 each have a blank private slot (slots.rpy). Scenes are labels named scene_<key>_<level>.
 
     def I(name, price, once, desc, where="shop", need=(), stat=None):
         return {"name": name, "price": price, "once": once, "desc": desc,
@@ -242,7 +242,7 @@ init -2 python:
     }
 
     # Dates open for romance characters at this level.
-    DATE_LEVEL = 4
+    DATE_LEVEL = 5
     # key: (name, cost, backdrop, time slots, what happens)
     DATES = {
         "movies": ("Movies", 25, "theater", (2, 3), "You share a tub of popcorn in the dark and argue about the ending."),

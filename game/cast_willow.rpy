@@ -33,20 +33,30 @@ label scene_willow_4:
 label scene_willow_5:
     scene bg hospital
     $ stage("willow", "player")
-    say_willow "I packed two lunches. I didn't know if you'd eaten."
-    say_willow "You never have, have you? Here. Small bites, you're still sore."
+    say_willow "I've been trying to ask you something all night. I keep dropping things."
+    me "Ask me."
+    say_willow "Would you be my partner? Really, truly, the kind you tell your family about?"
+    me "I'd love to."
+    "She takes your paw in both of hers, then keeps one, and swings it gently down the quiet hallway."
+    $ clear_stage()
+    return
+
+label scene_willow_6:
+    scene bg hospital
+    $ stage("willow", "player")
+    say_willow "Hold very still. This is a new treatment."
+    "She rises on her toes and gives you the softest little kiss."
+    say_willow "Did it help? It helped me."
     $ clear_stage()
     return
 
 label scene_willow_7:
     scene bg hospital
     $ stage("willow", "player")
-    say_willow "Can I tell you something that isn't medical?"
-    say_willow "I look at the door every time it opens, hoping it's you. Not hurt. Just you."
-    "She goes pink to the tips of her ears, then stretches up and kisses you."
-    say_willow "Oh! I didn't ask if that was all right. Was it?"
-    me "Very."
-    say_willow "Then I'm going to smile about it all shift."
+    say_willow "My shift ended ten minutes ago, and I'm not going anywhere."
+    "She closes the curtain, takes your face gently in her hands and kisses you, long and warm and certain."
+    "Her ears are pink, but this time she doesn't apologize."
+    say_willow "I've wanted to do that properly for so long."
     $ clear_stage()
     return
 

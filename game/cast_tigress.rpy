@@ -34,22 +34,32 @@ label scene_tigress_4:
 label scene_tigress_5:
     scene bg gym
     $ stage("tigress", "player")
-    "She takes your paw and corrects the angle of your wrist. She is slower about letting go."
-    say_tigress "Your hands are warm."
-    me "Is that a flaw in my form?"
-    say_tigress "A distraction. Mine, not yours."
+    say_tigress "I have considered this carefully. I do not wish to be only your teacher."
+    me "What do you wish to be?"
+    say_tigress "Yours. And for others to know it."
+    "She takes your paw as stiffly as a new stance, then slowly relaxes her fingers between yours."
+    say_tigress "You may not let go. That is part of the form."
+    $ clear_stage()
+    return
+
+label scene_tigress_6:
+    scene bg gym
+    $ stage("tigress", "player")
+    say_tigress "Close your eyes."
+    "Something soft touches your mouth, barely, and is gone."
+    say_tigress "That was practice."
+    me "How was it?"
+    say_tigress "I will need a great deal more practice."
     $ clear_stage()
     return
 
 label scene_tigress_7:
     scene bg gym
     $ stage("tigress", "player")
-    say_tigress "Spar with me. No holding back."
-    "She puts you on the mat and stays there a moment, her forehead almost against yours."
-    say_tigress "I could end this match."
-    me "Why don't you?"
-    say_tigress "Because then I would have to get up."
-    "She kisses you with great concentration, then looks startled at herself."
+    say_tigress "I have practiced restraint all my life. I am setting it down."
+    "She draws you in with both arms and kisses you fully, fierce at first and then very tender."
+    "When it ends she keeps her forehead against yours, breathing hard."
+    say_tigress "No form for that. Good."
     $ clear_stage()
     return
 

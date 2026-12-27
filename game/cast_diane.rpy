@@ -34,21 +34,31 @@ label scene_diane_4:
 label scene_diane_5:
     scene bg cityhall
     $ stage("diane", "player")
-    "She slides your own badge pass back across the desk. You never felt it leave."
-    say_diane "I quit. Mostly."
-    me "Mostly?"
-    say_diane "One has to stay limber."
+    say_diane "I've drafted a statement. 'The mayor is spoken for.' Too much?"
+    me "Is it true?"
+    say_diane "I would like it to be. That is the question, you see."
+    me "Then yes."
+    "Under the desk, out of sight of the whole city, her paw finds yours and stays."
+    say_diane "Perhaps not so hidden. Walk me out. Like this."
+    $ clear_stage()
+    return
+
+label scene_diane_6:
+    scene bg cityhall
+    $ stage("diane", "player")
+    say_diane "There's something on your collar. Allow me."
+    "She straightens it and steals a small, neat kiss on the way past."
+    say_diane "Old habits. I did leave you something this time."
     $ clear_stage()
     return
 
 label scene_diane_7:
     scene bg cityhall
     $ stage("diane", "player")
-    "She has kicked off her shoes and locked the office door from the inside."
-    say_diane "I spent years making sure nobody could read me."
-    say_diane "Read me now. Go on."
-    me "You want me to kiss you."
-    say_diane "Excellent. You're hired."
+    say_diane "I have been terribly proper about this. It's exhausting."
+    "She sets her glasses on the desk and kisses you, unhurried and thorough, as though every meeting has been cancelled."
+    "They have not. The intercom buzzes twice."
+    say_diane "Let it buzz. I'm governing."
     $ clear_stage()
     return
 

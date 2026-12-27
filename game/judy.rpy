@@ -48,10 +48,12 @@ label scene_judy_4:
 label scene_judy_5:
     scene bg apartment
     $ stage("judy", "player")
-    judy "My parents keep asking who 'the wolf' is."
-    me "What do you tell them?"
-    judy "That you listen. That you let me finish my sentences. Mom got very quiet."
-    "Her ears drop back, and she leans against your side while the city hums outside."
+    judy "My parents keep asking who 'the wolf' is. I never know what to call you."
+    me "What do you want to call me?"
+    judy "Mine. Officially. If you'll have me."
+    me "Yes."
+    "She slips her paw into yours and doesn't let go the whole way home."
+    judy "Okay. I'm telling Mom. Cover your ears, she's going to scream."
     $ clear_stage()
     return
 
@@ -75,14 +77,23 @@ label after_judy_6:
     $ clear_stage()
     return
 
+label scene_judy_6:
+    scene bg apartment
+    $ stage("judy", "player")
+    judy "You've got a crumb. Right there. Hold still."
+    "There is no crumb. She kisses you, light and quick."
+    judy "...I've been planning that since breakfast."
+    $ clear_stage()
+    return
+
 label scene_judy_7:
     scene bg park
     $ stage("judy", "player")
-    judy "I kept telling myself I was only helping you settle in."
-    me "Were you?"
-    judy "At first. Then I started saving things to tell you."
-    "She rises on her toes and kisses you, quick and certain."
-    judy "There. Now it's a thing."
+    judy "I kept telling myself those little kisses were enough."
+    me "Were they?"
+    judy "Not even close."
+    "She pulls you down by both sides of your collar. This kiss is slow and deep, and neither of you hurries to end it."
+    judy "Wow. Okay. I'm going to be useless at briefing tomorrow."
     $ clear_stage()
     return
 
