@@ -1,0 +1,86 @@
+# Gazelle. All adults; nothing sexual is shown or described here.
+
+define say_gazelle = speaker("gazelle", "Gazelle")
+
+label scene_gazelle_2:
+    scene bg concert
+    $ stage("gazelle", "player")
+    say_gazelle "Everyone asks for a selfie. You asked if I'd had water today."
+    me "Had you?"
+    say_gazelle "No. That's why I'm still thinking about it."
+    $ clear_stage()
+    return
+
+label scene_gazelle_3:
+    scene bg concert
+    $ stage("gazelle", "player")
+    say_gazelle "Nobody sees the dressing room after a show. I'm a mess."
+    me "You look fine to me."
+    say_gazelle "Careful. I might start saving you a chair."
+    $ clear_stage()
+    return
+
+label scene_gazelle_4:
+    scene bg concert
+    $ stage("gazelle", "player")
+    say_gazelle "When the city turned on its own, I stood up with a microphone and asked everyone to stop."
+    say_gazelle "I was terrified. People think I always know what to say."
+    me "What do you want to say now?"
+    say_gazelle "That I'd like to go somewhere nobody knows the words."
+    $ clear_stage()
+    return
+
+label scene_gazelle_5:
+    scene bg concert
+    $ stage("gazelle", "player")
+    "She hums a melody you haven't heard, watching you to see what you think."
+    say_gazelle "It isn't finished. It might be about someone."
+    me "Anyone I know?"
+    say_gazelle "He has very good ears."
+    $ clear_stage()
+    return
+
+label scene_gazelle_7:
+    scene bg concert
+    $ stage("gazelle", "player")
+    "The stage lights are off. Her shoes are in her hand."
+    say_gazelle "Out there I belong to everybody."
+    say_gazelle "I'd like one thing that's only mine."
+    "She kisses you in the dark between the curtains."
+    $ clear_stage()
+    return
+
+label scene_gazelle_8:
+    scene bg concert
+    $ stage("gazelle", "player")
+    say_gazelle "My manager says a public romance needs a plan."
+    say_gazelle "I don't want a plan. I want breakfast with you and nobody filming it."
+    me "I can cook badly."
+    say_gazelle "Perfect. Burn something for me."
+    $ clear_stage()
+    return
+
+label scene_gazelle_10:
+    scene bg concert
+    $ stage("gazelle", "player")
+    say_gazelle "I finished the song. I won't be releasing it."
+    "She sings it once, quietly, to an empty hall and you."
+    say_gazelle "I love you. There's no encore. That was the whole thing."
+    me "I love you too."
+    $ clear_stage()
+    return
+
+label date_gazelle(pick):
+    if pick == "movies":
+        say_gazelle "Hood up, glasses on. Do I look like anybody?"
+    elif pick == "restaurant":
+        say_gazelle "The back table. You're a genius."
+    elif pick == "park":
+        say_gazelle "No cameras. I might lie in the grass."
+    elif pick == "icecream":
+        say_gazelle "The vendor's humming my song and has no idea. Don't tell him."
+    elif pick == "stroll":
+        say_gazelle "I used to walk these streets for hours before anyone knew my face."
+    elif pick == "arcade":
+        say_gazelle "There's a dance machine with my song on it. I refuse to lose."
+    return

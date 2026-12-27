@@ -1,0 +1,86 @@
+# Kitty Softpaws. All adults; nothing sexual is shown or described here.
+
+define say_kitty = speaker("kitty", "Kitty Softpaws")
+
+label scene_kitty_2:
+    scene bg market
+    $ stage("kitty", "player")
+    say_kitty "Looking for your wallet?"
+    me "Is it gone?"
+    say_kitty "It was. I put it back. You needed it more than I did."
+    $ clear_stage()
+    return
+
+label scene_kitty_3:
+    scene bg market
+    $ stage("kitty", "player")
+    say_kitty "You didn't even check your pockets this time."
+    me "Should I?"
+    say_kitty "Maybe I was only looking for an excuse to get close."
+    $ clear_stage()
+    return
+
+label scene_kitty_4:
+    scene bg market
+    $ stage("kitty", "player")
+    "She holds up one paw. No claws come out."
+    say_kitty "Someone I trusted took them. That's why they call me Softpaws."
+    me "I'm sorry."
+    say_kitty "Don't pity me. It made me very, very quiet."
+    $ clear_stage()
+    return
+
+label scene_kitty_5:
+    scene bg market
+    $ stage("kitty", "player")
+    say_kitty "Dance with me. Step on my boots and you lose a whisker."
+    "You manage three whole turns. She lets the fourth end against her."
+    say_kitty "Not bad. Who taught you?"
+    me "You. Just now."
+    $ clear_stage()
+    return
+
+label scene_kitty_7:
+    scene bg market
+    $ stage("kitty", "player")
+    say_kitty "I always keep an exit. Window, roof, back door."
+    say_kitty "I just noticed I haven't looked for one all night."
+    "She pulls you down by the collar and kisses you."
+    say_kitty "Don't make that face. I'll take it back."
+    $ clear_stage()
+    return
+
+label scene_kitty_8:
+    scene bg market
+    $ stage("kitty", "player")
+    say_kitty "There was someone once. We were both too good at leaving."
+    me "Are you leaving?"
+    say_kitty "I bought a plant. Do you know what that means for a cat like me?"
+    say_kitty "It means somebody has to water it. So I have to come back."
+    $ clear_stage()
+    return
+
+label scene_kitty_10:
+    scene bg market
+    $ stage("kitty", "player")
+    "She presses something into your paw: a small, old key."
+    say_kitty "Everything I own that I didn't steal is behind that lock. It isn't much."
+    say_kitty "I love you. If you tell anyone I said it first, I'll deny it."
+    me "I love you too."
+    $ clear_stage()
+    return
+
+label date_kitty(pick):
+    if pick == "movies":
+        say_kitty "The thief in this is terrible. Look at those footsteps."
+    elif pick == "restaurant":
+        say_kitty "Order the cream. I'll pay. With my own money, stop staring."
+    elif pick == "park":
+        say_kitty "Rooftops are better, but this will do."
+    elif pick == "icecream":
+        say_kitty "Big sad eyes get me an extra scoop. Watch."
+    elif pick == "stroll":
+        say_kitty "Three unlocked windows on this street. I'm only observing."
+    elif pick == "arcade":
+        say_kitty "The prize counter isn't even guarded. Relax, I'm winning it fairly."
+    return

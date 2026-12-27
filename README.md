@@ -26,7 +26,7 @@ Chapter 2 (Hell) is not built yet.
 | `game/data.rpy` | Characters, requirements, items, missions |
 | `game/story.rpy` | Story events and finales |
 | `game/judy.rpy` | Judy's arc and date lines |
-| `game/scenes.rpy` | Level scenes |
+| `game/cast_<name>.rpy` | Each character's scenes and date lines |
 | `game/slots.rpy` | Blank private slots |
 | `game/stage.rpy` | Conversation display |
 | `game/images.rpy` | Backdrops |
