@@ -26,18 +26,19 @@ label win_shipment:
 # The first time the player sees Nyx at the bar
 label nyx_intro:
     scene bg bar
+    "You've barely got the door open when a chair goes over."
+    "A patron is sprinting straight for you, clutching a very unpaid tab."
     $ stage("nyx", "player")
-    "A patron leans over the counter, grinning at the panther pouring drinks."
-    "\"Come on, gorgeous. One smile. What time do you get off?\""
-    nyx "No. Your drink's there. Enjoy it from your own side of the bar."
-    "He catches her wrist. \"Don't be like that.\""
-    "He is suddenly flat on the counter with his arm behind his back."
-    nyx "I said no. I don't say things twice for free."
-    "She marches him to the door by the scruff and puts him on the pavement."
-    nyx "Come back when you've learned to hear it."
-    "She straightens a glass, then notices you."
-    nyx "And you? Are you going to be trouble, or are you going to sit down?"
-    me "Sit down."
-    nyx "Good answer. I'm Nyx. I'll choose your drink."
+    nyx "Stop him!"
+    "You don't think. Your arm goes out like a bar."
+    "He meets it at full speed. His feet keep going. The rest of him does not."
+    nyx "Oh. Now that was pretty."
+    "She takes her time coming over, plucks the money from his pocket and puts him out with one foot."
+    nyx "Thank you. I'd have caught him, but I'd have had to run, and I don't."
+    me "Glad to help."
+    nyx "I can tell. You look pleased with yourself. It suits you."
+    nyx "Sit. No, not there. Here, where I can look at you."
+    me "Do I get a say?"
+    nyx "You got one. You used it on his neck. I'm Nyx, and I'll choose your drink."
     $ clear_stage()
     return
