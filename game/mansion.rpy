@@ -198,7 +198,7 @@ label mansion_room_chica:
 label mansion_area_chica:
     scene bg kitchen
     $ stage("chica", "player")
-    say_chica "Two ovens! TWO! We're making you dinner first."
+    say_chica "Two ovens! TWO! You can make me dinner right now!"
     $ clear_stage()
     return
 

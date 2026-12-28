@@ -6,6 +6,7 @@ label intro_raid:
     scene bg zpd
     "The wool gives her away. Bellwether is out, and she has been buying up charms."
     "Bring friends."
+    call raid_backup
     return
 
 label win_raid:
@@ -15,6 +16,10 @@ label win_raid:
     return
 
 label win_shipment:
+    scene bg docks
+    $ stage("sly", "player")
+    $ renpy.say(voice_of("sly"), "Nothing personal. I only took the shiny half. Tell the fox in the trench coat I said hi.")
+    "He tips his cap, drops the crate and is gone."
     scene bg estate
     $ stage("mrbig", "player")
     say_mrbig "You did right by my family. I do not forget such things."

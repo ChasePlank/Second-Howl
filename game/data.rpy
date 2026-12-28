@@ -17,10 +17,11 @@ init -2 python:
         ("gym", "Gym", "gym_open"),
         ("hospital", "Hospital", "gym_open"),
         ("dojo", "Dojo", "p2"),
-        ("bar", "Bar", "underside"),
-        ("estate", "Mr. Big's Estate", "underside"),
-        ("dmv", "DMV", "p3"),
-        ("concert", "Concert Hall", "city_open"),
+        ("temple", "Temple", "shifu"),
+        ("bar", "Bar", "chase"),
+        ("estate", "Mr. Big's Estate", "mrbig"),
+        ("dmv", "DMV", "p1"),
+        ("concert", "Concert Hall", "gazelle"),
         ("market", "Night Market", "city_open"),
         ("pizzaplex", "Mega Pizzaplex", "city_open"),
         ("apartment", "Judy's Apartment", "apartment"),
@@ -28,7 +29,7 @@ init -2 python:
         ("mansion", "Your Mansion", "mansion"),
     ]
     # Places that stay off the map entirely until unlocked.
-    HIDDEN = ("mansion",)
+    HIDDEN = ("mansion", "temple")
 
     def C(name, kind, place, slots, flag, gift, lines):
         return {"name": name, "kind": kind, "place": place, "slots": slots,
@@ -44,11 +45,11 @@ init -2 python:
             "You are standing in my way.",
             "Your stance is less terrible.",
             "Stay. The hall is too quiet when you leave."]),
-        "viper": C("Viper", "main", "dojo", DAY, "p2", "ribbon", [
+        "viper": C("Viper", "main", "dojo", DAY, "viper", "ribbon", [
             "Speed isn't rushing, sweetie. Watch.",
             "Look at you, almost graceful!",
             "I slow down for you. I don't do that for just anyone."]),
-        "gazelle": C("Gazelle", "main", "concert", LATE, "concert", "flowers", [
+        "gazelle": C("Gazelle", "main", "concert", LATE, "gazelle", "flowers", [
             "You're the one who kept everybody safe. Thank you.",
             "Rehearsal's better with an audience of one.",
             "Out there they love the songs. You ask how I am."]),
@@ -82,20 +83,24 @@ init -2 python:
             "You're one of mine now. Act like it."]),
         "nick": C("Nick", "rival", "zpd", DAY, "nick_around", None, [
             "New partner audition? Cute.", "Still hanging around, huh?", "Don't get comfortable."]),
-        "flash": C("Flash", "side", "dmv", (0, 1, 2), "p3", None, [
+        "flash": C("Flash", "side", "dmv", (0, 1, 2), "p1", None, [
             "Hello... there.", "Want... to hear... a joke?", "You're... my fastest... friend."]),
         "priscilla": C("Priscilla", "npc", "dmv", (0, 1), "p3", None, [
             "Take... a number.", "Flash told... a joke. I am... still... laughing.",
             "Your form... is on... the top. It will be... Friday."]),
-        "mrbig": C("Mr. Big", "side", "estate", LATE, "underside", None, [
+        "mrbig": C("Mr. Big", "side", "estate", LATE, "mrbig", None, [
             "You come to my house. Be respectful.", "You did right by me.", "You are practically family."]),
+        "shifu": C("Shifu", "npc", "temple", ALL, "shifu", None, [
+            "Again.", "Your posture offends me slightly less.", "Tigress smiles more. I have noticed."]),
+        "oogway": C("Oogway", "npc", "temple", ALL, "shifu", None, [
+            "The peach tree does not hurry.", "You ask where you came from. Ask who you are walking toward.", "There are no accidents. There are very good surprises."]),
         "rita": C("Rita", "npc", "shop", DAY, "chase", "donuts", [
             "No touching unless you're buying.", "Fresh stock in back. Don't sniff it.",
             "Exact change is a love language."]),
         "willow": C("Nurse Willow", "main", "hospital", (3,), "gym_open", "coffee", [
             "Oh, hello! Let me see that scrape.", "I saved you the comfy chair.",
             "Come home safe. I mean it, sweetheart."]),
-        "nyx": C("Nyx", "main", "bar", LATE, "underside", "cherries", [
+        "nyx": C("Nyx", "main", "bar", LATE, "chase", "cherries", [
             "Sit. I'll decide what you're drinking.", "Missed me? Don't answer, I can tell.", "There's my wolf. Come here."]),
         "freddy": C("Freddy", "side", "pizzaplex", ALL, "pizzaplex", None, [
             "Welcome, superstar!", "I am glad you are looking out for us.", "You will always have a place here."]),
@@ -136,7 +141,7 @@ init -2 python:
     ITEMS = {
         "phone": I("Phone", 50, True, "Tracks who you've met, their level and what they need."),
         "carrots": I("Carrot bundle", 10, False, "Fresh from the market."),
-        "cherries": I("Jar of cherries", 15, False, "The dark, expensive kind.", need=[("flag", "underside")]),
+        "cherries": I("Jar of cherries", 15, False, "The dark, expensive kind.", ),
         "donuts": I("Box of donuts", 12, False, "Sprinkled. Extremely sprinkled."),
         "coffee": I("Good coffee", 8, False, "For anyone working late."),
         "dumplings": I("Dumplings", 14, False, "Warm, plain and filling.", need=[("flag", "gym_open")]),
@@ -148,6 +153,7 @@ init -2 python:
         "pizza": I("Party pizza", 18, False, "Extra everything.", need=[("flag", "pizzaplex")]),
         "outfit": I("Sharp outfit", 120, True, "Charm +1.", need=[("flag", "gym_open")], stat="charm"),
         "suit": I("Tailored suit", 350, True, "Charm +1.", need=[("flag", "city_open")], stat="charm"),
+        "salsa_dress": I("Salsa dress", 90, True, "For Carmelita.", need=[("level", "carmelita", 4)]),
         "grapple": I("Grapple line", 200, True, "Agility +1.", where="shop", stat="agility"),
         "earpiece": I("Scanner earpiece", 220, True, "Wits +1.", where="shop", stat="wits"),
     }
@@ -165,17 +171,29 @@ init -2 python:
             ("He's hiding behind a noodle stand.", [("Walk up and talk", "charm", 1), ("Block the exit", "strength", 1)])],
             need=[("item", "phone")], after=["chase"], major=True, sets=["p1"],
             intro="Judy wants the driver who dropped the charm. Call her when you're ready.",
-            win="The driver says a buyer pays for charms like that one. He won't give a name."),
-        "rematch": M("Rematch with the carrier", "zpd", 90, [
-            ("The big carrier swings first.", [("Brace and hold him", "strength", 3)]),
+            win="The driver says a buyer pays for charms like that one. She never gave a name."),
+        "rematch": M("Take down the goat enforcer", "zpd", 90, [
+            ("A goat enforcer is hauling a sack of charms. He lowers his horns.", [("Brace and hold him", "strength", 3)]),
             ("He reaches for the charm.", [("Wrench it away", "strength", 3), ("Trip him", "agility", 2)])],
             need=[("stat", "strength", 3)], after=["outmatched"], major=True, sets=["p2"], risk=True,
-            intro="He's back, and this time you're ready.",
-            win="He goes down. A smaller accomplice slips away too fast to follow. Tigress knows someone who could help with that."),
+            intro="A goat has been asking about the wolf with the charm. This time you're ready.",
+            win="He goes down. The receipts in his sack carry a little sheep-shaped stamp."),
+        "courier": M("The missing courier", "zpd", 120, [
+            ("Hazel, a young hedgehog courier, never came back from her last delivery.", [("Read her delivery slips", "wits", 2), ("Ask along her route", "charm", 2)]),
+            ("Her last pickup was a limousine. The limo service is closed for the night.", [("Slip through the back", "agility", 2), ("Pick the right car", "wits", 3)])],
+            need=[("level", "judy", 6)], after=["underside"], major=True, sets=["mrbig"],
+            intro="Bogo drops a thin file on the desk. 'Hopps, take the wolf.'",
+            win="Hazel is found, and Mr. Big has decided you are worth knowing."),
+        "tai_lung": M("Find Tai Lung", "temple", 250, [
+            ("Shifu has tracked him to the high pass.", [("Climb after him", "agility", 6)]),
+            ("Tai Lung remembers you. He is still very large.", [("Stand your ground", "strength", 8), ("Turn his weight against him", "agility", 8)])],
+            after=["shifu", "outmatched"], major=True, sets=["tai_lung"], risk=True, blocks=2,
+            intro="Shifu: 'I trained him. If he attacked you, I want to know why.'",
+            win="This time you last a great deal longer than four seconds."),
         "shipment": M("Mr. Big's stolen shipment", "estate", 150, [
             ("Flash offers to drive.", [("Call out the turns", "wits", 3), ("Lean into the corners", "agility", 2)]),
-            ("The thieves bail at the docks.", [("Cut them off", "agility", 3), ("Hold the gate", "strength", 4)])],
-            need=[("stat", "agility", 2)], after=["underside"], major=True, sets=["p3", "mansion"], risk=True, blocks=2,
+            ("The thief bails at the docks, ringed tail flicking.", [("Cut them off", "agility", 3), ("Hold the gate", "strength", 4)])],
+            need=[("stat", "agility", 2)], after=["mrbig"], major=True, sets=["p3", "mansion"], risk=True, blocks=2,
             intro="Mr. Big wants his shipment back. He has arranged a driver.",
             win="Flash hits top speed and beams about it very slowly. The crates hold more charms."),
         "pizza_case": M("Survive the night at the Pizzaplex", "pizzaplex", 200, [
@@ -188,8 +206,8 @@ init -2 python:
         "concert": M("Concert security", "concert", 130, [
             ("A charm glints in the front row.", [("Calm the crowd", "charm", 3)]),
             ("The holder runs backstage.", [("Head them off", "agility", 3), ("Predict the exit", "wits", 3)])],
-            after=["city_open"], major=True, sets=["concert"], intro="Gazelle's team wants extra security.",
-            win="The show goes on. Gazelle asks to meet you."),
+            after=["city_open", "gazelle"], major=True, sets=["concert"], intro="Gazelle's team wants extra security.",
+            win="The show goes on, but the holder is small, woolly and gone."),
         "heist": M("The night market heist", "market", 100, [
             ("A cat in boots lifts a charm from a stall.", [("Follow across the awnings", "agility", 4)]),
             ("She draws you into a dead end.", [("See through the feint", "wits", 4), ("Talk it out", "charm", 4)])],
@@ -209,7 +227,7 @@ init -2 python:
             ("Her guards hold the stairs.", [("Break through", "strength", 5), ("Go over them", "agility", 5)]),
             ("She offers you a deal.", [("Turn her down", "charm", 5)]),
             ("The charms are in a puzzle vault.", [("Solve the lock", "wits", 5)])],
-            need=[("allies", 3, 3)], after=["p4"], major=True, sets=["p5"], risk=True, blocks=2,
+            need=[("level", "judy", 8), ("allies", 3, 3)], after=["p4"], major=True, sets=["p5"], risk=True, blocks=2,
             win="Bellwether slips the cuffs and runs, charms and all, toward the old warehouse."),
         "confront": M("Something's bothering Nick", "zpd", 250, [
             ("Nick picks a fight in the middle of a stakeout.", [("Keep your eyes on the job", None, 0)]),
@@ -232,7 +250,7 @@ init -2 python:
         "stakeout": M("Stakeout", "zpd", 60, [("A long night in a small car.", [("Spot the pattern", "wits", 3)])], after=["p1"], need=[("level", "bogo", 2)], blocks=2, bogo=True),
         "backup": M("Raid backup", "zpd", 120, [("The door is barred.", [("Break it in", "strength", 5)])], after=["p2"], need=[("level", "bogo", 4)], blocks=2, risk=True, bogo=True),
         "partners": M("Partner patrol", "zpd", 140, [("You and Judy take the north side.", [("Work as a team", None, 0)])], after=["partner"], bogo=True),
-        "delivery": M("Delivery for Mr. Big", "estate", 70, [("Don't shake the box.", [("Take the back streets", "agility", 3), ("Take your time", None, 0)])], after=["underside"]),
+        "delivery": M("Delivery for Mr. Big", "estate", 70, [("Don't shake the box.", [("Take the back streets", "agility", 3), ("Take your time", None, 0)])], after=["mrbig"]),
         "escort": M("Escort for Mr. Big", "estate", 130, [("Someone is tailing you.", [("Lose them", "agility", 4), ("Stare them down", "strength", 4)])], after=["p3"], blocks=2, risk=True),
         "errand": M("DMV errand", "dmv", 45, [("One form. Seven windows.", [("Wait it out", None, 0)])], after=["p3"], blocks=2),
         "getaway_run": M("High-speed delivery with Flash", "dmv", 90, [("Flash floors it.", [("Navigate", "wits", 3)])], after=["p3"], risk=True),
@@ -256,7 +274,7 @@ init -2 python:
 
     HINTS = [
         ("p1", "'Somebody pays well for odd jewelry. Start with whoever drove that car.'"),
-        ("p2", "'Big fella came through. You'll want more muscle than you've got.'"),
+        ("p2", "'A goat's been asking about you. Get some muscle before you meet him.'"),
         ("p3", "'A small gentleman lost something heavy.'"),
         ("concert", "'Pretty voice, pretty jewelry. Somebody's watching the stage.'"),
         ("kitty", "'Things vanish at the night market after dark.'"),
@@ -268,7 +286,7 @@ init -2 python:
     # Map marker colors.
     MARK_COLORS = {"main": "#ffd34d", "unlock": "#6ee06e", "side": "#6ab8ff", "other": "#d68cff"}
     MARK_NAMES = [("main", "Main story"), ("unlock", "Unlock"), ("side", "Side mission"), ("other", "Group or mansion scene")]
-    MISSION_MARKS = {"getaway": "main", "shipment": "main", "raid": "main",
+    MISSION_MARKS = {"getaway": "main", "courier": "main", "tai_lung": "side", "shipment": "main", "raid": "main",
                      "rematch": "unlock", "concert": "unlock", "heist": "unlock", "mayor": "unlock",
                      "exhibit": "unlock", "pizza_case": "unlock", "confront": "side",
                      "judy_tour": "side", "judy_backup": "side", "judy_pickup": "side", "judy_team": "side"}
@@ -287,7 +305,7 @@ init -2 python:
         "study": ("Study", 800, ("flag", "diane"), ["diane", "carmelita"]),
         "rooftop": ("Rooftop lookout", 700, ("flag", "kitty"), ["kitty"]),
         "infirmary": ("Sick bay", 700, ("flag", "gym_open"), ["willow"]),
-        "lounge": ("Home bar", 800, ("flag", "underside"), ["nyx"]),
+        "lounge": ("Home bar", 800, ("flag", "nyx_intro"), ["nyx"]),
     }
     for key, (name, cost, need, owners) in AREAS.items():
         ITEMS[key] = I(name, cost, True, "An upgrade for the mansion.", where="rooms", need=[need])

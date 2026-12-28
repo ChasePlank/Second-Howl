@@ -78,7 +78,7 @@ label scene_chica_9:
 label scene_chica_10:
     scene bg pizzaplex
     $ stage("chica", "player")
-    say_chica "I made a pizza. The toppings spell something."
+    say_chica "I moved the toppings on your pizza. They spell something."
     "It says I LOVE U in pepperoni. The U is mostly eaten."
     say_chica "I got nervous. I love you!"
     me "I love you too."

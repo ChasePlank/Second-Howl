@@ -1,6 +1,6 @@
 # Free roam: map, locations, phone, shop and missions
 
-default where = "zpd"
+default where = ""
 
 screen hud():
     frame:
@@ -87,6 +87,7 @@ screen phone():
     modal True
     zorder 10
     default tab = "contacts"
+    default page = "main"
     frame:
         align (0.5, 0.5)
         xsize 900
@@ -97,7 +98,7 @@ screen phone():
             hbox:
                 spacing 30
                 textbutton "Contacts" action SetScreenVariable("tab", "contacts")
-                textbutton "Missions" action SetScreenVariable("tab", "missions")
+                textbutton "Journal" action SetScreenVariable("tab", "journal")
                 textbutton "Stats" action SetScreenVariable("tab", "stats")
                 textbutton ("Messages (%d)" % unanswered() if unanswered() else "Messages") action SetScreenVariable("tab", "messages")
                 textbutton "Gallery" action SetScreenVariable("tab", "gallery")
@@ -115,13 +116,19 @@ screen phone():
                                 text "Next: " + next_needs(who) size 18
                         if level("judy") >= 7 and "partner" not in flags:
                             text "Something's bothering Nick."
-                    elif tab == "missions":
-                        for key, m in MISSIONS.items():
-                            if m["major"] and mission_visible(key):
-                                text m["title"]
-                                text "Where: " + place_name(m["place"]) size 18
-                                if m["need"]:
-                                    text "Needs: " + ", ".join(describe(c) for c in m["need"]) size 18
+                    elif tab == "journal":
+                        hbox:
+                            spacing 30
+                            for key, title in (("main", "Main"), ("bonds", "Relationships"), ("side", "Side missions")):
+                                textbutton title action SetScreenVariable("page", key)
+                        for heading, where_line, needs in journal(page):
+                            text heading
+                            if where_line:
+                                text where_line size 18
+                            if needs:
+                                text needs size 18
+                        if not journal(page):
+                            text "Nothing here yet."
                     elif tab == "messages":
                         if not messages:
                             text "No messages yet."
@@ -212,6 +219,10 @@ label location:
         call run_group(target)
     elif verb == "shop":
         call screen shop(target)
+    elif verb == "shifu":
+        $ raise_stat("strength")
+        $ train("agility")
+        "Shifu runs you until your legs argue."
     elif verb == "train":
         $ train(target)
         "You put in the work."
@@ -266,6 +277,11 @@ label run_mission(key):
         "[intro]"
     $ step = 0
     $ won = True
+    if m.get("lines_in"):
+        call play_lines(m["lines_in"])
+    if m.get("game"):
+        call expression m["game"]
+        $ won = _return
     while won and step < len(m["steps"]):
         $ prompt = m["steps"][step][0]
         "[prompt]"
@@ -288,6 +304,9 @@ label run_mission(key):
         "[win]"
         $ pay_text = "You earned $%d." % mission_pay(key)
         "[pay_text]"
+        if m.get("lines_win"):
+            call play_lines(m["lines_win"])
+            $ clear_stage()
         if renpy.has_label("win_" + key):
             call expression "win_" + key
             $ clear_stage()

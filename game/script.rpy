@@ -12,6 +12,9 @@ define carmelita = speaker("carmelita", "Carmelita")
 define vanessa = speaker("vanessa", "Vanessa")
 define blitzo = speaker("blitzo", "Blitzø")
 define nyx = speaker("nyx", "Nyx")
+define willow = speaker("willow", "Nurse Willow")
+define chica = speaker("chica", "Chica")
+define mrbig = speaker("mrbig", "Mr. Big")
 
 label splashscreen:
     if persistent.locked:

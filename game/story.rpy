@@ -2,21 +2,17 @@
 
 label story_events:
     if "p1" in flags and "outmatched" not in flags:
-        scene bg zootopia
-        "A charm carrier the size of a doorway steps out of an alley."
-        "You last about four seconds."
-        scene bg hospital
-        "You wake up in hospital with Judy in the chair beside you."
-        $ stage("judy", "player")
-        judy "He threw you like a sack of laundry. There's someone at the gym who can fix that."
-        $ set_flag("outmatched")
-        $ set_flag("gym_open")
-        $ where = "hospital"
+        call flattened
     if "p2" in flags and "underside" not in flags:
-        $ stage("judy", "player")
-        judy "The accomplice talked about a collector. The money runs through places I can't go in uniform."
-        "Your map now shows a bar and Mr. Big's estate."
+        $ stage("bogo", "judy", "player")
+        bogo "A courier is missing. Hedgehog, young, last seen carrying a small parcel. Find her."
         $ set_flag("underside")
+    if "chase" in flags and level("judy") >= 3 and "gazelle" not in flags:
+        call meet("gazelle")
+        $ set_flag("gazelle")
+    if level("tigress") >= 3 and "viper" not in flags:
+        call meet("viper")
+        $ set_flag("viper")
     if "p3" in flags and "city_open" not in flags:
         $ stage("bogo", "clawhauser", "player")
         bogo "Charms are turning up around public events. Concert hall, night market, City Hall. Go."
@@ -28,8 +24,18 @@ label story_events:
         carmelita "I've followed these charms across three countries. Try to keep up."
         $ set_flag("carmelita")
         $ met.add("carmelita")
-    if "chase" in flags and day >= 2:
+    if "chase" in flags and day >= 2 and "nick_around" not in flags:
+        call meet("nick")
         $ set_flag("nick_around")
+    if where == "zpd" and "bogo_intro" not in flags and "chase" in flags:
+        call meet("bogo")
+        $ set_flag("bogo_intro")
+    if where == "shop" and "rita_intro" not in flags:
+        call meet("rita")
+        $ set_flag("rita_intro")
+    if where == "gym" and "tigress_intro" not in flags:
+        call meet("tigress")
+        $ set_flag("tigress_intro")
     if where == "pizzaplex" and "vanessa_brief" not in flags:
         scene bg pizzaplex
         $ stage("vanessa", "player")
@@ -39,7 +45,7 @@ label story_events:
         vanessa "Get to the control room after dark. If they catch you, you don't walk out."
         $ set_flag("vanessa_brief")
         $ met.add("vanessa")
-    if where == "bar" and "nyx_intro" not in flags and "nyx" in present("bar"):
+    if where == "bar" and "nyx_intro" not in flags:
         $ seen_scenes.append(("nyx_intro", "Nyx: first meeting"))
         call nyx_intro
         $ set_flag("nyx_intro")
@@ -83,7 +89,7 @@ label nick_leaves:
 
 label chapter_end:
     scene bg warehouse
-    "The charms rise off the floor in a ring. The warehouse door opens onto red light."
+    "The charms rise off the floor in a ring. The warehouse door opens onto the same red light."
     $ stage("bellwether", "player")
     bellwether "Too late. Somewhere down there, somebody will appreciate what I can do."
     "She jumps."

@@ -12,7 +12,10 @@ init -1 python:
         path = "images/char/%s.png" % key
         if renpy.loadable(path):
             return path
-        name = "You" if key == "player" else CHARS.get(key, {}).get("name", key.title())
+        name = person(key)
+        # The stalker is only ever a silhouette.
+        if key == "stalker":
+            return Fixed(Solid("#08080a"), xysize=(360, 600))
         return Fixed(Solid("#8a8f99"), Text(name, align=(0.5, 0.4)), xysize=(360, 600))
 
     def positions(keys):

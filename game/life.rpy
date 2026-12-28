@@ -28,8 +28,8 @@ init python:
                                                           ("You go through old witness statements over coffee.", "You read every page. Nobody reads every page.")]),
         "roxy": ("Practice on the raceway", "agility", 4, 60, [("You run laps until the lights flicker.", "Almost kept up. Almost!"),
                                                                ("You time her solos and give notes.", "Fine, the second one was better. Don't get used to being right.")]),
-        "chica": ("Cook the lunch rush", "strength", 2, 50, [("Forty pizzas in an hour. Flour everywhere.", "Teamwork tastes amazing!"),
-                                                             ("You haul sacks while she spins dough.", "You carried two at once! I'm naming a pizza after you.")]),
+        "chica": ("Cook for Chica", "strength", 2, 50, [("You knead and bake while she cheers from the counter.", "You made that? For me? I'm naming a slice after you."),
+                                                       ("You haul flour and fill a tray. She 'tests' half of it.", "Quality control! You passed!")]),
         "willow": ("Help on the night ward", "wits", 2, 45, [("You fold blankets and keep a scared patient talking.", "He fell asleep. You have a kind voice, you know that?"),
                                                              ("You restock the cabinets while she checks charts.", "Every label facing front. Oh, you're wonderful.")]),
         "nyx": ("Tend the bar", "charm", 3, 55, [("You pour, mostly into the glass. Nyx watches from the corner.", "Keep smiling like that and they'll tip. I'll allow it."),
@@ -91,7 +91,7 @@ init python:
     }
 
     def voice_of(who):
-        return slow_speaker(who, CHARS[who]["name"]) if who in ("flash", "priscilla") else speaker(who, CHARS[who]["name"])
+        return slow_speaker(who, person(who)) if who in ("flash", "priscilla") else speaker(who, person(who))
 
     def deliver_message(who, lvl):
         text = MESSAGES.get(who, {}).get(lvl)
@@ -150,7 +150,7 @@ init python:
         "diane": {"lantern": "I'm supposed to give a speech. Let's be briefly impossible to find.", "snow": "I have excellent aim. Don't tell the press.", "fair": "I'm judging pies. I'll need a very honest assistant.", "beach": "No memos until sunset. Confiscate my phone."},
         "carmelita": {"lantern": "Crowds, open flames... I'm not working. I'm not.", "snow": "You hit me first. That's assault on an inspector.", "fair": "That vendor's scale is off. ...Later. I'll deal with it later.", "beach": "One hour of doing nothing. Time me."},
         "roxy": {"lantern": "Which lantern looks most like me? Choose carefully.", "snow": "Snow in the joints is not glamorous!", "fair": "Photo booth. Six strips. No arguments.", "beach": "Waterproof paint. Mostly. Stay close."},
-        "chica": {"lantern": "Do they serve food under the lanterns? They do!", "snow": "I made a snow pizza. Do not eat it. I tried.", "fair": "I'm entering the pie contest as a judge AND a fan.", "beach": "Sandwiches! Emphasis on the sand, sadly."},
+        "chica": {"lantern": "Do they serve food under the lanterns? They do!", "snow": "There's a pizza shape in the snow. I licked it. Don't.", "fair": "I'm entering the pie contest as a judge AND a fan.", "beach": "Sandwiches! Emphasis on the sand, sadly."},
         "willow": {"lantern": "I wished for a quiet ward and a happy you.", "snow": "Mittens on, both of you. I mean both mittens.", "fair": "I brought bandages. And tickets! Mostly tickets.", "beach": "Sunscreen first. Hold still, please."},
         "nyx": {"lantern": "Pretty. Now stand here, where the light is good on you.", "snow": "I'm cold. You'll be fixing that. Arm, please.", "fair": "Win me something large. You'll carry it.", "beach": "You may bring me a drink. With the little umbrella."},
     }
@@ -190,7 +190,7 @@ init python:
         "diane": ["I move that dessert be served first. All in favor?", "No city business tonight. Ask me Monday."],
         "carmelita": ["Who moved my holster? It was right there.", "This is good. Don't make me say it twice."],
         "roxy": ["So who cooked? Because I set the table beautifully.", "Look at me when I'm telling a story."],
-        "chica": ["I made extra! I made extra of the extra!", "Is anyone going to finish that?"],
+        "chica": ["Please tell me there's extra. Of the extra!", "Is anyone going to finish that?"],
         "willow": ["Everybody drink some water, please.", "I love this. Everyone home and nobody hurt."],
         "nyx": ["I'm pouring. You'll have what I give you.", "Look at this table. You've been busy, darling."],
     }

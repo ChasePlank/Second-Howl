@@ -16,6 +16,34 @@ init python:
                 return name
         return "Not around"
 
+    # Journal pages: (title, where, what you still need)
+    def journal(page):
+        out = []
+        def entry(m, who=None):
+            unmet = [describe(c) for c in m["need"] if not met_need(c)]
+            title = "%s: %s" % (CHARS[who]["name"], m["title"]) if who else m["title"]
+            return (title, "Where: " + place_name(m["place"]), "Needs: " + ", ".join(unmet) if unmet else "Ready")
+        if page == "bonds":
+            for who in sorted((w for w in MAINS if w in store.met), key=lambda w: CHARS[w]["name"]):
+                if CHARS[who]["flag"] not in store.flags:
+                    continue
+                mine = [k for k, m in MISSIONS.items() if m.get("quest") == who or (who == "judy" and k.startswith("judy_"))]
+                open_now = [k for k in mine if mission_visible(k)]
+                for k in open_now:
+                    out.append(entry(MISSIONS[k], who))
+                if not open_now:
+                    ahead = [MISSIONS[k]["quest_level"] for k in mine if MISSIONS[k].get("quest") and k not in store.flags]
+                    if ahead:
+                        out.append(("%s: next quest at level %d" % (CHARS[who]["name"], min(ahead)), "", ""))
+        else:
+            for k, m in MISSIONS.items():
+                if m.get("quest") or k.startswith("judy_") or not mission_visible(k):
+                    continue
+                is_main = m["major"] and MISSION_MARKS.get(k) in ("main", "unlock")
+                if is_main == (page == "main"):
+                    out.append(entry(m))
+        return out
+
     def icon_for(who):
         path = "images/icon/%s.png" % who
         if renpy.loadable(path):

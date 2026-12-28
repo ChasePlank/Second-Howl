@@ -186,6 +186,9 @@ init python:
         m = MISSIONS[key]
         if not all(f in store.flags for f in m["after"]):
             return False
+        # Personal quests stay out of sight until the level that starts them.
+        if m.get("quest") and level(m["quest"]) < m["quest_level"]:
+            return False
         return not (m["major"] and m["sets"][0] in store.flags)
 
     def mission_pay(key):
@@ -295,6 +298,7 @@ init python:
             "gym": [("Train strength", ("train", "strength"))],
             "dojo": [("Train agility", ("train", "agility"))],
             "zpd": [("Study case files (wits)", ("train", "wits"))],
+            "temple": [("Train with Shifu (strength and agility)", ("shifu", None)), ("Sit with Oogway (wits)", ("train", "wits"))],
             "bar": [("Mingle (charm)", ("train", "charm")), ("Ask Nyx what's going around", ("hint", None))],
             "warehouse": [("Open the door", ("door", None))],
         }
