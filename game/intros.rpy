@@ -34,6 +34,8 @@ init -1 python:
         "roxy": "Obviously I'm here. You can't have a finale without me.",
         "chica": "I brought snacks and a very heavy baking tray!",
         "willow": "I'm your medic. Try not to need me.",
+        "krystal": "I can hear exactly where they are waiting. Follow me.",
+        "mal0": "i already took pictures of every guard. here",
         "nyx": "Someone's been rude to you. I've come to show them the door.",
     }
 

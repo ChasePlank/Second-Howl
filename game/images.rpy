@@ -62,6 +62,7 @@ init python:
         ("overlook", "#241a3a"),
         ("limo", "#101014"),
         ("portal_red", "#7a0f14"),
+        ("crash_site", "#2a2030"),
     ]:
         path = "images/bg/%s.png" % name
         renpy.image("bg " + name, path if renpy.loadable(path) else Solid(color))

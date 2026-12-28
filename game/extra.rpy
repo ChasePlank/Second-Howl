@@ -14,7 +14,7 @@ init python:
         for key, name, flag in PLACES:
             if flag in store.flags and who in present(key):
                 return name
-        return "Not around"
+        return "On your phone" if who == "mal0" else "Not around"
 
     # Journal pages: (title, where, what you still need)
     def journal(page):

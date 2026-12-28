@@ -60,6 +60,8 @@ screen city_map():
                 textbutton "Back" action Rollback()
                 if "phone" in inventory:
                     textbutton "Phone" action Show("phone")
+                if "mal0" in flags:
+                    textbutton "MalO app" action Return("mal0")
 
 screen contact(who):
     modal True
@@ -189,6 +191,10 @@ label city:
     $ where = _return
     if where == "wait":
         $ pass_time(1)
+        jump city
+    if where == "mal0":
+        $ where = ""
+        call mal0_app
         jump city
 
 label location:

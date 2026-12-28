@@ -8,7 +8,7 @@ default event_count = 0
 default events_seen = set()
 
 init python:
-    MAINS = ["judy", "tigress", "viper", "gazelle", "kitty", "diane", "carmelita", "roxy", "chica", "willow", "nyx"]
+    MAINS = ["judy", "tigress", "viper", "gazelle", "kitty", "diane", "carmelita", "roxy", "chica", "willow", "nyx", "krystal", "mal0"]
 
     # who: (job, stat, needed, pay, [(narration, her line), ...])
     JOBS = {
@@ -32,6 +32,8 @@ init python:
                                                        ("You haul flour and fill a tray. She 'tests' half of it.", "Quality control! You passed!")]),
         "willow": ("Help on the night ward", "wits", 2, 45, [("You fold blankets and keep a scared patient talking.", "He fell asleep. You have a kind voice, you know that?"),
                                                              ("You restock the cabinets while she checks charts.", "Every label facing front. Oh, you're wonderful.")]),
+        "krystal": ("Practice staff forms", "agility", 3, 50, [("She knows where you'll step before you do. You try not thinking.", "Better! For a moment your mind was beautifully empty."),
+                                                              ("You hold the target while she spins the staff.", "You did not even blink. You trust me.")]),
         "nyx": ("Tend the bar", "charm", 3, 55, [("You pour, mostly into the glass. Nyx watches from the corner.", "Keep smiling like that and they'll tip. I'll allow it."),
                                                  ("A rowdy table gets loud. You talk them down.", "Handled. I was almost disappointed. I like throwing them out.")]),
     }
@@ -90,6 +92,16 @@ init python:
                 6: "You miss things people say. Sharpen those wits before I tell you more."},
     }
 
+    MESSAGES["krystal"] = {2: "It's Krystal. Willow lent me this device. The fruit here is wonderful, when I can get it.",
+                           3: "I hear the whole ward at night. A clever mind nearby would quiet them. Read with me?",
+                           5: "I have walked nowhere but a hallway for weeks. Is there somewhere with grass?",
+                           7: "I dreamed of Cerinia. I would like not to be alone tonight."}
+    MESSAGES["mal0"] = {2: "[image: you, asleep on the new sofa] you forgot the blanket",
+                        3: "[image: your front hall, a tall shape by the stairs] do you see me",
+                        5: "[image: the hall mirror] look in the glass",
+                        6: "walk with me tonight. i'll be in the windows",
+                        7: "i can almost feel the door handle"}
+
     def voice_of(who):
         return slow_speaker(who, person(who)) if who in ("flash", "priscilla") else speaker(who, person(who))
 
@@ -101,7 +113,7 @@ init python:
         return False
 
     def job_ready(who, place):
-        return (who in JOBS and CHARS[who]["place"] == place and who in present(place)
+        return (who in JOBS and home_of(who) == place and (who != "krystal" or "q_krystal_4" in store.flags) and who in present(place)
                 and level(who) >= 2 and store.jobbed.get(who) != store.day)
 
     def dinner_guests():
@@ -111,12 +123,13 @@ init python:
         return len(dinner_guests()) >= 3 and store.slot >= 2 and store.dinner_day != store.day
 
     def event_companions():
-        return [w for w in MAINS if w in store.met and CHARS[w]["flag"] in store.flags]
+        return [w for w in MAINS if w in store.met and CHARS[w]["flag"] in store.flags
+                and (w != "mal0" or "q_mal0_8" in store.flags)]
 
 label do_job(who):
     $ title, stat, needed, pay, scenes = JOBS[who]
     $ jobbed[who] = day
-    scene expression "bg " + CHARS[who]["place"]
+    scene expression "bg " + home_of(who)
     if renpy.random.randint(1, 100) <= success_chance(stat, needed):
         $ narration, line = renpy.random.choice(scenes)
         $ voice = voice_of(who)
@@ -154,6 +167,8 @@ init python:
         "willow": {"lantern": "I wished for a quiet ward and a happy you.", "snow": "Mittens on, both of you. I mean both mittens.", "fair": "I brought bandages. And tickets! Mostly tickets.", "beach": "Sunscreen first. Hold still, please."},
         "nyx": {"lantern": "Pretty. Now stand here, where the light is good on you.", "snow": "I'm cold. You'll be fixing that. Arm, please.", "fair": "Win me something large. You'll carry it.", "beach": "You may bring me a drink. With the little umbrella."},
     }
+    EVENT_LINES["krystal"] = {"lantern": "On Cerinia we sent lights up for those we missed. Hold this one with me.", "snow": "I can hear where you're aiming. You will not hit me.", "fair": "I promise not to read the guessing-game man's mind. Twice.", "beach": "Sun, sand and nobody chasing me. I could stay."}
+    EVENT_LINES["mal0"] = {"lantern": "so many lights. i only took a picture of one thing", "snow": "footprints. look. those are mine", "fair": "photo booth. this time we're both in it", "beach": "warm. i didn't know what warm was"}
 
 label special_event:
     $ key, event_name, backdrop, opening = EVENTS[event_count % len(EVENTS)]
@@ -194,6 +209,8 @@ init python:
         "willow": ["Everybody drink some water, please.", "I love this. Everyone home and nobody hurt."],
         "nyx": ["I'm pouring. You'll have what I give you.", "Look at this table. You've been busy, darling."],
     }
+    DINNER_LINES["krystal"] = ["Someone is thinking about seconds. Several someones.", "A full table. I had forgotten the sound."]
+    DINNER_LINES["mal0"] = ["i have a chair", "[[She takes a picture of the whole table and looks at it for a long time.]"]
     # (first, her line, second, her reply): used when both are at the table.
     DINNER_PAIRS = [
         ("judy", "I still can't believe I'm passing you the salt.", "gazelle", "Believe it. And pass it back."),
@@ -202,6 +219,8 @@ init python:
         ("roxy", "Tell them I'm the best dancer here.", "chica", "You're the best dancer here who isn't me!"),
         ("willow", "Could you take it easy on him tonight? He's still bruised.", "nyx", "I'll be gentle, honey. Since you asked so nicely."),
         ("diane", "Officer, I assume off-duty means off the record?", "judy", "Depends what you say, Mayor."),
+        ("krystal", "You worried about me all shift. I could hear it.", "willow", "Then eat your greens and I'll think about something else."),
+        ("kitty", "Stop appearing behind my chair.", "mal0", "you stop taking forks"),
     ]
 
 label family_dinner:

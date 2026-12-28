@@ -89,6 +89,19 @@ init python:
                 ("I like it when you choose.", "Honest. I reward that.", "What if I fall asleep?", "On my shoulder. You'll be forgiven once.")],
             6: [("I'm listening now. Tell me.", "Not yet. But you've got the right face for it.", "What did I miss?", "That I like you. Keep up.")],
         },
+        "krystal": {
+            2: [("I'll bring a whole basket.", "Then I shall pretend to share.", "Willow doesn't feed you?", "She does. Soup. So much soup.")],
+            3: [("Pick the book. I'll read it aloud.", "Read it in your head. I like that voice better.", "What do you hear at night?", "Worry, mostly. And one patient singing.")],
+            5: [("There's a park. I'll take you.", "Green, and quiet, and you. Yes.", "Can your leg manage grass?", "My leg will do as it is told.")],
+            7: [("You won't be. I'm on my way.", "Thank you. I could feel you say it.", "Do you want to talk about it?", "No. Only sit where I can hear you.")],
+        },
+        "mal0": {
+            2: [("Thank you for the thought.", "you are not angry. ok. ok good", "That's a little creepy.", "sorry. i will knock. i do not have hands yet")],
+            3: [("I see you. Hi.", "hi. hi. hi", "Where are you standing?", "where you were five seconds ago")],
+            5: [("I'm looking. You look nice.", "nobody has said. saving this", "Which mirror?", "the big one. i fixed my hair. come see")],
+            6: [("Meet me in every window.", "yes. i will not miss one", "People will think I'm vain.", "let them. look at me")],
+            7: [("Keep trying. I'll hold it open.", "you want me on this side. say it again tomorrow", "What happens if you get through?", "i find out what your fur feels like")],
+        },
     }
 
     def chat_step(who, lvl):

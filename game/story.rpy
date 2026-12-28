@@ -13,6 +13,10 @@ label story_events:
     if level("tigress") >= 3 and "viper" not in flags:
         call meet("viper")
         $ set_flag("viper")
+    if "gym_open" in flags and level("willow") >= 3 and "krystal" not in flags:
+        call krystal_crash
+    if "mansion" in flags and "phone" in inventory and "mal0" not in flags:
+        call mal0_install
     if "p3" in flags and "city_open" not in flags:
         $ stage("bogo", "clawhauser", "player")
         bogo "Charms are turning up around public events. Concert hall, night market, City Hall. Go."

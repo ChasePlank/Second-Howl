@@ -102,6 +102,12 @@ init -2 python:
             "Come home safe. I mean it, sweetheart."]),
         "nyx": C("Nyx", "main", "bar", LATE, "chase", "cherries", [
             "Sit. I'll decide what you're drinking.", "Missed me? Don't answer, I can tell.", "There's my wolf. Come here."]),
+        "krystal": C("Krystal", "main", "hospital", ALL, "krystal", "fruit", [
+            "I can feel you being careful with me. You needn't stop.",
+            "You think very loudly. I don't mind it.",
+            "I looked for home for so long. I stopped looking when you walked in."]),
+        "mal0": C("Mal0", "main", "mansion", ALL, "mal0", None, [
+            "i saw you at the door today", "you looked for me first. i liked that", "i'm not watching anymore. i'm with you"]),
         "freddy": C("Freddy", "side", "pizzaplex", ALL, "pizzaplex", None, [
             "Welcome, superstar!", "I am glad you are looking out for us.", "You will always have a place here."]),
         "monty": C("Monty", "side", "pizzaplex", LATE, "pizzaplex", None, [
@@ -149,6 +155,7 @@ init -2 python:
         "flowers": I("Bouquet", 20, False, "Fit for a dressing room.", need=[("flag", "city_open")]),
         "trinket": I("Shiny trinket", 25, False, "Probably not stolen.", need=[("flag", "city_open")]),
         "book": I("Hardback book", 22, False, "Something thoughtful.", need=[("flag", "city_open")]),
+        "fruit": I("Fruit basket", 16, False, "Bright, sweet and good for someone healing.", need=[("flag", "krystal")]),
         "grooming": I("Grooming kit", 24, False, "Only the best brushes.", need=[("flag", "pizzaplex")]),
         "pizza": I("Party pizza", 18, False, "Extra everything.", need=[("flag", "pizzaplex")]),
         "outfit": I("Sharp outfit", 120, True, "Charm +1.", need=[("flag", "gym_open")], stat="charm"),
@@ -270,7 +277,7 @@ init -2 python:
     # A favorite date is worth one extra point.
     FAVORITES = {"judy": "stroll", "tigress": "park", "viper": "icecream", "gazelle": "restaurant",
                  "kitty": "stroll", "diane": "restaurant", "carmelita": "movies", "roxy": "arcade", "chica": "icecream",
-                 "willow": "park", "nyx": "movies"}
+                 "willow": "park", "nyx": "movies", "krystal": "park", "mal0": "stroll"}
 
     HINTS = [
         ("p1", "'Somebody pays well for odd jewelry. Start with whoever drove that car.'"),
@@ -292,7 +299,7 @@ init -2 python:
                      "judy_tour": "side", "judy_backup": "side", "judy_pickup": "side", "judy_team": "side"}
 
     # Mansion rooms, bought through Mr. Big. They go in ITEMS so the shop screen can sell them.
-    MOVERS = ["judy", "tigress", "viper", "gazelle", "kitty", "diane", "carmelita", "roxy", "chica", "willow", "nyx"]
+    MOVERS = ["judy", "tigress", "viper", "gazelle", "kitty", "diane", "carmelita", "roxy", "chica", "willow", "nyx", "krystal", "mal0"]
     for who in MOVERS:
         ITEMS["bed_" + who] = I("%s's room" % CHARS[who]["name"], 300, True, "A room of her own.",
                                 where="rooms", need=[("level", who, 10)])
@@ -303,7 +310,7 @@ init -2 python:
         "garden": ("Garden", 600, ("flag", "city_open"), ["judy"]),
         "studio": ("Music studio", 900, ("flag", "concert"), ["gazelle", "roxy"]),
         "study": ("Study", 800, ("flag", "diane"), ["diane", "carmelita"]),
-        "rooftop": ("Rooftop lookout", 700, ("flag", "kitty"), ["kitty"]),
+        "rooftop": ("Rooftop lookout", 700, ("flag", "kitty"), ["kitty", "krystal"]),
         "infirmary": ("Sick bay", 700, ("flag", "gym_open"), ["willow"]),
         "lounge": ("Home bar", 800, ("flag", "nyx_intro"), ["nyx"]),
     }

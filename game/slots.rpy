@@ -216,3 +216,39 @@ label private_nyx_10:
     "[[Private slot: Nyx, level 10]"
     $ end_cg()
     return
+
+label private_krystal_8:
+    $ start_cg("krystal", 8, "hotel")
+    "[[Private slot: Krystal, level 8]"
+    $ end_cg()
+    return
+
+label private_krystal_9:
+    $ start_cg("krystal", 9, "bedroom")
+    "[[Private slot: Krystal, level 9]"
+    $ end_cg()
+    return
+
+label private_krystal_10:
+    $ start_cg("krystal", 10, "bedroom")
+    "[[Private slot: Krystal, level 10]"
+    $ end_cg()
+    return
+
+label private_mal0_8:
+    $ start_cg("mal0", 8, "hotel")
+    "[[Private slot: Mal0, level 8]"
+    $ end_cg()
+    return
+
+label private_mal0_9:
+    $ start_cg("mal0", 9, "bedroom")
+    "[[Private slot: Mal0, level 9]"
+    $ end_cg()
+    return
+
+label private_mal0_10:
+    $ start_cg("mal0", 10, "bedroom")
+    "[[Private slot: Mal0, level 10]"
+    $ end_cg()
+    return

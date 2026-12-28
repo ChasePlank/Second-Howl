@@ -219,6 +219,12 @@ init python:
     def lives_at_mansion(who):
         return "mansion" in store.flags and CHARS[who]["kind"] == "main" and level(who) >= cap(who)
 
+    def home_of(who):
+        # Krystal leaves the hospital once she has recovered.
+        if who == "krystal" and "q_krystal_4" in store.flags:
+            return "dojo"
+        return CHARS[who]["place"]
+
     def present(place):
         out = []
         for who, c in CHARS.items():
@@ -226,9 +232,12 @@ init python:
                 continue
             if c["flag"] not in store.flags:
                 continue
+            # Until she can use reflections, Mal0 is only on the phone.
+            if who == "mal0" and level(who) < 5:
+                continue
             # Maxed mains keep their jobs, and are at the mansion the rest of the time.
             if store.slot in c["slots"]:
-                home = c["place"]
+                home = home_of(who)
             elif lives_at_mansion(who):
                 home = "mansion"
             else:
