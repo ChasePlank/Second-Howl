@@ -20,7 +20,9 @@ init python:
     def journal(page):
         out = []
         def entry(m, who=None):
-            unmet = [describe(c) for c in m["need"] if not met_need(c)]
+            link = LINKS.get(next((k for k, v in MISSIONS.items() if v is m), None))
+            unmet = [describe(c) + (" (%s)" % link[2] if link and c == ("level", link[0], link[1]) else "")
+                     for c in m["need"] if not met_need(c)]
             title = "%s: %s" % (CHARS[who]["name"], m["title"]) if who else m["title"]
             return (title, "Where: " + place_name(m["place"]), "Needs: " + ", ".join(unmet) if unmet else "Ready")
         if page == "bonds":

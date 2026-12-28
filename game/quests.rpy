@@ -27,7 +27,7 @@ init -1 python:
         [("bg", "alley"), ("stage", "tigress viper player"), ("tigress", "A scroll has been taken from the hall where I trained."),
          ("viper", "She means she's upset, sweetie. So we're all going.")],
         [("bg", "mountain_path"), ("The scroll's seal points up a long mountain path. Tigress doesn't slow once.", None),
-         ("bg", "temple"), ("tigress", "Master Shifu trained me here. I learned to hit things very hard."),
+         ("bg", "temple"), ("tigress", "Master Shifu trained us here. I learned to hit things very hard."),
          ("viper", "She was the serious one. Still is."), (P, "Did you like it here?"),
          ("tigress", "I liked being good at something. Today I like that you came.")],
         need=[("flag", "viper")], after=["gym_open"])
@@ -202,6 +202,38 @@ init -1 python:
         [("nyx", "No counter, no crowd. Just me, and I decide what happens next."),
          ("nyx", "Next, you put your head here and tell me about your week. All of it.")],
         after=["chase"])
+
+    # Characters are linked: each quest needs progress with someone else.
+    # key: (who, level, why, a line in the quest's opening)
+    LINKS = {
+        "judy_backup": ("tigress", 3, "she teaches you a takedown", "Tigress's takedown is fresh in your arms."),
+        "judy_team": ("tigress", 6, "she trains you for trouble like this", "You've been drilling with Tigress for exactly this."),
+        "q_tigress_4": ("viper", 3, "she trained at the same hall", ("viper", "That scroll taught me too, you know.")),
+        "q_tigress_8": ("viper", 6, "she'll back you both up with Shifu", ("viper", "I'll soften him up first. He can never say no to me.")),
+        "q_viper_4": ("tigress", 3, "they trained together and search as a pair", ("tigress", "We learned to track together. You take the left. I will take the right.")),
+        "q_viper_8": ("gazelle", 6, "she sings for the recital", ("gazelle", "Live music, just for you. No charge and no cameras.")),
+        "q_gazelle_4": ("tigress", 3, "she teaches you to watch and wait", ("tigress", "Stay still. Let him think you are asleep. Then he is yours.")),
+        "q_gazelle_8": ("kitty", 6, "she can slip her past the cameras", ("kitty", "Three cameras on that block, all looking the other way. You're welcome.")),
+        "q_kitty_4": ("nyx", 3, "she knows the fence", ("nyx", "Your fence drinks at my bar. He's in the back booth, darling.")),
+        "q_kitty_8": ("carmelita", 6, "she has a file on who hired him", ("carmelita", "I pulled the client's file. You did not get this from me.")),
+        "q_diane_4": ("kitty", 3, "she gets you into the records", ("kitty", "The records room? Door's open. It wasn't a minute ago.")),
+        "q_diane_8": ("carmelita", 6, "she runs security for the gala", ("carmelita", "I have every exit. You watch her.")),
+        "q_carmelita_4": ("nyx", 3, "she teaches you to salsa", ("nyx", "Hips, darling. I didn't spend an evening on you for you to stand like that.")),
+        "q_carmelita_8": ("kitty", 6, "she knows how a thief thinks", ("kitty", "He won't take the street. A good thief goes up. Head for the rooftops.")),
+        "q_roxy_4": ("chica", 3, "she joins the pit crew", ("chica", "Pit crew reporting! I brought wrenches and pretzels!")),
+        "q_roxy_8": ("gazelle", 6, "she knows about stage fright", ("gazelle", "I still shake before every show. Tell her that. Then stand where she can see you.")),
+        "q_chica_8": ("roxy", 6, "she knows Chica's secret favorite", ("roxy", "Never skimp on the cheese. You didn't hear it from me.")),
+        "q_willow_4": ("tigress", 3, "she helps lift the patients", ("tigress", "Point at whatever needs lifting.")),
+        "q_willow_8": ("viper", 6, "she shares her soup recipe", ("viper", "My soup cures anything, sweetie. Even things people haven't really got.")),
+        "q_nyx_4": ("judy", 3, "she has dealt with this regular before", ("judy", "That one again? I'm off duty, but I can stay in the corner.")),
+        "q_nyx_8": ("willow", 6, "she talks her into a night off", ("willow", "I told her she looked tired. She didn't even argue with me.")),
+    }
+    for key, (who, lvl, why, line) in LINKS.items():
+        MISSIONS[key]["need"].append(("level", who, lvl))
+        if isinstance(line, tuple):
+            MISSIONS[key]["lines_in"] = MISSIONS[key]["lines_in"] + [line]
+        else:
+            MISSIONS[key]["intro"] = (MISSIONS[key]["intro"] + " " + line).strip()
 
 # Plays a list of scripted lines.
 label play_lines(lines):
