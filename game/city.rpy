@@ -99,7 +99,7 @@ screen phone():
                 textbutton "Contacts" action SetScreenVariable("tab", "contacts")
                 textbutton "Missions" action SetScreenVariable("tab", "missions")
                 textbutton "Stats" action SetScreenVariable("tab", "stats")
-                textbutton "Messages" action SetScreenVariable("tab", "messages")
+                textbutton ("Messages (%d)" % unanswered() if unanswered() else "Messages") action SetScreenVariable("tab", "messages")
                 textbutton "Gallery" action SetScreenVariable("tab", "gallery")
                 textbutton "Close" action Hide("phone")
             viewport:
@@ -126,8 +126,19 @@ screen phone():
                         if not messages:
                             text "No messages yet."
                         for sent, sender, body in messages:
+                            $ lvl = message_level(sender, body)
                             text "%s, day %d" % (CHARS[sender]["name"], sent)
                             text body size 18
+                            for mine, answer in chats.get((sender, lvl), []):
+                                text "You: " + mine size 18 xpos 40
+                                text answer size 18
+                            if chat_open(sender, lvl):
+                                for option, warm in chat_options(sender, lvl):
+                                    textbutton option:
+                                        xpos 40
+                                        text_size 18
+                                        action Function(send_reply, sender, lvl, warm)
+                            null height 12
                     elif tab == "gallery":
                         if not seen_scenes:
                             text "Scenes you unlock show up here."

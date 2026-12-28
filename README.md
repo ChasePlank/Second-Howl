@@ -29,6 +29,7 @@ Chapter 2 (Hell) is not built yet.
 | `game/judy.rpy` | Judy's arc and date lines |
 | `game/cast_<name>.rpy` | Each character's scenes and date lines |
 | `game/life.rpy` | Character jobs, phone messages, events, family dinner |
+| `game/replies.rpy` | Replies to phone messages |
 | `game/slots.rpy` | Blank private slots |
 | `game/stage.rpy` | Conversation display |
 | `game/images.rpy` | Backdrops |
