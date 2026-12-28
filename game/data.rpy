@@ -17,7 +17,6 @@ init -2 python:
         ("gym", "Gym", "gym_open"),
         ("hospital", "Hospital", "gym_open"),
         ("dojo", "Dojo", "p2"),
-        ("van", "Finnick's Van", "underside"),
         ("bar", "Bar", "underside"),
         ("estate", "Mr. Big's Estate", "underside"),
         ("dmv", "DMV", "p3"),
@@ -88,8 +87,6 @@ init -2 python:
         "priscilla": C("Priscilla", "npc", "dmv", (0, 1), "p3", None, [
             "Take... a number.", "Flash told... a joke. I am... still... laughing.",
             "Your form... is on... the top. It will be... Friday."]),
-        "finnick": C("Finnick", "side", "van", ALL, "underside", None, [
-            "What are you lookin' at?", "Cash first. Questions never.", "You're alright. Tell nobody."]),
         "mrbig": C("Mr. Big", "side", "estate", LATE, "underside", None, [
             "You come to my house. Be respectful.", "You did right by me.", "You are practically family."]),
         "rita": C("Rita", "npc", "shop", DAY, "chase", "donuts", [
@@ -151,8 +148,8 @@ init -2 python:
         "pizza": I("Party pizza", 18, False, "Extra everything.", need=[("flag", "pizzaplex")]),
         "outfit": I("Sharp outfit", 120, True, "Charm +1.", need=[("flag", "gym_open")], stat="charm"),
         "suit": I("Tailored suit", 350, True, "Charm +1.", need=[("flag", "city_open")], stat="charm"),
-        "grapple": I("Grapple line", 200, True, "Agility +1.", where="van", stat="agility"),
-        "earpiece": I("Scanner earpiece", 220, True, "Wits +1.", where="van", stat="wits"),
+        "grapple": I("Grapple line", 200, True, "Agility +1.", where="shop", stat="agility"),
+        "earpiece": I("Scanner earpiece", 220, True, "Wits +1.", where="shop", stat="wits"),
     }
 
     def M(title, place, pay, steps, need=(), after=(), major=False, blocks=1, sets=(),

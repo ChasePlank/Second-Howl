@@ -11,7 +11,6 @@ init python:
         ("gym", "#5f4040"),
         ("hospital", "#7f9f9f"),
         ("dojo", "#40604a"),
-        ("van", "#4f4436"),
         ("bar", "#33203a"),
         ("estate", "#2f2f2f"),
         ("dmv", "#66665a"),

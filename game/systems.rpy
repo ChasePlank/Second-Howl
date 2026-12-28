@@ -292,7 +292,6 @@ init python:
             out.append(("Talk renovations with Mr. Big", ("shop", "rooms")))
         extra = {
             "shop": [("Browse the shop", ("shop", "shop"))],
-            "van": [("See what's in the back", ("shop", "van"))],
             "gym": [("Train strength", ("train", "strength"))],
             "dojo": [("Train agility", ("train", "agility"))],
             "zpd": [("Study case files (wits)", ("train", "wits"))],

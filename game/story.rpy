@@ -15,7 +15,7 @@ label story_events:
     if "p2" in flags and "underside" not in flags:
         $ stage("judy", "player")
         judy "The accomplice talked about a collector. The money runs through places I can't go in uniform."
-        "Your map now shows Finnick's van, a bar and Mr. Big's estate."
+        "Your map now shows a bar and Mr. Big's estate."
         $ set_flag("underside")
     if "p3" in flags and "city_open" not in flags:
         $ stage("bogo", "clawhauser", "player")
