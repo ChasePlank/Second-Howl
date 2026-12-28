@@ -40,22 +40,20 @@ label scene_carmelita_5:
     return
 
 label scene_carmelita_6:
-    scene bg zpd
-    $ stage("carmelita", "player")
+    $ start_cg("carmelita", 6, "zpd")
     carmelita "Hold still. You've got my report in your teeth."
     "A quick, light kiss lands at the corner of your mouth."
     carmelita "Don't read into it. ...Read into it a little."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_carmelita_7:
-    scene bg zpd
-    $ stage("carmelita", "player")
+    $ start_cg("carmelita", 7, "zpd")
     carmelita "You've been looking at me like that all shift."
     "She shuts the file, pulls you up out of the chair and kisses you properly, with all the fire she usually saves for suspects."
     "Her tail gives her away the entire time."
     carmelita "If you tell Bogo, I'll deny it and then arrest you."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_carmelita_8:

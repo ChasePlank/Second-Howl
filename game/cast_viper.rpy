@@ -42,22 +42,20 @@ label scene_viper_5:
     return
 
 label scene_viper_6:
-    scene bg dojo
-    $ stage("viper", "player")
+    $ start_cg("viper", 6, "dojo")
     say_viper "Lean down, you're too tall. A little more."
     "She gives you the lightest kiss, right on the nose, then one on the lips."
     say_viper "Two! I'm very generous today."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_viper_7:
-    scene bg dojo
-    $ stage("viper", "player")
+    $ start_cg("viper", 7, "dojo")
     say_viper "I've been giving you little pecks and being so well behaved."
     "She loops behind your neck and draws you into a long, proper kiss, warm and unhurried."
     "For once she has nothing bright to say right away."
     say_viper "Oh my. Give me a second, sweetie. All my coils went soft."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_viper_8:

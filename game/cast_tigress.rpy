@@ -43,24 +43,22 @@ label scene_tigress_5:
     return
 
 label scene_tigress_6:
-    scene bg gym
-    $ stage("tigress", "player")
+    $ start_cg("tigress", 6, "gym")
     say_tigress "Close your eyes."
     "Something soft touches your mouth, barely, and is gone."
     say_tigress "That was practice."
     me "How was it?"
     say_tigress "I will need a great deal more practice."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_tigress_7:
-    scene bg gym
-    $ stage("tigress", "player")
+    $ start_cg("tigress", 7, "gym")
     say_tigress "I have practiced restraint all my life. I am setting it down."
     "She draws you in with both arms and kisses you fully, fierce at first and then very tender."
     "When it ends she keeps her forehead against yours, breathing hard."
     say_tigress "No form for that. Good."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_tigress_8:

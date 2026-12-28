@@ -41,22 +41,20 @@ label scene_chica_5:
     return
 
 label scene_chica_6:
-    scene bg pizzaplex
-    $ stage("chica", "player")
+    $ start_cg("chica", 6, "pizzaplex")
     say_chica "You've got sauce on your lip."
     "She takes care of it with a little kiss that clicks."
     say_chica "Mm. Pepperoni. And you."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_chica_7:
-    scene bg pizzaplex
-    $ stage("chica", "player")
+    $ start_cg("chica", 7, "pizzaplex")
     say_chica "I'm not hungry. Isn't that weird? I just want this."
     "She wraps you up in both arms and kisses you properly, slow and warm, until the oven timer gives up."
     say_chica "Oh no, the pizza!"
     "She doesn't move an inch toward it."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_chica_8:

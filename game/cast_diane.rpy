@@ -44,22 +44,20 @@ label scene_diane_5:
     return
 
 label scene_diane_6:
-    scene bg cityhall
-    $ stage("diane", "player")
+    $ start_cg("diane", 6, "cityhall")
     say_diane "There's something on your collar. Allow me."
     "She straightens it and steals a small, neat kiss on the way past."
     say_diane "Old habits. I did leave you something this time."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_diane_7:
-    scene bg cityhall
-    $ stage("diane", "player")
+    $ start_cg("diane", 7, "cityhall")
     say_diane "I have been terribly proper about this. It's exhausting."
     "She sets her glasses on the desk and kisses you, unhurried and thorough, as though every meeting has been cancelled."
     "They have not. The intercom buzzes twice."
     say_diane "Let it buzz. I'm governing."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_diane_8:

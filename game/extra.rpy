@@ -55,7 +55,7 @@ init python:
                     found.add(mission_mark(key))
         if any(g["place"] == place and group_visible(k) and group_ready(k) for k, g in GROUPS.items()):
             found.add("other")
-        if place == "mansion" and mansion_pending():
+        if place == "mansion" and (mansion_pending() or (dinner_ready() and store.dinner_day == 0)):
             found.add("other")
         return [kind for kind, name in MARK_NAMES if kind in found]
 

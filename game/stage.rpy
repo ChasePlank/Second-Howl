@@ -3,6 +3,7 @@
 # Character art: game/images/char/<key>.png (player.png for the player).
 
 default on_stage = []
+default cg_mode = False
 
 init -1 python:
     from functools import partial
@@ -15,33 +16,48 @@ init -1 python:
         return Fixed(Solid("#8a8f99"), Text(name, align=(0.5, 0.4)), xysize=(360, 600))
 
     def positions(keys):
+        # key: (x center, y of feet, zoom)
         others = [k for k in keys if k != "player"]
-        out = {}
+        if len(keys) > 6:
+            # A full table: two rows side by side, player at the right end of the front row.
+            line = others + (["player"] if "player" in keys else [])
+            half = len(line) // 2
+            zoom = 0.5 if len(line) <= 12 else 0.42
+            out = {}
+            for row, feet in ((line[:half], 320), (line[half:], 650)):
+                for i, k in enumerate(row):
+                    out[k] = ((i + 0.5) / len(row), feet, zoom)
+            return out
+        zoom = 0.75 if len(keys) > 4 else 1.0
+        if len(keys) > 4:
+            line = others + (["player"] if "player" in keys else [])
+            return dict((k, ((i + 0.5) / len(line), 720, zoom)) for i, k in enumerate(line))
+        xs = {}
         if "player" in keys:
-            out["player"] = 0.85
-            left = others
-            right = []
+            xs["player"] = 0.82
+            left, right = others, []
         else:
-            left = others[::2]
-            right = others[1::2]
+            left, right = others[::2], others[1::2]
         step = min(0.3, 0.62 / max(1, len(left) - 1))
         for i, k in enumerate(left):
-            out[k] = 0.08 + step * i
+            xs[k] = 0.18 + step * i
         for i, k in enumerate(right):
-            out[k] = 0.92 - 0.3 * i
-        return out
+            xs[k] = 0.82 - 0.3 * i
+        return dict((k, (x, 720, zoom)) for k, x in xs.items())
 
     def draw_stage(speaker=None):
-        for key, x in positions(store.on_stage).items():
+        for key, (x, feet, zoom) in positions(store.on_stage).items():
             active = key == speaker
             look = Transform(
-                xalign=x, yalign=1.0,
-                zoom=1.0 if active else 0.85,
+                xpos=x, xanchor=0.5, ypos=feet, yanchor=1.0,
+                zoom=zoom * (1.0 if active else 0.85),
                 matrixcolor=IdentityMatrix() if active else SaturationMatrix(0.4) * BrightnessMatrix(-0.3))
             renpy.show("cast_" + key, what=char_image(key), at_list=[look], zorder=2 if active else 1)
 
     def stage(*keys):
         clear_stage()
+        if store.cg_mode:
+            return
         store.on_stage = list(keys)
         draw_stage()
 
@@ -51,7 +67,7 @@ init -1 python:
         store.on_stage = []
 
     def focus(key, event, **kwargs):
-        if event != "begin":
+        if event != "begin" or store.cg_mode:
             return
         if key not in store.on_stage:
             store.on_stage = store.on_stage + [key]

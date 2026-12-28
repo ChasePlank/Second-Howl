@@ -42,22 +42,20 @@ label scene_nyx_5:
     return
 
 label scene_nyx_6:
-    scene bg bar
-    $ stage("nyx", "player")
+    $ start_cg("nyx", 6, "bar")
     nyx "Closing time. You may have one."
     "She tips your chin up and brushes a light kiss across your mouth."
     nyx "One. Come back tomorrow and see if I'm generous."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_nyx_7:
-    scene bg bar
-    $ stage("nyx", "player")
+    $ start_cg("nyx", 7, "bar")
     "The last customer is gone. She turns the sign and comes around the counter."
     nyx "I've been rationing you. I'm finished."
     "She walks you back against the bar, lifts your chin and kisses you deeply, taking her time, entirely in charge of when it ends."
     nyx "You may breathe now."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_nyx_8:

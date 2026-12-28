@@ -44,6 +44,8 @@ label story_events:
         call nyx_intro
         $ set_flag("nyx_intro")
         $ met.add("nyx")
+    if "chase" in flags and day >= next_event_day and event_companions():
+        call special_event
     $ clear_stage()
     while scene_queue:
         $ who_up, level_up = scene_queue.pop(0)
@@ -81,12 +83,14 @@ label nick_leaves:
 
 label chapter_end:
     scene bg warehouse
-    "The last charm turns warm. The warehouse door opens onto red light."
-    "Someone stumbles out, swearing."
-    $ stage("blitzo", "player")
-    blitzo "Okay, who the fuck has been moving our stuff?"
+    "The charms rise off the floor in a ring. The warehouse door opens onto red light."
+    $ stage("bellwether", "player")
+    bellwether "Too late. Somewhere down there, somebody will appreciate what I can do."
+    "She jumps."
+    me "Not getting away that easy."
     $ clear_stage()
+    "You jump after her. The red light closes over you."
     "End of chapter 1. Chapter 2, Hell, is not built yet."
-    "You can keep playing in Zootopia."
+    "For now you're returned to just before the jump, so you can keep playing."
     $ set_flag("chapter1_done")
     jump city

@@ -42,22 +42,20 @@ label scene_gazelle_5:
     return
 
 label scene_gazelle_6:
-    scene bg concert
-    $ stage("gazelle", "player")
+    $ start_cg("gazelle", 6, "concert")
     say_gazelle "The car's waiting. I have thirty seconds."
     "She spends them well: one soft kiss, light as a hum."
     say_gazelle "Twenty of those seconds were nerves."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_gazelle_7:
-    scene bg concert
-    $ stage("gazelle", "player")
+    $ start_cg("gazelle", 7, "concert")
     say_gazelle "No curtain call, no car, nowhere to be."
     "She steps close, takes your face in her hands and kisses you the way she sings a last verse, with all of it."
     "It goes on until the stage lights time out."
     say_gazelle "I don't think I could write that down if I tried."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_gazelle_8:

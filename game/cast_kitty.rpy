@@ -42,23 +42,21 @@ label scene_kitty_5:
     return
 
 label scene_kitty_6:
-    scene bg market
-    $ stage("kitty", "player")
+    $ start_cg("kitty", 6, "market")
     say_kitty "You're too easy to sneak up on."
     "A kiss brushes your mouth, and she is three steps away before you blink."
     say_kitty "If you want it back, catch me."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_kitty_7:
-    scene bg market
-    $ stage("kitty", "player")
+    $ start_cg("kitty", 7, "market")
     say_kitty "I'm not running this time."
     "She backs you against the wall of the stall and kisses you properly, long and slow, claws nowhere and tail wrapped round your leg."
     say_kitty "Don't you dare look smug."
     me "Who, me?"
     say_kitty "Fine. Look smug. You've earned it."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_kitty_8:

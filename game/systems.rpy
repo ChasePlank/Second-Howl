@@ -88,7 +88,10 @@ init python:
             return False
         store.points[who] = 0
         store.levels[who] = level(who) + 1
-        renpy.notify("%s is now level %d" % (CHARS[who]["name"], store.levels[who]))
+        note = "%s is now level %d" % (CHARS[who]["name"], store.levels[who])
+        if deliver_message(who, store.levels[who]) and "phone" in store.inventory:
+            note += ". New message from %s" % CHARS[who]["name"]
+        renpy.notify(note)
         if who == "judy" and store.levels[who] >= APARTMENT_LEVEL:
             set_flag("apartment")
         store.scene_queue.append((who, store.levels[who]))
@@ -260,6 +263,14 @@ init python:
                 out.append(("Ask %s on a date" % name, ("date", who)))
             if can_gift(who):
                 out.append(("Give %s: %s" % (name, ITEMS[CHARS[who]["gift"]]["name"]), ("gift", who)))
+        for who in present(place):
+            if job_ready(who, place):
+                title, stat, needed, pay, scenes = JOBS[who]
+                chance = success_chance(stat, needed)
+                odds = "" if chance == 100 else ", %d%% chance" % chance
+                out.append(("Job with %s: %s ($%d%s)" % (CHARS[who]["name"], title, pay, odds), ("job", who)))
+        if place == "mansion" and dinner_ready():
+            out.append(("{color=%s}Family dinner{/color}" % MARK_COLORS["other"], ("dinner", None)))
         for key, m in MISSIONS.items():
             if m["place"] == place and mission_visible(key):
                 kind = mission_mark(key)

@@ -42,22 +42,20 @@ label scene_willow_5:
     return
 
 label scene_willow_6:
-    scene bg hospital
-    $ stage("willow", "player")
+    $ start_cg("willow", 6, "hospital")
     say_willow "Hold very still. This is a new treatment."
     "She rises on her toes and gives you the softest little kiss."
     say_willow "Did it help? It helped me."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_willow_7:
-    scene bg hospital
-    $ stage("willow", "player")
+    $ start_cg("willow", 7, "hospital")
     say_willow "My shift ended ten minutes ago, and I'm not going anywhere."
     "She closes the curtain, takes your face gently in her hands and kisses you, long and warm and certain."
     "Her ears are pink, but this time she doesn't apologize."
     say_willow "I've wanted to do that properly for so long."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_willow_8:

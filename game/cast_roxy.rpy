@@ -43,22 +43,20 @@ label scene_roxy_5:
     return
 
 label scene_roxy_6:
-    scene bg pizzaplex
-    $ stage("roxy", "player")
+    $ start_cg("roxy", 6, "pizzaplex")
     say_roxy "Lipstick check. Come here."
     "She plants a light kiss and inspects you."
     say_roxy "Purple's your color. Keep it on."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_roxy_7:
-    scene bg pizzaplex
-    $ stage("roxy", "player")
+    $ start_cg("roxy", 7, "pizzaplex")
     say_roxy "I practiced this in the mirror. Don't laugh."
     "Then she forgets whatever she practiced, pulls you close and kisses you long and deep, her claws careful at your back."
     "She doesn't check the mirror afterward. Not once."
     say_roxy "...Was I good? No. Don't answer. I could tell."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_roxy_8:

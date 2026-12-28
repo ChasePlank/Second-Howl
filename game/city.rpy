@@ -99,6 +99,7 @@ screen phone():
                 textbutton "Contacts" action SetScreenVariable("tab", "contacts")
                 textbutton "Missions" action SetScreenVariable("tab", "missions")
                 textbutton "Stats" action SetScreenVariable("tab", "stats")
+                textbutton "Messages" action SetScreenVariable("tab", "messages")
                 textbutton "Gallery" action SetScreenVariable("tab", "gallery")
                 textbutton "Close" action Hide("phone")
             viewport:
@@ -121,6 +122,12 @@ screen phone():
                                 text "Where: " + place_name(m["place"]) size 18
                                 if m["need"]:
                                     text "Needs: " + ", ".join(describe(c) for c in m["need"]) size 18
+                    elif tab == "messages":
+                        if not messages:
+                            text "No messages yet."
+                        for sent, sender, body in messages:
+                            text "%s, day %d" % (CHARS[sender]["name"], sent)
+                            text body size 18
                     elif tab == "gallery":
                         if not seen_scenes:
                             text "Scenes you unlock show up here."
@@ -186,6 +193,10 @@ label location:
         "[gift_name] is pleased."
     elif verb == "mission":
         call run_mission(target)
+    elif verb == "job":
+        call do_job(target)
+    elif verb == "dinner":
+        call family_dinner
     elif verb == "group":
         call run_group(target)
     elif verb == "shop":

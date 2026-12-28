@@ -78,23 +78,21 @@ label after_judy_6:
     return
 
 label scene_judy_6:
-    scene bg apartment
-    $ stage("judy", "player")
+    $ start_cg("judy", 6, "apartment")
     judy "You've got a crumb. Right there. Hold still."
     "There is no crumb. She kisses you, light and quick."
     judy "...I've been planning that since breakfast."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label scene_judy_7:
-    scene bg park
-    $ stage("judy", "player")
+    $ start_cg("judy", 7, "park")
     judy "I kept telling myself those little kisses were enough."
     me "Were they?"
     judy "Not even close."
     "She pulls you down by both sides of your collar. This kiss is slow and deep, and neither of you hurries to end it."
     judy "Wow. Okay. I'm going to be useless at briefing tomorrow."
-    $ clear_stage()
+    $ end_cg()
     return
 
 label after_judy_7:

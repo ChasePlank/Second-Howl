@@ -213,7 +213,7 @@ init -2 python:
             ("She offers you a deal.", [("Turn her down", "charm", 5)]),
             ("The charms are in a puzzle vault.", [("Solve the lock", "wits", 5)])],
             need=[("allies", 3, 3)], after=["p4"], major=True, sets=["p5"], risk=True, blocks=2,
-            win="Bellwether goes back in cuffs. The charms tug, all together, toward the old warehouse."),
+            win="Bellwether slips the cuffs and runs, charms and all, toward the old warehouse."),
         "confront": M("Something's bothering Nick", "zpd", 250, [
             ("Nick picks a fight in the middle of a stakeout.", [("Keep your eyes on the job", None, 0)]),
             ("The suspect bolts while he's talking.", [("Cover Judy", None, 0)])],
