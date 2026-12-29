@@ -26,10 +26,29 @@ init -2 python:
         ("pizzaplex", "Mega Pizzaplex", "city_open"),
         ("apartment", "Judy's Apartment", "apartment"),
         ("warehouse", "Abandoned Warehouse", "p5"),
+        ("park", "Park", "chase"),
+        ("restaurant", "Noodle House", "chase"),
+        ("icecream", "Ice Cream Shop", "chase"),
+        ("theater", "Movie Theater", "chase"),
+        ("arcade", "Arcade", "chase"),
+        ("night_rooftops", "Rooftops", "city_open"),
+        ("museum", "Museum", "city_open"),
+        ("dance_hall", "Dance Hall", "city_open"),
+        ("raceway", "Raceway", "pizzaplex"),
+        ("tigress_home", "Tigress's Place", "home_tigress"),
+        ("viper_home", "Viper's Place", "home_viper"),
+        ("gazelle_home", "Gazelle's Penthouse", "home_gazelle"),
+        ("kitty_home", "Kitty's Loft", "home_kitty"),
+        ("diane_home", "Diane's Townhouse", "home_diane"),
+        ("carmelita_home", "Carmelita's Flat", "home_carmelita"),
+        ("roxy_room", "Roxy's Room", "home_roxy"),
+        ("chica_room", "Chica's Room", "home_chica"),
+        ("willow_home", "Willow's House", "home_willow"),
+        ("nyx_home", "Nyx's Place", "home_nyx"),
         ("mansion", "Your Mansion", "mansion"),
     ]
     # Places that stay off the map entirely until unlocked.
-    HIDDEN = ("mansion", "temple")
+    HIDDEN = ("mansion", "temple", "tigress_home", "viper_home", "gazelle_home", "kitty_home", "diane_home", "carmelita_home", "roxy_room", "chica_room", "willow_home", "nyx_home")
 
     def C(name, kind, place, slots, flag, gift, lines):
         return {"name": name, "kind": kind, "place": place, "slots": slots,
@@ -114,6 +133,36 @@ init -2 python:
             "Outta my way.", "You play golf? Didn't think so.", "Okay. You're not bad."]),
         "vanessa": C("Vanessa", "side", "pizzaplex", ALL, "city_open", "coffee", [
             "We're closed.", "Nights are long. Company helps.", "Thanks for believing me."]),
+    }
+
+    # Where everyone is: (Morning, Noon, Evening, Night). None means they are not out.
+    # Night workers sleep in the morning. A home shows on the map at level 4.
+    SCHEDULE = {
+        "judy":       ("zpd", "zpd", "park", "apartment"),
+        "tigress":    ("gym", "gym", "restaurant", "tigress_home"),
+        "viper":      ("dojo", "dojo", "icecream", "viper_home"),
+        "gazelle":    ("gazelle_home", "park", "concert", "gazelle_home"),
+        "kitty":      ("kitty_home", "night_rooftops", "market", "market"),
+        "diane":      ("cityhall", "cityhall", "museum", "diane_home"),
+        "carmelita":  ("zpd", "zpd", "dance_hall", "carmelita_home"),
+        "roxy":       ("roxy_room", "raceway", "pizzaplex", "pizzaplex"),
+        "chica":      ("chica_room", "arcade", "pizzaplex", "pizzaplex"),
+        "willow":     ("willow_home", "park", "hospital", "hospital"),
+        "nyx":        ("nyx_home", "theater", "bar", "bar"),
+        "krystal":    ("dojo", "park", "market", "hospital"),
+        "mal0":       ("mansion", "park", "mansion", "mansion"),
+        "clawhauser": ("zpd", "zpd", "icecream", None),
+        "bogo":       ("zpd", "zpd", "restaurant", None),
+        "nick":       ("zpd", "zpd", "arcade", None),
+        "flash":      ("dmv", "dmv", "raceway", None),
+        "priscilla":  ("dmv", "dmv", "park", None),
+        "mrbig":      (None, "restaurant", "estate", "estate"),
+        "rita":       ("shop", "shop", "market", None),
+        "vanessa":    (None, "park", "pizzaplex", "pizzaplex"),
+        "freddy":     ("pizzaplex", "park", "pizzaplex", "pizzaplex"),
+        "monty":      ("pizzaplex", "arcade", "pizzaplex", "pizzaplex"),
+        "shifu":      ("temple", "temple", "temple", "temple"),
+        "oogway":     ("temple", "temple", "temple", "temple"),
     }
 
     MAX_LEVEL = {"main": 10, "side": 5, "rival": 1, "npc": 1}

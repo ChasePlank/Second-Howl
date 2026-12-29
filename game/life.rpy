@@ -113,7 +113,9 @@ init python:
         return False
 
     def job_ready(who, place):
-        return (who in JOBS and home_of(who) == place and (who != "krystal" or place == "dojo") and who in present(place)
+        # Jobs happen where they work. Krystal's is staff practice at the dojo.
+        work = "dojo" if who == "krystal" else CHARS[who]["place"]
+        return (who in JOBS and place == work and who in present(place)
                 and level(who) >= 2 and store.jobbed.get(who) != store.day)
 
     def dinner_guests():

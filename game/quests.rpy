@@ -220,8 +220,8 @@ init -1 python:
         [("krystal", "I thought that when she flew again, I would go. I had it all planned, those first weeks."),
          ("krystal", "You mended the one thing that could take me away from you. No one has ever given me such a gift."),
          ("krystal", "I want to stay. Not because I cannot leave. Because I can."),
-         ("krystal", "Is there room for me in that very large house?"), (P, "There's been room."),
-         ("Krystal moves into the mansion.", None)],
+         ("krystal", "I have been sleeping in your house like a guest. May I call it home?"), (P, "It already is."),
+         ("She keeps the ship, and unpacks the last bag she had left in it.", None)],
         need=[("flag", "ship_hull"), ("flag", "ship_engine"), ("flag", "ship_computer"), ("flag", "mansion")], after=["krystal"])
 
     # Repairing Krystal's ship, once she is on her feet. They show under her in the journal.

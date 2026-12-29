@@ -94,6 +94,8 @@ init python:
         renpy.notify(note)
         if who == "judy" and store.levels[who] >= APARTMENT_LEVEL:
             set_flag("apartment")
+        if store.levels[who] >= APARTMENT_LEVEL and who in MOVERS:
+            set_flag("home_" + who)
         store.scene_queue.append((who, store.levels[who]))
         return True
 
@@ -218,20 +220,31 @@ init python:
 
     def lives_at_mansion(who):
         # Krystal moves in when she chooses to stay, without waiting for level 10.
+        # Krystal has nowhere else to go, so she moves in once she is healed.
         if who == "krystal":
-            return "q_krystal_8" in store.flags
+            return "mansion" in store.flags and "q_krystal_4" in store.flags
         return "mansion" in store.flags and CHARS[who]["kind"] == "main" and level(who) >= cap(who)
 
     def home_of(who):
-        # Krystal stays in the hospital around the clock until she has healed.
-        # After that she moves around, and sleeps at the mansion once she decides to stay.
-        if who == "krystal" and "q_krystal_4" in store.flags and "p2" in store.flags:
-            if store.slot == 3 and "q_krystal_8" in store.flags:
+        # Where this character is right now.
+        if who == "krystal":
+            # The hospital around the clock until healed, then out and about.
+            if "q_krystal_4" not in store.flags:
+                return "hospital"
+            if store.slot == 3 and "mansion" in store.flags:
                 return "mansion"
-            if store.slot >= 2 and "city_open" in store.flags:
-                return "market"
-            return "dojo"
-        return CHARS[who]["place"]
+        if who == "mal0" and "q_mal0_8" not in store.flags:
+            return "mansion"
+        place = SCHEDULE[who][store.slot]
+        if place and lives_at_mansion(who) and place == home_address(who):
+            return "mansion"
+        return place
+
+    def home_address(who):
+        # The slot spent sleeping: morning for night workers, night for everyone else.
+        if who not in MOVERS:
+            return None
+        return SCHEDULE[who][0] if SCHEDULE[who][3] in ("bar", "hospital", "pizzaplex", "market") else SCHEDULE[who][3]
 
     def present(place):
         out = []
@@ -243,17 +256,9 @@ init python:
             # Until she can use reflections, Mal0 is only on the phone.
             if who == "mal0" and level(who) < 5:
                 continue
-            # Maxed mains keep their jobs, and are at the mansion the rest of the time.
-            if store.slot in c["slots"]:
-                home = home_of(who)
-            elif lives_at_mansion(who):
-                home = "mansion"
-            else:
-                continue
-            if home == place:
+            # A closed place (a home you haven't been invited to) shows nobody.
+            if home_of(who) == place and place_open(place):
                 out.append(who)
-        if place == "apartment" and store.slot == 3 and not lives_at_mansion("judy"):
-            out.append("judy")
         return out
 
     def open_places():
