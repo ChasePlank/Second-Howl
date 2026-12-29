@@ -94,8 +94,6 @@ init python:
         renpy.notify(note)
         if who == "judy" and store.levels[who] >= APARTMENT_LEVEL:
             set_flag("apartment")
-        if store.levels[who] >= APARTMENT_LEVEL and who in MOVERS:
-            set_flag("home_" + who)
         store.scene_queue.append((who, store.levels[who]))
         return True
 
@@ -261,6 +259,18 @@ init python:
                 out.append(who)
         return out
 
+    def sleep_here(place):
+        # Evenings and nights only: the cot first, then the rented room, then the mansion.
+        if store.slot < 2:
+            return False
+        if place == "zpd":
+            return "cot" in store.flags and "room_found" not in store.flags
+        return place in ("rented_room", "mansion")
+
+    def sleep_until_morning():
+        store.day += 1
+        store.slot = 0
+
     def open_places():
         return [(k, n) for k, n, f in PLACES if f in store.flags or k not in HIDDEN]
 
@@ -325,6 +335,8 @@ init python:
             "warehouse": [("Open the door", ("door", None))],
         }
         out += extra.get(place, [])
+        if sleep_here(place):
+            out.append(("Sleep until morning", ("sleep", None)))
         out.append(("Back to the map", ("back", None)))
         return out
 

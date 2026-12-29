@@ -109,4 +109,5 @@ label chase_try:
     $ clear_stage()
     $ set_flag("chase")
     $ met.update(["judy", "clawhauser"])
+    call cot_night
     jump city

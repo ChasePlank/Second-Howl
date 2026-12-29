@@ -156,6 +156,8 @@ screen phone():
                     else:
                         for s in STATS:
                             text "%s: %d" % (s.title(), stats[s])
+                        if "room" in flags:
+                            text "Rent: $%d, due day %d" % (RENT, rent_due)
 
 screen shop(where_sold):
     modal True
@@ -223,6 +225,10 @@ label location:
         call family_dinner
     elif verb == "group":
         call run_group(target)
+    elif verb == "sleep":
+        scene bg black
+        "You sleep."
+        $ sleep_until_morning()
     elif verb == "shop":
         call screen shop(target)
     elif verb == "shifu":

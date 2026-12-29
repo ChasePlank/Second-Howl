@@ -63,14 +63,8 @@ init python:
         ("limo", "#101014"),
         ("portal_red", "#7a0f14"),
         ("crash_site", "#2a2030"),
-        ("tigress_home", "#4a3a4a"),
-        ("viper_home", "#4a3a4a"),
-        ("gazelle_home", "#4a3a4a"),
-        ("kitty_home", "#4a3a4a"),
-        ("diane_home", "#4a3a4a"),
-        ("carmelita_home", "#4a3a4a"),
-        ("chica_room", "#4a3a4a"),
-        ("nyx_home", "#4a3a4a"),
+        ("cot", "#3a3a48"),
+        ("rented_room", "#5a4638"),
     ]:
         path = "images/bg/%s.png" % name
         renpy.image("bg " + name, path if renpy.loadable(path) else Solid(color))

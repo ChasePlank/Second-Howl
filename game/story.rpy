@@ -1,6 +1,7 @@
 # Story events that fire on their own, plus finales
 
 label story_events:
+    call housing_events
     if "p1" in flags and "outmatched" not in flags:
         call flattened
     if "p2" in flags and "underside" not in flags:
