@@ -210,32 +210,50 @@ init -1 python:
         [("Ten steps to the window. She takes an eleventh just to prove something.", None),
          ("willow", "Discharged! I'm so proud I could cry. I'm going to, a little."),
          ("krystal", "There is a school here that practices with staves. I will rebuild my strength there."),
-         ("From now on you'll find Krystal at the dojo.", None)],
+         ("Krystal is out of the hospital. Look for her at the dojo, and around town. Her ship still needs work.", None)],
         after=["krystal"])
 
-    add_quest("krystal", 8, "The Cerinian staff", "market", [
-        ("A trader has it wrapped in sailcloth and calls it a lamp post.", [("Haggle him down", "charm", 6), ("Prove what it really is", "wits", 6)]),
-        ("He changes his mind and runs with it.", [("Cut him off", "agility", 6), ("Grab the other end", "strength", 6)])],
-        [("bg", "market"), ("stage", "krystal kitty player"), ("krystal", "My staff. I can hear it. It is somewhere among these stalls."),
-         ("krystal", "It is the last thing I have from home.")],
-        [("The crystal lights the moment her paw closes on it.", None), ("bg", "night_rooftops"), ("stage", "krystal player"),
-         ("krystal", "With this I could send a signal home... to where home was. Or to the friends I flew with."),
-         ("krystal", "Not tonight. Tonight I want to stay exactly here.")],
-        need=[("night",)], after=["krystal"])
+    add_quest("krystal", 8, "Her ship", "hospital", [],
+        [("bg", "crash_site"), ("stage", "krystal player"), ("The last panel is on. The engine turns over, and the whole ship hums.", None),
+         (P, "It's yours. It'll take you anywhere you want."),
+         ("She walks once around it with her paw on the hull, and doesn't climb in.", None)],
+        [("krystal", "I thought that when she flew again, I would go. I had it all planned, those first weeks."),
+         ("krystal", "You mended the one thing that could take me away from you. No one has ever given me such a gift."),
+         ("krystal", "I want to stay. Not because I cannot leave. Because I can."),
+         ("krystal", "Is there room for me in that very large house?"), (P, "There's been room."),
+         ("Krystal moves into the mansion.", None)],
+        need=[("flag", "ship_hull"), ("flag", "ship_engine"), ("flag", "ship_computer"), ("flag", "mansion")], after=["krystal"])
+
+    # Repairing Krystal's ship, once she is on her feet. They show under her in the journal.
+    def add_repair(key, title, steps, intro, win, need):
+        MISSIONS[key] = M(title, "hospital", 0, steps, need=need, after=["q_krystal_4"], major=True, sets=[key], intro=intro, win=win)
+        MISSIONS[key].update({"quest": "krystal", "quest_level": 4})
+        MISSION_MARKS[key] = "side"
+
+    add_repair("ship_hull", "Ship repairs: the hull", [("The torn plate is heavier than it looks.", [("Lift it into place", "strength", 5), ("Rig a pulley", "wits", 5)])],
+        "The ship still lies behind the hospital. Tigress looks at the torn plate and rolls her shoulders.",
+        "The hull is whole again.", [("level", "tigress", 5)])
+    add_repair("ship_engine", "Ship repairs: the engine", [("Nothing in Zootopia quite fits it.", [("Work out an adapter", "wits", 5), ("Force the fitting", "strength", 6)])],
+        "You haul the new parts out to the crash site.",
+        "The engine coughs, then purrs.", [("item", "engine_parts")])
+    add_repair("ship_computer", "Ship repairs: the flight computer", [("The board is scorched and half the pins are bent.", [("Trace each circuit", "wits", 6), ("Solder with a steady paw", "agility", 6)])],
+        "Kitty drops a suspiciously clean circuit board in your paw. 'Don't ask.'",
+        "Every light on the console comes up green.", [("level", "kitty", 6)])
 
     add_quest("mal0", 4, "Who took the picture?", "pizzaplex", [
         ("The security monitors flicker one after another.", [("Match the time stamps", "wits", 4), ("Chase her from screen to screen", "agility", 4)])],
         [("bg", "pizzaplex"), ("Your phone buzzes: a picture of you, taken from inside the camera system.", None),
          ("stage", "roxy vanessa player"), ("vanessa", "There's nothing on these cameras."),
-         ("roxy", "Then your cameras are blind. I can see her. Tall. Skull face. Fantastic hair.")],
+         ("roxy", "Then your cameras are blind. I told you. Tall, skull face, fantastic hair.")],
         [("Every screen settles on the same frame: her, one hand against the glass.", None), ("stage", "mal0 player"),
          ("mal0", "you came looking"), (P, "Why me?"), ("mal0", "you woke up with nobody. i was nobody too")],
         after=["mal0", "pizzaplex"])
 
     add_quest("mal0", 8, "A way through", "mansion", [
         ("Her hand presses the mirror from the other side. The glass bends.", [("Hold on and pull", "strength", 6), ("Talk to her so she doesn't lose her way", "charm", 6)])],
-        [("bg", "mansion"), ("stage", "krystal mal0 player"), ("krystal", "There is someone in your mirror, and she is very frightened that you will say no."),
-         (P, "I'm saying yes."), ("krystal", "Then keep hold of her. I will keep the way open.")],
+        [("bg", "mansion"), ("stage", "roxy mal0 player"), ("roxy", "I can see all of her, back past the wall. She's stuck about an arm's length in."),
+         ("roxy", "And she's scared you're going to say no."), (P, "I'm saying yes."),
+         ("roxy", "Then reach a little left. Your other left. THERE.")],
         [("The mirror goes soft as water. She steps out, ducks under the lamp and stands on your floor.", None),
          ("stage", "mal0 player"), ("mal0", "...hi."),
          ("It's the first time you've heard her. Her hand is warm, and much bigger than yours.", None)],
@@ -265,9 +283,8 @@ init -1 python:
         "q_willow_8": ("viper", 6, "she shares her soup recipe", ("viper", "My soup cures anything, sweetie. Even things people haven't really got.")),
         "q_nyx_4": ("judy", 3, "she has dealt with this regular before", ("judy", "That one again? I'm off duty, but I can stay in the corner.")),
         "q_krystal_4": ("willow", 4, "she is the nurse on the case", ("willow", "I wrote out her exercises. Then I wrote them out again, neater.")),
-        "q_krystal_8": ("kitty", 6, "she knows who sells salvage", ("kitty", "Glowing stick, fell from the sky? Third stall. You didn't hear it from me.")),
         "q_mal0_4": ("roxy", 5, "her eyes can see what cameras miss", ("roxy", "Good thing you know someone with the best eyes in the city.")),
-        "q_mal0_8": ("krystal", 5, "she can hear a mind through the glass", ("krystal", "She has no words for this yet. I will help her find the way.")),
+        "q_mal0_8": ("roxy", 7, "she can see where Mal0 is behind the glass", ("roxy", "Good thing you brought me. Nobody else can see through that wall.")),
         "q_nyx_8": ("willow", 6, "she talks her into a night off", ("willow", "I told her she looked tired. She didn't even argue with me.")),
     }
     for key, (who, lvl, why, line) in LINKS.items():

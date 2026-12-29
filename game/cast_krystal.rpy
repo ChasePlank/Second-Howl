@@ -86,7 +86,7 @@ label scene_krystal_8:
     return
 
 label scene_krystal_9:
-    scene bg apartment
+    scene bg bedroom
     $ stage("krystal", "player")
     say_krystal "I have flown a long way alone, and called it freedom."
     say_krystal "Stay tonight. I do not want to be free of you."

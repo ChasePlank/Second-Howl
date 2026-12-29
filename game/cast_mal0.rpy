@@ -140,3 +140,18 @@ label mansion_room_mal0:
     say_mal0 "you made room for me before you knew if i would fit"
     $ clear_stage()
     return
+
+# Roxy can see through walls, so she notices Mal0 before anyone else does.
+label roxy_sees_mal0:
+    scene bg pizzaplex
+    $ stage("roxy", "player")
+    say_roxy "Hey. Who's your friend? Tall, skull face, standing on the other side of that wall."
+    me "You can see her?"
+    say_roxy "I can see everything through a wall. She's been following you since the parking lot."
+    say_roxy "She waved at me. Then she looked really surprised that I waved back."
+    say_roxy "So are you going to tell me what she is, or do I have to ask her?"
+    me "I don't know yet. She showed up on my phone."
+    say_roxy "Then find out. And tell her I want to know who does her hair."
+    $ clear_stage()
+    $ set_flag("roxy_mal0")
+    return

@@ -17,6 +17,8 @@ label story_events:
         call krystal_crash
     if "mansion" in flags and "phone" in inventory and "mal0" not in flags:
         call mal0_install
+    if where == "pizzaplex" and "mal0" in flags and "roxy" in met and "roxy_mal0" not in flags:
+        call roxy_sees_mal0
     if "p3" in flags and "city_open" not in flags:
         $ stage("bogo", "clawhauser", "player")
         bogo "Charms are turning up around public events. Concert hall, night market, City Hall. Go."

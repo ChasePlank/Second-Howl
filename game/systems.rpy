@@ -217,11 +217,19 @@ init python:
             set_flag("gym_open")
 
     def lives_at_mansion(who):
+        # Krystal moves in when she chooses to stay, without waiting for level 10.
+        if who == "krystal":
+            return "q_krystal_8" in store.flags
         return "mansion" in store.flags and CHARS[who]["kind"] == "main" and level(who) >= cap(who)
 
     def home_of(who):
-        # Krystal leaves the hospital once she has recovered.
-        if who == "krystal" and "q_krystal_4" in store.flags:
+        # Krystal stays in the hospital around the clock until she has healed.
+        # After that she moves around, and sleeps at the mansion once she decides to stay.
+        if who == "krystal" and "q_krystal_4" in store.flags and "p2" in store.flags:
+            if store.slot == 3 and "q_krystal_8" in store.flags:
+                return "mansion"
+            if store.slot >= 2 and "city_open" in store.flags:
+                return "market"
             return "dojo"
         return CHARS[who]["place"]
 

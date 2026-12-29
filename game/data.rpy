@@ -156,6 +156,7 @@ init -2 python:
         "trinket": I("Shiny trinket", 25, False, "Probably not stolen.", need=[("flag", "city_open")]),
         "book": I("Hardback book", 22, False, "Something thoughtful.", need=[("flag", "city_open")]),
         "fruit": I("Fruit basket", 16, False, "Bright, sweet and good for someone healing.", need=[("flag", "krystal")]),
+        "engine_parts": I("Ship engine parts", 300, True, "For Krystal's ship.", need=[("flag", "q_krystal_4")]),
         "grooming": I("Grooming kit", 24, False, "Only the best brushes.", need=[("flag", "pizzaplex")]),
         "pizza": I("Party pizza", 18, False, "Extra everything.", need=[("flag", "pizzaplex")]),
         "outfit": I("Sharp outfit", 120, True, "Charm +1.", need=[("flag", "gym_open")], stat="charm"),
