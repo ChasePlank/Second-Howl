@@ -11,7 +11,7 @@ init -1 python:
     def char_image(key):
         path = "images/char/%s.png" % key
         if renpy.loadable(path):
-            return path
+            return Image(path)
         name = person(key)
         # The stalker is only ever a silhouette.
         if key == "stalker":

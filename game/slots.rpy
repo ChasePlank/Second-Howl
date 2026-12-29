@@ -11,7 +11,7 @@ init python:
         path = "images/scenes/%s_%d.png" % (key, lvl)
         renpy.scene()
         if renpy.loadable(path):
-            renpy.show("cg", what=path, at_list=[Transform(xysize=(1280, 720))])
+            renpy.show("cg", what=Image(path), at_list=[Transform(xysize=(1280, 720))])
         else:
             renpy.show("bg " + backdrop)
 
