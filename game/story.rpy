@@ -1,6 +1,7 @@
 # Story events that fire on their own, plus finales
 
 label story_events:
+    $ ensure_forecast()
     call housing_events
     if "p1" in flags and "outmatched" not in flags:
         call flattened
@@ -57,7 +58,7 @@ label story_events:
         call nyx_intro
         $ set_flag("nyx_intro")
         $ met.add("nyx")
-    if "chase" in flags and day >= next_event_day and event_companions():
+    if "chase" in flags and day >= next_event_day and weather_on(day) == "clear" and event_companions():
         call special_event
     $ clear_stage()
     while scene_queue:

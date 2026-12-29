@@ -132,6 +132,9 @@ init python:
     def date_choices(who):
         out = []
         for key, (name, cost, backdrop, slots, text) in DATES.items():
+            sky = weather_on(store.day)
+            if (key == "park" and sky != "clear") or (key == "stroll" and sky == "storm"):
+                continue
             if store.slot in slots and (cost == 0 or store.money >= cost):
                 out.append(("%s ($%d)" % (name, cost) if cost else name, key))
         out.append(("Never mind", "back"))
@@ -236,13 +239,19 @@ init python:
         if who == "mal0" and "q_mal0_8" not in store.flags:
             return "mansion"
         place = SCHEDULE[who][store.slot]
-        if place and lives_at_mansion(who) and place == home_address(who):
+        if place:
+            place = weathered(who, place)
+            # Someone with a house on the map goes there when the weather sends them home.
+            if place == "home":
+                place = dict((w, spot) for spot, w in HOME_SPOTS.items()).get(who, "home")
+        if place and lives_at_mansion(who) and place in ("home", home_address(who)):
             return "mansion"
         return place
 
     def home_address(who):
         # The slot spent sleeping: morning for night workers, night for everyone else.
-        if who not in MOVERS:
+        # Krystal and Mal0 have no home of their own to swap for the mansion.
+        if who not in MOVERS or who in ("krystal", "mal0"):
             return None
         return SCHEDULE[who][0] if SCHEDULE[who][3] in ("bar", "hospital", "pizzaplex", "market") else SCHEDULE[who][3]
 
@@ -280,6 +289,9 @@ init python:
         return [(k, n) for k, n, f in PLACES if not moved_out(k) and (f in store.flags or k not in HIDDEN)]
 
     def place_open(key):
+        # Outdoor spots shut during a storm.
+        if key in OUTDOOR and weather_on(store.day) == "storm":
+            return False
         return not moved_out(key) and any(k == key and f in store.flags for k, n, f in PLACES)
 
     def place_name(key):

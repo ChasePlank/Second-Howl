@@ -28,6 +28,7 @@ screen city_map():
                 for kind, label_text in MARK_NAMES:
                     text "{color=%s}!{/color} %s" % (MARK_COLORS[kind], label_text) size 18 yalign 0.5
                 text "Day %d, %s   $%d" % (day, SLOTS[slot], money) yalign 0.5
+            text forecast_line() size 18
             viewport:
                 xysize (1180, 560)
                 mousewheel True
@@ -204,6 +205,7 @@ label location:
     $ renpy.scene()
     $ renpy.show("bg " + where)
     call mansion_events
+    call lived_in
     $ pick = renpy.display_menu(location_choices(where))
     $ verb, target = pick
 
