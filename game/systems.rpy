@@ -342,6 +342,10 @@ init python:
                     out.append(("Group: %s - needs %s" % (g["title"], needs), None))
         if place == "estate" and "mansion" in store.flags:
             out.append(("Talk renovations with Mr. Big", ("shop", "rooms")))
+        if place == "mansion" and pool_open():
+            out.append(("Go out to the pool", ("pool", None)))
+        if place == "park":
+            out.append(("Walk down to the pond", ("pond", None)))
         extra = {
             "shop": [("Browse the shop", ("shop", "shop"))],
             "gym": [("Train strength", ("train", "strength"))],

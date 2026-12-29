@@ -117,3 +117,15 @@ init python:
         if name not in ("black", "street_old", "portal_red"):
             art = DynamicDisplayable(under_sky, art, timed=name not in NIGHT_ART)
         renpy.image("bg " + name, art)
+
+    # The pool, the park pond and each resident's own room. A room with no
+    # art of its own uses the bedroom until there is one.
+    for name, color, outdoor in [("pool", "#2a7a9a", True), ("park_pond", "#3a6a5a", True)] + [
+            ("room_" + w, "#503848", False) for w in
+            ("judy", "tigress", "viper", "gazelle", "kitty", "diane", "carmelita",
+             "roxy", "chica", "willow", "nyx", "krystal", "mal0")]:
+        path = "images/bg/%s.png" % name
+        if not renpy.loadable(path):
+            path = None if outdoor else "images/bg/bedroom.png"
+        art = path if path and renpy.loadable(path) else Solid(color)
+        renpy.image("bg " + name, DynamicDisplayable(under_sky, art))

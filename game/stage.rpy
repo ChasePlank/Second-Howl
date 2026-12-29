@@ -11,6 +11,8 @@ init -1 python:
 
     def char_image(key):
         path = "images/char/%s.png" % key
+        if store.outfit and renpy.loadable("images/char/%s_%s.png" % (key, store.outfit)):
+            path = "images/char/%s_%s.png" % (key, store.outfit)
         if renpy.loadable(path):
             return Image(path)
         name = person(key)

@@ -126,7 +126,7 @@ label mansion_first_krystal:
     return
 
 label mansion_room_krystal:
-    scene bg bedroom
+    scene bg room_krystal
     $ stage("krystal", "player")
     say_krystal "A window that faces the stars, and a stand for my staff."
     say_krystal "You chose this thinking of me. It is still all over the walls."

@@ -134,7 +134,7 @@ label mansion_first_mal0:
     return
 
 label mansion_room_mal0:
-    scene bg bedroom
+    scene bg room_mal0
     $ stage("mal0", "player")
     say_mal0 "a mirror from floor to ceiling. and a bed, in case"
     say_mal0 "you made room for me before you knew if i would fit"

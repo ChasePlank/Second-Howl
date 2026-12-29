@@ -230,6 +230,11 @@ label location:
         call run_mission(target)
     elif verb == "job":
         call do_job(target)
+    elif verb == "pool":
+        call pool
+    elif verb == "pond":
+        call pond_walk
+        $ renpy.pause()
     elif verb == "dinner":
         call family_dinner
     elif verb == "group":

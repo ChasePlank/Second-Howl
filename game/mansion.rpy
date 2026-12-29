@@ -9,7 +9,7 @@ label mansion_first_judy:
     return
 
 label mansion_room_judy:
-    scene bg bedroom
+    scene bg room_judy
     $ stage("judy", "player")
     judy "A real window. And a shelf for the academy photo."
     judy "You saved me the side that gets morning sun. You remembered."
@@ -33,7 +33,7 @@ label mansion_first_tigress:
     return
 
 label mansion_room_tigress:
-    scene bg bedroom
+    scene bg room_tigress
     $ stage("tigress", "player")
     say_tigress "A mat, a shelf, a window. You did not add clutter."
     say_tigress "Thank you. I have not had many rooms that were chosen for me."
@@ -57,7 +57,7 @@ label mansion_first_viper:
     return
 
 label mansion_room_viper:
-    scene bg bedroom
+    scene bg room_viper
     $ stage("viper", "player")
     say_viper "A heat lamp and ribbon hooks. You fussed over this."
     say_viper "Come sit. You never let anyone fuss over you."
@@ -80,7 +80,7 @@ label mansion_first_gazelle:
     return
 
 label mansion_room_gazelle:
-    scene bg bedroom
+    scene bg room_gazelle
     $ stage("gazelle", "player")
     say_gazelle "No mirrors with lights around them. That's the nicest part."
     $ clear_stage()
@@ -101,7 +101,7 @@ label mansion_first_kitty:
     return
 
 label mansion_room_kitty:
-    scene bg bedroom
+    scene bg room_kitty
     $ stage("kitty", "player")
     say_kitty "A lock on the inside, and you gave me the only key."
     say_kitty "...Keep a spare. You. Nobody else."
@@ -123,7 +123,7 @@ label mansion_first_diane:
     return
 
 label mansion_room_diane:
-    scene bg bedroom
+    scene bg room_diane
     $ stage("diane", "player")
     say_diane "A reading lamp by the bed. You've noticed my habits."
     $ clear_stage()
@@ -145,7 +145,7 @@ label mansion_first_carmelita:
     return
 
 label mansion_room_carmelita:
-    scene bg bedroom
+    scene bg room_carmelita
     $ stage("carmelita", "player")
     carmelita "Somewhere to hang the holster that isn't a motel chair."
     $ clear_stage()
@@ -166,7 +166,7 @@ label mansion_first_roxy:
     return
 
 label mansion_room_roxy:
-    scene bg bedroom
+    scene bg room_roxy
     $ stage("roxy", "player")
     say_roxy "A whole wall of mirrors... and a picture of us."
     say_roxy "I might look at the picture more."
@@ -189,7 +189,7 @@ label mansion_first_chica:
     return
 
 label mansion_room_chica:
-    scene bg bedroom
+    scene bg room_chica
     $ stage("chica", "player")
     say_chica "A snack shelf by the bed! You get me."
     $ clear_stage()
@@ -210,7 +210,7 @@ label mansion_first_willow:
     return
 
 label mansion_room_willow:
-    scene bg bedroom
+    scene bg room_willow
     $ stage("willow", "player")
     say_willow "Blackout curtains, so I can sleep after night shifts."
     say_willow "You thought about my whole day. Come here, you."
@@ -233,7 +233,7 @@ label mansion_first_nyx:
     return
 
 label mansion_room_nyx:
-    scene bg bedroom
+    scene bg room_nyx
     $ stage("nyx", "player")
     nyx "The biggest window and a door that locks. You're learning what I like."
     $ clear_stage()
