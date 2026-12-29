@@ -1,4 +1,5 @@
 # Conversation display. The speaker is large and bright, everyone else small and dim.
+# With nobody speaking (arrival, narration, choices) everyone is normal.
 # The player stands on the right. Switches are instant: no animation.
 # Character art: game/images/char/<key>.png (player.png for the player).
 
@@ -50,7 +51,7 @@ init -1 python:
 
     def draw_stage(speaker=None):
         for key, (x, feet, zoom) in positions(store.on_stage).items():
-            active = key == speaker
+            active = speaker is None or key == speaker
             look = Transform(
                 xpos=x, xanchor=0.5, ypos=feet, yanchor=1.0,
                 zoom=zoom * (1.0 if active else 0.85),
@@ -75,7 +76,14 @@ init -1 python:
         store.on_stage = []
 
     def focus(key, event, **kwargs):
-        if event != "begin" or store.cg_mode:
+        if store.cg_mode:
+            return
+        if event == "end":
+            # Line over: back to normal until the next speaker.
+            if key in store.on_stage:
+                draw_stage()
+            return
+        if event != "begin":
             return
         if key not in store.on_stage:
             store.on_stage = store.on_stage + [key]
