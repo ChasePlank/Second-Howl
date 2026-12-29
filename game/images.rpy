@@ -24,6 +24,9 @@ init -1 python:
         if sky == "clear":
             return renpy.displayable(art), 0.5
         layers = [art, Solid(RAIN_DIM if sky == "rain" else STORM_DIM)]
+        # Optional drawn rain, full screen with a clear background.
+        if renpy.loadable("images/overlay/rain.png"):
+            layers.append(Transform("images/overlay/rain.png", xysize=(1280, 720)))
         wait = 0.5
         if sky == "storm" and not persistent.no_lightning:
             flash, wait = lightning_frame(st)

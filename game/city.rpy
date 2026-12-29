@@ -17,6 +17,13 @@ screen who_icon(who):
         add icon_for(who)
 
 screen city_map():
+    # A drawn map takes over as soon as images/map.png exists.
+    if renpy.loadable("images/map.png"):
+        use picture_map
+    else:
+        use grid_map
+
+screen grid_map():
     frame:
         align (0.5, 0.3)
         padding (24, 10)
