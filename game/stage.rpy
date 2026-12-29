@@ -54,7 +54,7 @@ init -1 python:
             look = Transform(
                 xpos=x, xanchor=0.5, ypos=feet, yanchor=1.0,
                 zoom=zoom * (1.0 if active else 0.85),
-                matrixcolor=IdentityMatrix() if active else SaturationMatrix(0.4) * BrightnessMatrix(-0.3))
+                matrixcolor=IdentityMatrix() if active else SaturationMatrix(0.5) * BrightnessMatrix(-0.13))
             # Mal0 is see-through until she can step into the world.
             if key == "mal0" and "q_mal0_8" not in store.flags:
                 look = Transform(
