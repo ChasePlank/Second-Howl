@@ -35,11 +35,14 @@ init -2 python:
         ("museum", "Museum", "city_open"),
         ("dance_hall", "Dance Hall", "city_open"),
         ("raceway", "Raceway", "pizzaplex"),
+        ("willow_home", "Willow's House", "home_willow"),
         ("rented_room", "Your Room", "room"),
         ("mansion", "Your Mansion", "mansion"),
     ]
     # Places that stay off the map entirely until unlocked.
-    HIDDEN = ("mansion", "temple", "rented_room")
+    HIDDEN = ("mansion", "temple", "rented_room", "willow_home")
+    # Visitable homes: place -> who lives there.
+    HOME_SPOTS = {"apartment": "judy", "willow_home": "willow"}
 
     def C(name, kind, place, slots, flag, gift, lines):
         return {"name": name, "kind": kind, "place": place, "slots": slots,
@@ -127,7 +130,7 @@ init -2 python:
     }
 
     # Where everyone is: (Morning, Noon, Evening, Night). None means they are not out.
-    # Night workers sleep in the morning. "home" is off the map; only Judy's apartment can be visited.
+    # Night workers sleep in the morning. "home" is off the map; a named home is one you can visit.
     SCHEDULE = {
         "judy":       ("zpd", "zpd", "park", "apartment"),
         "tigress":    ("gym", "gym", "restaurant", "home"),
@@ -138,7 +141,7 @@ init -2 python:
         "carmelita":  ("zpd", "zpd", "dance_hall", "home"),
         "roxy":       ("home", "raceway", "pizzaplex", "pizzaplex"),
         "chica":      ("home", "arcade", "pizzaplex", "pizzaplex"),
-        "willow":     ("home", "park", "hospital", "hospital"),
+        "willow":     ("willow_home", "park", "hospital", "hospital"),
         "nyx":        ("home", "theater", "bar", "bar"),
         "krystal":    ("dojo", "park", "market", "hospital"),
         "mal0":       ("mansion", "park", "mansion", "mansion"),

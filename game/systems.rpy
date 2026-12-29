@@ -94,6 +94,8 @@ init python:
         renpy.notify(note)
         if who == "judy" and store.levels[who] >= APARTMENT_LEVEL:
             set_flag("apartment")
+        if who == "willow" and store.levels[who] >= APARTMENT_LEVEL:
+            set_flag("home_willow")
         store.scene_queue.append((who, store.levels[who]))
         return True
 
@@ -130,7 +132,7 @@ init python:
     def date_choices(who):
         out = []
         for key, (name, cost, backdrop, slots, text) in DATES.items():
-            if store.slot in slots and store.money >= cost:
+            if store.slot in slots and (cost == 0 or store.money >= cost):
                 out.append(("%s ($%d)" % (name, cost) if cost else name, key))
         out.append(("Never mind", "back"))
         return out
@@ -271,11 +273,14 @@ init python:
         store.day += 1
         store.slot = 0
 
+    def moved_out(place):
+        return place in HOME_SPOTS and lives_at_mansion(HOME_SPOTS[place])
+
     def open_places():
-        return [(k, n) for k, n, f in PLACES if f in store.flags or k not in HIDDEN]
+        return [(k, n) for k, n, f in PLACES if not moved_out(k) and (f in store.flags or k not in HIDDEN)]
 
     def place_open(key):
-        return any(k == key and f in store.flags for k, n, f in PLACES)
+        return not moved_out(key) and any(k == key and f in store.flags for k, n, f in PLACES)
 
     def place_name(key):
         return dict((k, n) for k, n, f in PLACES)[key]

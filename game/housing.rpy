@@ -1,11 +1,12 @@
 # Where you sleep: a cot at the ZPD, then a rented room over Rita's shop, then the mansion.
 
 default rent_due = 0
-default rent_reminded = 0
+default rent_warned = 0
 
 define RENT = 150
 define RENT_EVERY = 30
 define ROOM_FOUND_DAY = 4
+define RENT_WARNING = 5
 
 label cot_night:
     scene bg cot
@@ -37,12 +38,16 @@ label housing_events:
     if "room" in flags and "mansion" in flags:
         "You hand Rita back her key. No more rent."
         $ flags.discard("room")
-    elif "room" in flags and day >= rent_due:
-        if money >= RENT:
+    elif "room" in flags:
+        # Sleeping or a long job can skip past a due date, so settle every one that has passed.
+        while day >= rent_due:
             $ money -= RENT
             $ rent_due += RENT_EVERY
-            "Rent day. You pay Rita $[RENT]."
-        elif rent_reminded != rent_due:
-            $ rent_reminded = rent_due
-            $ renpy.say(voice_of("rita"), "Short this month? Pay me when you've got it. Don't make me chase you.")
+            "Rent day. $[RENT] goes to Rita automatically. You now have $[money]."
+            if money < 0:
+                "{color=#ff6b6b}Your balance is negative. Take a few jobs to get back above zero.{/color}"
+        if money < RENT and rent_due - day <= RENT_WARNING and rent_warned != rent_due:
+            $ rent_warned = rent_due
+            $ after_rent = money - RENT
+            "{color=#ff6b6b}Rent of $[RENT] comes out on day [rent_due]. As things stand, your balance will be $[after_rent].{/color}"
     return

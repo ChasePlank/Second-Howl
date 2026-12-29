@@ -177,7 +177,7 @@ init -1 python:
         [("willow", "Every one! I might actually sit down tonight."), ("willow", "Stay and have bad coffee with me?")],
         after=["gym_open"], game="files_game")
 
-    add_quest("willow", 8, "House call", "hospital", [
+    add_quest("willow", 8, "House call", "willow_home", [
         ("The soup is on the stove.", [("Follow the recipe", "wits", 3), ("Add love and hope", None, 0)])],
         [("bg", "willow_home"), ("willow", "I called in. I'm very, very sick. Cough. Could you come take care of me?")],
         [("You tuck the blanket around her and put on a film.", None),
