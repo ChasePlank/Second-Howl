@@ -36,7 +36,7 @@ screen map_pin(key, name):
                     use who_icon(who)
 
 screen picture_map():
-    add Transform("images/map.png", xysize=(1280, 720))
+    add DynamicDisplayable(under_sky, Transform("images/map.png", xysize=(1280, 720)))
     for key, name in open_places():
         if key in MAP_SPOTS:
             fixed:

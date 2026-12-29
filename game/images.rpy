@@ -7,6 +7,8 @@ default persistent.no_lightning = False
 define RAIN_DIM = "#0a123059"       # the last two digits are how strong it is
 define STORM_DIM = "#05081c99"
 define LIGHTNING = "#e8f0ff80"
+# Time of day, by slot: morning and noon are untouched, evening is warm, night is blue.
+define TIME_DIM = (None, None, "#4a200a38", "#040a2850")
 
 init -1 python:
     def lightning_frame(st):
@@ -19,14 +21,22 @@ init -1 python:
                 return i in (1, 3), max(0.02, mark - into)
         return False, 0.02
 
-    def under_sky(st, at, art):
+    # Backdrops already drawn as night scenes get no extra evening or night shade.
+    NIGHT_ART = ("street_night", "night_rooftops", "overlook", "office_night", "train_roof", "festival")
+
+    def under_sky(st, at, art, timed=True):
         sky = store.forecast.get(store.day, "clear")
-        if sky == "clear":
+        shade = TIME_DIM[store.slot] if timed else None
+        if sky == "clear" and not shade:
             return renpy.displayable(art), 0.5
-        layers = [art, Solid(RAIN_DIM if sky == "rain" else STORM_DIM)]
-        # Optional drawn rain, full screen with a clear background.
-        if renpy.loadable("images/overlay/rain.png"):
-            layers.append(Transform("images/overlay/rain.png", xysize=(1280, 720)))
+        layers = [art]
+        if shade:
+            layers.append(Solid(shade))
+        if sky != "clear":
+            layers.append(Solid(RAIN_DIM if sky == "rain" else STORM_DIM))
+            # Optional drawn rain, full screen with a clear background.
+            if renpy.loadable("images/overlay/rain.png"):
+                layers.append(Transform("images/overlay/rain.png", xysize=(1280, 720)))
         wait = 0.5
         if sky == "storm" and not persistent.no_lightning:
             flash, wait = lightning_frame(st)
@@ -105,5 +115,5 @@ init python:
         art = path if renpy.loadable(path) else Solid(color)
         # Scenes outside Zootopia's weather are left as drawn.
         if name not in ("black", "street_old", "portal_red"):
-            art = DynamicDisplayable(under_sky, art)
+            art = DynamicDisplayable(under_sky, art, timed=name not in NIGHT_ART)
         renpy.image("bg " + name, art)
