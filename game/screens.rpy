@@ -742,6 +742,11 @@ screen preferences():
 
                 vbox:
                     style_prefix "check"
+                    label _("Weather")
+                    textbutton _("Lightning flashes") action ToggleField(persistent, "no_lightning", true_value=False, false_value=True)
+
+                vbox:
+                    style_prefix "check"
                     label _("Skip")
                     textbutton _("Unseen Text") action Preference("skip", "toggle")
                     textbutton _("After Choices") action Preference("after choices", "toggle")

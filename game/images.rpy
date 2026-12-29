@@ -1,5 +1,37 @@
 # Backdrops. Drop art at game/images/bg/<name>.png (1280x720) and it's used automatically.
 
+# Rain and storms dim the same backdrop art, and storms add lightning,
+# so no extra pictures are needed. Turn the numbers up or down to taste.
+default persistent.no_lightning = False
+
+define RAIN_DIM = "#0a123059"       # the last two digits are how strong it is
+define STORM_DIM = "#05081c99"
+define LIGHTNING = "#e8f0ff80"
+
+init -1 python:
+    def lightning_frame(st):
+        # (flash is on, seconds until this changes). A double flicker every 6 to 11 seconds or so.
+        turn, into = divmod(st, 9.0)
+        start = 3.0 + (int(turn) * 37 % 50) / 10.0
+        marks = (start, start + 0.08, start + 0.2, start + 0.32, 9.0)
+        for i, mark in enumerate(marks):
+            if into < mark:
+                return i in (1, 3), max(0.02, mark - into)
+        return False, 0.02
+
+    def under_sky(st, at, art):
+        sky = store.forecast.get(store.day, "clear")
+        if sky == "clear":
+            return renpy.displayable(art), 0.5
+        layers = [art, Solid(RAIN_DIM if sky == "rain" else STORM_DIM)]
+        wait = 0.5
+        if sky == "storm" and not persistent.no_lightning:
+            flash, wait = lightning_frame(st)
+            if flash:
+                layers.append(Solid(LIGHTNING))
+            wait = min(wait, 0.5)
+        return Fixed(*layers, xysize=(1280, 720)), wait
+
 init python:
     for name, color in [
         ("black", "#000000"),
@@ -67,4 +99,8 @@ init python:
         ("rented_room", "#5a4638"),
     ]:
         path = "images/bg/%s.png" % name
-        renpy.image("bg " + name, path if renpy.loadable(path) else Solid(color))
+        art = path if renpy.loadable(path) else Solid(color)
+        # Scenes outside Zootopia's weather are left as drawn.
+        if name not in ("black", "street_old", "portal_red"):
+            art = DynamicDisplayable(under_sky, art)
+        renpy.image("bg " + name, art)
