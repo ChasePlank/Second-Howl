@@ -42,11 +42,6 @@ label pool_gazelle:
     say_gazelle "Sit with me and keep them in the water."
     return
 
-label pool_kitty:
-    say_kitty "I am not getting my fur wet. I am supervising from the edge."
-    say_kitty "Splash me and I know where you sleep. Exactly where."
-    return
-
 label pool_diane:
     say_diane "A full afternoon with nothing on the calendar. I checked twice."
     say_diane "If anyone from City Hall calls, I'm underwater."

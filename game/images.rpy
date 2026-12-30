@@ -133,7 +133,7 @@ init python:
     # art of its own uses the bedroom until there is one.
     for name, color, outdoor in [("pool", "#2a7a9a", True), ("park_pond", "#3a6a5a", True)] + [
             ("room_" + w, "#503848", False) for w in
-            ("judy", "tigress", "viper", "gazelle", "kitty", "diane", "carmelita",
+            ("judy", "tigress", "viper", "gazelle", "diane", "carmelita",
              "roxy", "chica", "willow", "nyx", "krystal", "mal0")]:
         path = "images/bg/%s.png" % name
         if not renpy.loadable(path):

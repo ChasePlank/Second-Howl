@@ -93,28 +93,6 @@ label mansion_area_gazelle:
     $ clear_stage()
     return
 
-label mansion_first_kitty:
-    scene bg mansion
-    $ stage("kitty", "player")
-    say_kitty "I found nine ways in. You'll want to fix six of them."
-    $ clear_stage()
-    return
-
-label mansion_room_kitty:
-    scene bg room_kitty
-    $ stage("kitty", "player")
-    say_kitty "A lock on the inside, and you gave me the only key."
-    say_kitty "...Keep a spare. You. Nobody else."
-    $ clear_stage()
-    return
-
-label mansion_area_kitty:
-    scene bg rooftop
-    $ stage("kitty", "player")
-    say_kitty "Every rooftop in the city. No one can sneak up on us here."
-    $ clear_stage()
-    return
-
 label mansion_first_diane:
     scene bg mansion
     $ stage("diane", "player")

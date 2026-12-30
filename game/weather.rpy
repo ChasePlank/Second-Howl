@@ -17,7 +17,6 @@ init python:
         "tigress": {"restaurant": "park"},
         "gazelle": {"park": "restaurant"},
         "willow": {"park": "willow_home"},
-        "kitty": {"night_rooftops": "museum", "market": "bar"},
         "roxy": {"raceway": "arcade"},
         "krystal": {"park": "dojo", "market": "park"},
         "mal0": {"park": "mansion"},

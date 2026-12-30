@@ -66,10 +66,6 @@ init -2 python:
             "You're the one who kept everybody safe. Thank you.",
             "Rehearsal's better with an audience of one.",
             "Out there they love the songs. You ask how I am."]),
-        "kitty": C("Kitty Softpaws", "main", "market", LATE, "kitty", "trinket", [
-            "You caught me once. Don't get used to it.",
-            "Relax. Your wallet's still there. I checked.",
-            "I trust you. That's the most valuable thing I've got."]),
         "diane": C("Mayor Foxington", "main", "cityhall", (0, 1), "diane", "book", [
             "You have five minutes. Use them well.",
             "Off the record? I enjoy these visits.",
@@ -136,7 +132,6 @@ init -2 python:
         "tigress":    ("gym", "gym", "restaurant", "home"),
         "viper":      ("dojo", "dojo", "icecream", "home"),
         "gazelle":    ("home", "park", "concert", "home"),
-        "kitty":      ("home", "night_rooftops", "market", "market"),
         "diane":      ("cityhall", "cityhall", "museum", "home"),
         "carmelita":  ("zpd", "zpd", "dance_hall", "home"),
         "roxy":       ("home", "raceway", "pizzaplex", "pizzaplex"),
@@ -169,7 +164,6 @@ init -2 python:
         "tigress": {3: [("stat", "strength", 4)], 6: [("stat", "strength", 6)], 9: [("stat", "strength", 8)]},
         "viper": {3: [("stat", "agility", 3)], 6: [("stat", "agility", 6)], 9: [("stat", "agility", 8)]},
         "gazelle": {4: [("stat", "charm", 4)], 8: [("stat", "charm", 7)]},
-        "kitty": {4: [("stat", "agility", 5)], 8: [("stat", "charm", 5)]},
         "diane": {3: [("stat", "charm", 4)], 6: [("stat", "wits", 6)], 9: [("flag", "p5")]},
         "carmelita": {4: [("stat", "wits", 5)], 8: [("stat", "agility", 7)]},
         "roxy": {3: [("stat", "charm", 3)], 7: [("stat", "agility", 6)]},
@@ -196,7 +190,6 @@ init -2 python:
         "dumplings": I("Dumplings", 14, False, "Warm, plain and filling.", need=[("flag", "gym_open")]),
         "ribbon": I("Silk ribbon", 15, False, "Light and bright.", need=[("flag", "p2")]),
         "flowers": I("Bouquet", 20, False, "Fit for a dressing room.", need=[("flag", "city_open")]),
-        "trinket": I("Shiny trinket", 25, False, "Probably not stolen.", need=[("flag", "city_open")]),
         "book": I("Hardback book", 22, False, "Something thoughtful.", need=[("flag", "city_open")]),
         "fruit": I("Fruit basket", 16, False, "Bright, sweet and good for someone healing.", need=[("flag", "krystal")]),
         "engine_parts": I("Ship engine parts", 300, True, "For Krystal's ship.", need=[("flag", "q_krystal_4")]),
@@ -260,13 +253,13 @@ init -2 python:
             after=["city_open", "gazelle"], major=True, sets=["concert"], intro="Gazelle's team wants extra security.",
             win="The show goes on, but the holder is small, woolly and gone."),
         "heist": M("The night market heist", "market", 100, [
-            ("A cat in boots lifts a charm from a stall.", [("Follow across the awnings", "agility", 4)]),
-            ("She draws you into a dead end.", [("See through the feint", "wits", 4), ("Talk it out", "charm", 4)])],
-            need=[("night",)], after=["city_open"], major=True, sets=["kitty"], intro="Stalls keep getting robbed.",
-            win="Kitty hands over the charm. 'It was giving me bad dreams anyway.'"),
+            ("A masked thief lifts a charm from a stall.", [("Follow across the awnings", "agility", 4)]),
+            ("The thief draws you into a dead end.", [("See through the feint", "wits", 4), ("Talk it out", "charm", 4)])],
+            need=[("night",)], after=["city_open"], major=True, sets=["heist"], intro="Stalls keep getting robbed.",
+            win="The thief throws you the charm and bolts. 'Keep it. It was giving me bad dreams anyway.'"),
         "mayor": M("Brief the mayor", "cityhall", 80, [
             ("The mayor wants proof, not rumors.", [("Lay out the evidence", "wits", 4), ("Speak plainly", "charm", 4)])],
-            after=["concert", "kitty"], major=True, sets=["diane"], intro="Two cases now point the same way.",
+            after=["concert", "heist"], major=True, sets=["diane"], intro="Two cases now point the same way.",
             win="Mayor Foxington believes you, and asks Carmelita to join the case."),
         "exhibit": M("The museum theft", "cityhall", 200, [
             ("The alarm has been rewired.", [("Find the bypass", "wits", 4)]),
@@ -320,7 +313,7 @@ init -2 python:
     }
     # A favorite date is worth one extra point.
     FAVORITES = {"judy": "stroll", "tigress": "park", "viper": "icecream", "gazelle": "restaurant",
-                 "kitty": "stroll", "diane": "restaurant", "carmelita": "movies", "roxy": "arcade", "chica": "icecream",
+                 "diane": "restaurant", "carmelita": "movies", "roxy": "arcade", "chica": "icecream",
                  "willow": "park", "nyx": "movies", "krystal": "park", "mal0": "stroll"}
 
     HINTS = [
@@ -328,7 +321,7 @@ init -2 python:
         ("p2", "'A goat's been asking about you. Get some muscle before you meet him.'"),
         ("p3", "'A small gentleman lost something heavy.'"),
         ("concert", "'Pretty voice, pretty jewelry. Somebody's watching the stage.'"),
-        ("kitty", "'Things vanish at the night market after dark.'"),
+        ("heist", "'Things vanish at the night market after dark.'"),
         ("diane", "'The top office listens to people with two good stories.'"),
         ("p4", "'Old things behind glass. Not for long.'"),
         ("p5", "'Little lamb, big plans. Don't climb her stairs alone.'"),
@@ -343,7 +336,7 @@ init -2 python:
                      "judy_tour": "side", "judy_backup": "side", "judy_pickup": "side", "judy_team": "side"}
 
     # Mansion rooms, bought through Mr. Big. They go in ITEMS so the shop screen can sell them.
-    MOVERS = ["judy", "tigress", "viper", "gazelle", "kitty", "diane", "carmelita", "roxy", "chica", "willow", "nyx", "krystal", "mal0"]
+    MOVERS = ["judy", "tigress", "viper", "gazelle", "diane", "carmelita", "roxy", "chica", "willow", "nyx", "krystal", "mal0"]
     for who in MOVERS:
         ITEMS["bed_" + who] = I("%s's room" % CHARS[who]["name"], 300, True, "A room of her own.",
                                 where="rooms", need=[("level", who, 10)])
@@ -354,7 +347,7 @@ init -2 python:
         "garden": ("Garden", 600, ("flag", "city_open"), ["judy"]),
         "studio": ("Music studio", 900, ("flag", "concert"), ["gazelle", "roxy"]),
         "study": ("Study", 800, ("flag", "diane"), ["diane", "carmelita"]),
-        "rooftop": ("Rooftop lookout", 700, ("flag", "kitty"), ["kitty", "krystal"]),
+        "rooftop": ("Rooftop lookout", 700, ("flag", "p4"), ["krystal"]),
         "infirmary": ("Sick bay", 700, ("flag", "gym_open"), ["willow"]),
         "lounge": ("Home bar", 800, ("flag", "nyx_intro"), ["nyx"]),
     }

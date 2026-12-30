@@ -91,24 +91,6 @@ label private_gazelle_10:
     $ end_cg()
     return
 
-label private_kitty_8:
-    $ start_cg("kitty", 8, "hotel")
-    "[[Private slot: Kitty Softpaws, level 8]"
-    $ end_cg()
-    return
-
-label private_kitty_9:
-    $ start_cg("kitty", 9, "bedroom")
-    "[[Private slot: Kitty Softpaws, level 9]"
-    $ end_cg()
-    return
-
-label private_kitty_10:
-    $ start_cg("kitty", 10, "bedroom")
-    "[[Private slot: Kitty Softpaws, level 10]"
-    $ end_cg()
-    return
-
 label private_diane_8:
     $ start_cg("diane", 8, "hotel")
     "[[Private slot: Mayor Foxington, level 8]"

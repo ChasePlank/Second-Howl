@@ -8,7 +8,7 @@ default event_count = 0
 default events_seen = set()
 
 init python:
-    MAINS = ["judy", "tigress", "viper", "gazelle", "kitty", "diane", "carmelita", "roxy", "chica", "willow", "nyx", "krystal", "mal0"]
+    MAINS = ["judy", "tigress", "viper", "gazelle", "diane", "carmelita", "roxy", "chica", "willow", "nyx", "krystal", "mal0"]
 
     # who: (job, stat, needed, pay, [(narration, her line), ...])
     JOBS = {
@@ -20,8 +20,6 @@ init python:
                                                          ("You demonstrate a roll. It mostly works.", "Lovely! Now do it on purpose.")]),
         "gazelle": ("Run sound check", "charm", 3, 70, [("You stand in the back row and call out the levels.", "Tell me the truth. Too much echo?"),
                                                         ("You keep the crew laughing through a long rehearsal.", "They actually like coming in now. That's your fault.")]),
-        "kitty": ("Test a security system", "agility", 4, 75, [("A shop owner pays you both to break in politely.", "Twelve seconds. You're getting quieter."),
-                                                               ("She picks the lock while you watch the street.", "A good lookout is hard to find. Don't let it go to your head.")]),
         "diane": ("Assist at city hall", "charm", 4, 75, [("You get a feuding committee to agree on a bench.", "You did in an hour what took them a season."),
                                                           ("You sort her papers and catch a forged signature.", "Sharp eyes. I'd have had to hire a thief to spot that.")]),
         "carmelita": ("Work a cold case", "wits", 4, 70, [("The two of you pin string across an entire wall.", "There. The gap in the timeline. You saw it too?"),
@@ -61,10 +59,6 @@ init python:
                     3: "You're sweet, but speak up! A little more charm and you'll own any room.",
                     5: "Dinner somewhere quiet? A real table, no cameras.",
                     7: "The next party is all press. Polish that charm for me."},
-        "kitty": {2: "Don't ask how I got this number. Shiny things are nice.",
-                  3: "If you want to follow where I go, get quicker.",
-                  5: "Walk with me some night. Just streets, no destination.",
-                  7: "Quick isn't enough. Say something that makes me stay."},
         "diane": {2: "Mayor Foxington. A candidate for my time should be able to charm a room.",
                   3: "I've finished my book. A thoughtful replacement would not go unnoticed.",
                   5: "I need someone who sees the angles. Sharpen those wits.",
@@ -161,7 +155,6 @@ init python:
         "tigress": {"lantern": "I will release one. Do not ask what I wished.", "snow": "Your snow fort has no discipline. I will fix it.", "fair": "The strength game is rigged. I will win it regardless.", "beach": "I am relaxing. This is my relaxed face."},
         "viper": {"lantern": "Oh, look at all of them! Hold me up higher, sweetie.", "snow": "Cold blood! You're my scarf today.", "fair": "I could loop every ring toss in one go.", "beach": "Warm sand. I may never get up."},
         "gazelle": {"lantern": "In a crowd this size, nobody is looking at me. It's lovely.", "snow": "I haven't built a snow animal since I was little.", "fair": "Funnel cake, before my manager sees.", "beach": "Big hat, big glasses. Call me anything but Gazelle."},
-        "kitty": {"lantern": "All those little lights and nobody guarding their pockets. Relax, I'm off duty.", "snow": "My boots are wet. You owe me boots.", "fair": "I'll win you that bear honestly. Watch how strange it looks.", "beach": "I don't do water. I do shade, and you."},
         "diane": {"lantern": "I'm supposed to give a speech. Let's be briefly impossible to find.", "snow": "I have excellent aim. Don't tell the press.", "fair": "I'm judging pies. I'll need a very honest assistant.", "beach": "No memos until sunset. Confiscate my phone."},
         "carmelita": {"lantern": "Crowds, open flames... I'm not working. I'm not.", "snow": "You hit me first. That's assault on an inspector.", "fair": "That vendor's scale is off. ...Later. I'll deal with it later.", "beach": "One hour of doing nothing. Time me."},
         "roxy": {"lantern": "Which lantern looks most like me? Choose carefully.", "snow": "Snow in the joints is not glamorous!", "fair": "Photo booth. Six strips. No arguments.", "beach": "Waterproof paint. Mostly. Stay close."},
@@ -203,7 +196,6 @@ init python:
         "tigress": ["The rice is correct.", "I will sit here. Near the door. Habit."],
         "viper": ["Has everyone had enough? You, more. Eat.", "No sulking at the table, sweeties."],
         "gazelle": ["Nobody has asked me for a photo in an hour. Heaven.", "I'll sing for seconds."],
-        "kitty": ["Check your pockets. Kidding. Mostly.", "I saved the best chair. For me."],
         "diane": ["I move that dessert be served first. All in favor?", "No city business tonight. Ask me Monday."],
         "carmelita": ["Who moved my holster? It was right there.", "This is good. Don't make me say it twice."],
         "roxy": ["So who cooked? Because I set the table beautifully.", "Look at me when I'm telling a story."],
@@ -217,12 +209,10 @@ init python:
     DINNER_PAIRS = [
         ("judy", "I still can't believe I'm passing you the salt.", "gazelle", "Believe it. And pass it back."),
         ("tigress", "Your tail is in my bowl.", "viper", "My tail is keeping your bowl company."),
-        ("carmelita", "I know that look. What did you take?", "kitty", "Only your dinner roll. Arrest me."),
         ("roxy", "Tell them I'm the best dancer here.", "chica", "You're the best dancer here who isn't me!"),
         ("willow", "Could you take it easy on him tonight? He's still bruised.", "nyx", "I'll be gentle, honey. Since you asked so nicely."),
         ("diane", "Officer, I assume off-duty means off the record?", "judy", "Depends what you say, Mayor."),
         ("krystal", "You worried about me all shift. I could hear it.", "willow", "Then eat your greens and I'll think about something else."),
-        ("kitty", "Stop appearing behind my chair.", "mal0", "you stop taking forks"),
     ]
 
 label family_dinner:

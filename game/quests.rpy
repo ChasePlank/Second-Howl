@@ -4,8 +4,8 @@
 
 init -1 python:
     # Names for people who aren't on the contact list.
-    NAMES = {"sly": "Sly", "puss": "Puss", "tai_lung": "Tai Lung", "goat": "Goat thug", "vox_arm": "A hand from the portal",
-             "stalker": "Stalker", "widow": "Widow", "cub": "Little student", "courier": "Hazel", "guard": "Guard",
+    NAMES = {"sly": "Sly", "tai_lung": "Tai Lung", "goat": "Goat thug", "vox_arm": "A hand from the portal",
+             "stalker": "Stalker", "cub": "Little student", "courier": "Hazel", "guard": "Guard",
              "bellwether": "Bellwether", "patron": "Patron", "aide": "Aide", "player": "You"}
 
     def person(key):
@@ -81,26 +81,6 @@ init -1 python:
         [("Nine strangers stop to listen. One drops a button in the hat.", None),
          ("gazelle", "A button! They liked the song, not me. You have no idea how that feels.")],
         after=["gazelle"])
-
-    add_quest("kitty", 4, "Giving it back", "market", [
-        ("The locket went to a fence who doesn't do returns.", [("Lift it from his case", "agility", 4), ("Talk him into it", "charm", 4)])],
-        [("kitty", "I took a locket off an old woman once. I was hungry. It looked like silver."),
-         ("kitty", "Turns out it held the only picture of her husband. I want to put it back. Help me?")],
-        [("bg", "apartment"), ("stage", "widow kitty player"), ("widow", "That's him. Oh, that's him. I'd started to forget his chin."),
-         ("kitty", "I'm the one who took it."), ("widow", "And you're the one who brought it home. Sit. I'll make tea."),
-         ("kitty", "Don't look at me like that. My eyes are doing something.")],
-        after=["kitty"])
-
-    add_quest("kitty", 8, "Sent to collect", "market", [
-        ("A blade flicks your way, more warning than attack.", [("Don't flinch", "strength", 5), ("Step aside", "agility", 6)]),
-        ("He wants to know why he should walk away.", [("Point out she's been giving things back", "charm", 5), ("Find the hole in his contract", "wits", 6)])],
-        [("bg", "docks"), ("stage", "puss kitty player"), ("puss", "Hello, Kitty. Someone is paying very well for an old debt."),
-         ("kitty", "Of all the swords for hire. You."), ("puss", "I am the best. It would be an insult to send another.")],
-        [("puss", "You return things now? And he helps you?"), ("kitty", "He does."),
-         ("puss", "Then tell my client I could not find you. It will be my first failure. Very tragic."),
-         ("kitty", "We'll talk about us some other day."), ("puss", "Some other day."),
-         ("stage", "kitty player"), ("kitty", "Don't ask yet. I'll tell you when I can do it properly.")],
-        after=["kitty"])
 
     add_quest("diane", 4, "The Crimson Paw memo", "cityhall", [
         ("The memo came from a printer inside the building.", [("Check the print logs", "wits", 4), ("Charm the night clerk", "charm", 4)]),
@@ -237,8 +217,8 @@ init -1 python:
         "You haul the new parts out to the crash site.",
         "The engine coughs, then purrs.", [("item", "engine_parts")])
     add_repair("ship_computer", "Ship repairs: the flight computer", [("The board is scorched and half the pins are bent.", [("Trace each circuit", "wits", 6), ("Solder with a steady paw", "agility", 6)])],
-        "Kitty drops a suspiciously clean circuit board in your paw. 'Don't ask.'",
-        "Every light on the console comes up green.", [("level", "kitty", 6)])
+        "Judy drops a spare board from the precinct in your paw. 'Signed for. Don't ask how many forms.'",
+        "Every light on the console comes up green.", [("level", "judy", 6)])
 
     add_quest("mal0", 4, "Who took the picture?", "pizzaplex", [
         ("The security monitors flicker one after another.", [("Match the time stamps", "wits", 4), ("Chase her from screen to screen", "agility", 4)])],
@@ -269,13 +249,11 @@ init -1 python:
         "q_viper_4": ("tigress", 3, "they trained together and search as a pair", ("tigress", "We learned to track together. You take the left. I will take the right.")),
         "q_viper_8": ("gazelle", 6, "she sings for the recital", ("gazelle", "Live music, just for you. No charge and no cameras.")),
         "q_gazelle_4": ("tigress", 3, "she teaches you to watch and wait", ("tigress", "Stay still. Let him think you are asleep. Then he is yours.")),
-        "q_gazelle_8": ("kitty", 6, "she can slip her past the cameras", ("kitty", "Three cameras on that block, all looking the other way. You're welcome.")),
-        "q_kitty_4": ("nyx", 3, "she knows the fence", ("nyx", "Your fence drinks at my bar. He's in the back booth, darling.")),
-        "q_kitty_8": ("carmelita", 6, "she has a file on who hired him", ("carmelita", "I pulled the client's file. You did not get this from me.")),
-        "q_diane_4": ("kitty", 3, "she gets you into the records", ("kitty", "The records room? Door's open. It wasn't a minute ago.")),
+        "q_gazelle_8": ("judy", 6, "she keeps the cameras off her", ("judy", "I'm off the clock, so I'm just a rabbit standing very conveniently in front of that camera.")),
+        "q_diane_4": ("judy", 3, "she gets you into the records", ("judy", "Records room. Sign here. You have ten minutes and I never saw you.")),
         "q_diane_8": ("carmelita", 6, "she runs security for the gala", ("carmelita", "I have every exit. You watch her.")),
         "q_carmelita_4": ("nyx", 3, "she teaches you to salsa", ("nyx", "Hips, darling. I didn't spend an evening on you for you to stand like that.")),
-        "q_carmelita_8": ("kitty", 6, "she knows how a thief thinks", ("kitty", "He won't take the street. A good thief goes up. Head for the rooftops.")),
+        "q_carmelita_8": ("judy", 6, "she knows how a runner thinks", ("judy", "He won't take the street. A good thief goes up. Head for the rooftops.")),
         "q_roxy_4": ("chica", 3, "she joins the pit crew", ("chica", "Pit crew reporting! I brought wrenches and pretzels!")),
         "q_roxy_8": ("gazelle", 6, "she knows about stage fright", ("gazelle", "I still shake before every show. Tell her that. Then stand where she can see you.")),
         "q_chica_8": ("roxy", 6, "she knows Chica's secret favorite", ("roxy", "Never skimp on the cheese. You didn't hear it from me.")),

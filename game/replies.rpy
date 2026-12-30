@@ -39,13 +39,6 @@ init python:
                 ("Just you and me.", "I almost never hear that. Say it again at dinner.", "I'll be your lookout.", "You'll be my date. Look at me, not the door.")],
             7: [("I'll be on your arm and ready.", "Then I'm not nervous at all.", "What if they ask who I am?", "I'll say you're mine and let them panic.")],
         },
-        "kitty": {
-            2: [("I might have something shiny.", "Might. I like a mammal who negotiates.", "How DID you get this number?", "Your pocket. Your phone was very cooperative.")],
-            3: [("Challenge accepted.", "Good. I'll go slow. The first time.", "Or you could wait for me.", "I don't wait. ...Much.")],
-            5: [("Tonight. Streets, no destination.", "Look at you, learning.", "No destination? Or one you won't say?", "Both. Keep up and you'll find out."),
-                ("I like walking with you.", "...That's it? No angle?", "Should I watch my wallet?", "Always. Not tonight.")],
-            7: [("Stay because I want you to.", "Huh. That was the right thing. Annoying.", "I've got a very good joke.", "You've got a very bad joke. I'll stay for the face you make.")],
-        },
         "diane": {
             2: [("I'll earn my appointment.", "See that you do. I have an opening. I made one.", "Is this an official summons?", "If it were, you'd have it on letterhead.")],
             3: [("I'll find you something you'd never pick yourself.", "Bold. I'm intrigued.", "What did you think of the ending?", "Predictable. The fox always gets caught in these.")],

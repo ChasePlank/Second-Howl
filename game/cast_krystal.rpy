@@ -136,6 +136,6 @@ label mansion_room_krystal:
 label mansion_area_krystal:
     scene bg rooftop
     $ stage("krystal", "player")
-    say_krystal "From here I can hear the whole city breathing. Sit. Kitty says she was here first."
+    say_krystal "From here I can hear the whole city breathing. Sit with me a while."
     $ clear_stage()
     return

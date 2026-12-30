@@ -17,12 +17,10 @@ init python:
         "quiet_song": (('gazelle', 'krystal'), "mansion", (3,), None),
         "breakfast_raid": (('chica', 'roxy'), "mansion", (0,), None),
         "night_shift": (('willow', 'nyx'), "mansion", (0,), None),
-        "missing_spoons": (('kitty', 'nyx'), "mansion", (0,), None),
         "judy_kite": (('judy',), "park", (2,), 'clear'),
         "tigress_noodles": (('tigress',), "restaurant", (2,), None),
         "viper_flavors": (('viper',), "icecream", (2,), None),
         "gazelle_hat": (('gazelle',), "park", (1,), 'clear'),
-        "kitty_sunbeam": (('kitty',), "night_rooftops", (1,), 'clear'),
         "diane_exhibit": (('diane',), "museum", (2,), None),
         "carmelita_count": (('carmelita',), "dance_hall", (2,), None),
         "roxy_autograph": (('roxy',), "raceway", (1,), 'clear'),
@@ -97,12 +95,6 @@ label moment_night_shift:
     $ renpy.say(voice_of("willow"), "We should really coordinate.")
     return
 
-label moment_missing_spoons:
-    $ renpy.say(voice_of("nyx"), "The good spoons, darling.")
-    $ renpy.say(voice_of("kitty"), "What spoons?")
-    "Nyx holds out her paw and waits. Six spoons appear, one at a time."
-    return
-
 label moment_judy_kite:
     "A young rabbit's kite is stuck high in a tree. Judy is already halfway up."
     $ renpy.say(voice_of("judy"), "Off duty doesn't mean off!")
@@ -121,11 +113,6 @@ label moment_viper_flavors:
 label moment_gazelle_hat:
     "A busker is playing one of her songs, badly. Gazelle drops a coin in the case."
     $ renpy.say(voice_of("gazelle"), "Don't you dare tell him. He's having such a good time.")
-    return
-
-label moment_kitty_sunbeam:
-    "Kitty is asleep in the only patch of sun on the roof."
-    $ renpy.say(voice_of("kitty"), "Move. You're in my warm.")
     return
 
 label moment_diane_exhibit:

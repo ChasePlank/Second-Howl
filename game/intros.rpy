@@ -28,7 +28,6 @@ init -1 python:
         "tigress": "Show me the stairs. I will remove whatever is on them.",
         "viper": "Nobody hurts my wolf, sweetie. Nobody.",
         "gazelle": "I can't fight, but half this city will look where I point. I'm pointing.",
-        "kitty": "Every door in there is already open. You're welcome.",
         "diane": "I have a warrant, a car and a very old set of skills.",
         "carmelita": "Stay behind me. Fine. Beside me.",
         "roxy": "Obviously I'm here. You can't have a finale without me.",
