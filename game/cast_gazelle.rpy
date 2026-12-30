@@ -3,7 +3,7 @@
 define say_gazelle = speaker("gazelle", "Gazelle")
 
 label scene_gazelle_2:
-    scene bg concert
+    scene bg dressing_room
     $ stage("gazelle", "player")
     say_gazelle "Everyone asks for a selfie. You asked if I'd had water today."
     me "Had you?"
@@ -12,7 +12,7 @@ label scene_gazelle_2:
     return
 
 label scene_gazelle_3:
-    scene bg concert
+    scene bg dressing_room
     $ stage("gazelle", "player")
     say_gazelle "Nobody sees the dressing room after a show. I'm a mess."
     me "You look fine to me."
@@ -21,7 +21,7 @@ label scene_gazelle_3:
     return
 
 label scene_gazelle_4:
-    scene bg concert
+    scene bg dressing_room
     $ stage("gazelle", "player")
     say_gazelle "When the city turned on its own, I stood up with a microphone and asked everyone to stop."
     say_gazelle "I was terrified. People think I always know what to say."
@@ -31,7 +31,7 @@ label scene_gazelle_4:
     return
 
 label scene_gazelle_5:
-    scene bg concert
+    scene bg dressing_room
     $ stage("gazelle", "player")
     say_gazelle "I've been asked a hundred times if I'm seeing someone. I want to be able to say yes."
     me "Then say yes."
@@ -59,7 +59,7 @@ label scene_gazelle_7:
     return
 
 label scene_gazelle_8:
-    scene bg concert
+    scene bg dressing_room
     $ stage("gazelle", "player")
     say_gazelle "My manager says a public romance needs a plan."
     say_gazelle "I don't want a plan. I want breakfast with you and nobody filming it."
@@ -69,7 +69,7 @@ label scene_gazelle_8:
     return
 
 label scene_gazelle_9:
-    scene bg concert
+    scene bg dressing_room
     $ stage("gazelle", "player")
     say_gazelle "I cancelled tomorrow. All of it."
     me "Can you do that?"
@@ -81,7 +81,7 @@ label scene_gazelle_10:
     scene bg concert
     $ stage("gazelle", "player")
     say_gazelle "I finished the song. I won't be releasing it."
-    "She sings it once, quietly, to an empty hall and you."
+    "She sings it once, quietly, to an empty field and you."
     say_gazelle "I love you. There's no encore. That was the whole thing."
     me "I love you too."
     $ clear_stage()

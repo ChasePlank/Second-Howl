@@ -271,6 +271,9 @@ label talk(who):
         $ line = renpy.random.choice(CHARS[who]["lines"])
     else:
         $ line = CHARS[who]["lines"][min(2, (level(who) - 1) * 3 // cap(who))]
+    # Talking with Gazelle happens in her dressing room under the stage.
+    if who == "gazelle" and where == "concert":
+        scene bg dressing_room with dissolve
     $ stage(who, "player")
     $ renpy.say(voice, line)
     $ clear_stage()
