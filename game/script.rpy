@@ -53,9 +53,21 @@ label intro:
     scene bg zootopia
     "You wake up on a sidewalk. Animals in work clothes step around you."
     "You have paws. A tail. A wolf's nose. You can't remember what you had before."
-    "You wander until a big building with a badge over the door looks like it might help."
+    "Maybe someone can tell you where you are. You start walking."
 
-    scene bg zpd
+    scene bg zootopia_2 with dissolve
+    "Cafe tables. Striped awnings. A train slides overhead. None of it rings a bell."
+    "A shopkeeper takes one look at your face and suddenly has something to do inside."
+
+    scene bg zootopia_3 with dissolve
+    "Another street, longer than the last. The towers get taller and your feet get sorer."
+    "Down at the end, something gold catches the sun."
+
+    scene bg zpd_outside with dissolve
+    "A badge, big as a car, hangs over a pair of glass doors."
+    "If anyone here helps lost people, it's whoever owns that."
+
+    scene bg zpd with dissolve
     $ stage("clawhauser", "player")
     claw "Hi there! Welcome to the ZPD! Ooh, you look like you've had a day."
     me "I don't know where I am. Or... much of anything."
@@ -89,6 +101,7 @@ label chase_try:
     "The driver swerves into the market district."
     menu:
         "Cut through the alley":
+            scene bg alley with dissolve
             $ won = stat_check("agility", 2)
         "Shove a cart into the road":
             $ won = stat_check("strength", 2)

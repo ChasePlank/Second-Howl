@@ -210,6 +210,9 @@ label city:
 label location:
     call story_events
     $ renpy.scene()
+    # The first walk into the temple grounds passes through both courtyards.
+    if where == "temple" and "temple_walk" not in flags:
+        call temple_walk
     $ renpy.show("bg " + where)
     call mansion_events
     call lived_in
@@ -344,4 +347,13 @@ label run_mission(key):
         $ where = "hospital"
     else:
         "It goes sideways. No pay this time, but you can try again."
+    return
+
+label temple_walk:
+    $ flags.add("temple_walk")
+    scene bg temple_outer with dissolve
+    "Red pillars, pink blossoms, and mountains that don't look like they belong this close to a city."
+    scene bg temple_middle with dissolve
+    "Through the first courtyard and into the next. It gets quieter the further in you go."
+    scene bg temple with dissolve
     return
