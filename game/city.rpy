@@ -316,12 +316,26 @@ label run_mission(key):
         $ won = _return
     while won and step < len(m["steps"]):
         $ prompt = m["steps"][step][0]
+        # Roxy and Chica show their hunting art while they are after you.
+        if key == "pizza_case":
+            if step < 2:
+                $ outfit = "hunt"
+                $ stage(("roxy", "chica")[step], "player")
+            else:
+                $ outfit = None
+                $ clear_stage()
         "[prompt]"
         $ pick = renpy.display_menu(step_choices(key, step))
         if pick == "quit":
+            $ outfit = None
+            $ clear_stage()
             return
         $ won = stat_check(*pick)
         $ step += 1
+
+    if key == "pizza_case":
+        $ outfit = None
+        $ clear_stage()
 
     # Dying on a deadly mission rewinds to before you started. Train and retry.
     if not won and m["deadly"]:
