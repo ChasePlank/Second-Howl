@@ -88,10 +88,12 @@ label win_getaway:
 label win_courier:
     scene bg limo
     "You're halfway through the glovebox of a long white limousine when the door locks."
-    scene bg estate
+    scene bg estate_hall
     $ stage("mrbig", "player")
     mrbig "You go through my car. In my family, we have a way with snoops. Ice him."
+    scene bg ice_cellar with dissolve
     "The floor slides open on black, freezing water."
+    scene bg estate_hall with dissolve
     $ stage("judy", "mrbig", "player")
     judy "Wait! Mr. Big, he's with me. He's my partner."
     mrbig "...Your partner. Why did you not say?"

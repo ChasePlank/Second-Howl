@@ -96,7 +96,7 @@ label nick_leaves:
     return
 
 label chapter_end:
-    scene bg warehouse
+    scene bg warehouse_ritual
     "The charms rise off the floor in a ring. The warehouse door opens onto the same red light."
     $ stage("bellwether", "player")
     bellwether "Too late. Somewhere down there, somebody will appreciate what I can do."

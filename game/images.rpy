@@ -61,12 +61,15 @@ init python:
         ("dojo", "#40604a"),
         ("bar", "#33203a"),
         ("estate", "#2f2f2f"),
+        ("estate_hall", "#2f2a2a"),
+        ("ice_cellar", "#10303f"),
         ("dmv", "#66665a"),
         ("concert", "#4a2f5f"),
         ("market", "#2a2a55"),
         ("pizzaplex", "#6a2a6a"),
         ("apartment", "#6f5560"),
         ("warehouse", "#2a2420"),
+        ("warehouse_ritual", "#3a1414"),
         ("mansion", "#31504a"),
         ("bedroom", "#503848"),
         ("hotel", "#4a4038"),
@@ -117,6 +120,9 @@ init python:
         ("rented_room", "#5a4638"),
     ]:
         path = "images/bg/%s.png" % name
+        # Until it has art of its own, the ritual uses the plain warehouse.
+        if name == "warehouse_ritual" and not renpy.loadable(path):
+            path = "images/bg/warehouse.png"
         art = path if renpy.loadable(path) else Solid(color)
         # Scenes outside Zootopia's weather are left as drawn.
         if name not in ("black", "street_old", "portal_red"):
