@@ -11,6 +11,9 @@ init -1 python:
 
     def char_image(key):
         path = "images/char/%s.png" % key
+        # Some characters warm up: images/char/<key>_warm.png takes over once you are official.
+        if level(key) >= 5 and renpy.loadable("images/char/%s_warm.png" % key):
+            path = "images/char/%s_warm.png" % key
         if store.outfit and renpy.loadable("images/char/%s_%s.png" % (key, store.outfit)):
             path = "images/char/%s_%s.png" % (key, store.outfit)
         if renpy.loadable(path):
