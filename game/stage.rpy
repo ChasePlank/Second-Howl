@@ -5,6 +5,8 @@
 
 default on_stage = []
 default cg_mode = False
+# A passing expression: moods[key] = "worried" uses images/char/<key>_worried.png.
+default moods = {}
 
 init -1 python:
     from functools import partial
@@ -16,6 +18,9 @@ init -1 python:
             path = "images/char/%s_warm.png" % key
         if store.outfit and renpy.loadable("images/char/%s_%s.png" % (key, store.outfit)):
             path = "images/char/%s_%s.png" % (key, store.outfit)
+        mood = store.moods.get(key)
+        if mood and renpy.loadable("images/char/%s_%s.png" % (key, mood)):
+            path = "images/char/%s_%s.png" % (key, mood)
         if renpy.loadable(path):
             return Image(path)
         name = person(key)

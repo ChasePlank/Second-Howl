@@ -81,6 +81,7 @@ label story_events:
 
 label nick_leaves:
     scene bg zpd
+    $ moods = {"nick": "bitter", "judy": "worried"}
     $ stage("nick", "judy", "player")
     "Nick holds up the carrot pen and clicks it."
     "Judy's own voice comes out, from a bad day long before you: 'I can't do this without you.'"
@@ -89,6 +90,7 @@ label nick_leaves:
     nick "I got this badge because of you. Keep it."
     "He drops it on Bogo's desk and walks out. He leaves town that night."
     scene bg black
+    $ moods = {}
     $ stage("judy", "player")
     judy "He chose that. I'm choosing this. Partners, [player_name]? At work, and after."
     $ clear_stage()
