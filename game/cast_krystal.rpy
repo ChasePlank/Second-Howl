@@ -8,11 +8,14 @@ label krystal_crash:
     "A streak of fire crosses the sky and comes down hard behind the hospital."
     willow "That was a ship. There's somebody in it. Come on!"
     scene bg crash_site
+    # The flight suit is only worn while she is leaving her ship.
+    $ outfit = "flight"
     $ stage("krystal", "willow", "player")
     say_krystal "Do not... touch the... who are you?"
     willow "I'm your nurse. You're hurt, and he's strong enough to carry you."
     say_krystal "You are frightened for me. Both of you. ...Very well."
     "She is asleep before you reach the doors."
+    $ outfit = None
     scene bg hospital
     $ stage("willow", "player")
     willow "Broken leg, a fever and nobody to call. I can't sit with her all day. Will you help me?"
