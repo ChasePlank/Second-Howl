@@ -24,7 +24,8 @@ label story_events:
     if "p3" in flags and "city_open" not in flags:
         $ stage("bogo", "clawhauser", "player")
         bogo "Charms are turning up around public events. Concert hall, night market, City Hall. Go."
-        claw "Also a guard named Vanessa keeps calling from the Mega Pizzaplex. She sounds scared!"
+        if CHAPTER3:
+            claw "Also a guard named Vanessa keeps calling from the Mega Pizzaplex. She sounds scared!"
         $ set_flag("city_open")
     if "diane" in flags and "carmelita" not in flags:
         "A fox in a police jacket is waiting at the precinct."
