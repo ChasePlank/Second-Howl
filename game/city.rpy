@@ -314,6 +314,8 @@ label run_mission(key):
     if m.get("game"):
         call expression m["game"]
         $ won = _return
+    if key == "rematch":
+        $ stage("goat", "player")
     while won and step < len(m["steps"]):
         $ prompt = m["steps"][step][0]
         # Roxy and Chica show their hunting art while they are after you.
