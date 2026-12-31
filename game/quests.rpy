@@ -49,7 +49,7 @@ init -1 python:
     add_quest("viper", 4, "The missing student", "dojo", [
         ("A tiny ribbon end is caught on a drain grate.", [("Lift the grate", "strength", 3), ("Squeeze past it", "agility", 3)]),
         ("The tunnel forks. Something is sniffling.", [("Listen carefully", "wits", 3), ("Call out gently", "charm", 2)])],
-        [("bg", "dojo"), ("mood", "viper", "worried"), ("viper", "One of my littles never got home after class. Come with me. Quickly.")],
+        [("bg", "dojo"), ("mood", "viper", "worried"), ("stage", "viper player"), ("viper", "One of my littles never got home after class. Come with me. Quickly.")],
         [("bg", "tunnel"), ("stage", "viper cub player"), ("cub", "I wanted to practice where nobody could laugh."),
          ("viper", "Oh, sweetheart. In my class, we laugh with you or not at all."),
          ("mood", "viper", None), ("viper", "Thank you. I was calm for him. I wasn't calm at all.")],
@@ -65,12 +65,13 @@ init -1 python:
 
     add_quest("gazelle", 4, "Night watch", "concert", [
         ("Someone slips along the wall under her window.", [("Creep up behind him", "agility", 3), ("Cut off his way out", "wits", 3)])],
-        [("bg", "dressing_room"), ("gazelle", "These letters know what I wore. What I ate. When I turned out the light."),
+        [("bg", "dressing_room"), ("mood", "gazelle", "worried"), ("stage", "gazelle player"), ("gazelle", "These letters know what I wore. What I ate. When I turned out the light."),
          ("gazelle", "Would you keep an eye out tonight? And if you see him... make him stop.")],
         [("bg", "street_night"), ("stage", "stalker player"), ("You switch on your light. The shape freezes.", None),
          ("stalker", "Okay, okay. You didn't see me. Right? We can both say you didn't."),
          ("stalker", "Or help me. Just get me one of her scarves. Who would know?"),
          (P, "I would. No."), (P, "Run home. If there's one more letter, I bring the police."),
+         ("mood", "gazelle", None),
          ("He drops the envelope and bolts.", None), ("bg", "dressing_room"), ("stage", "gazelle player"),
          ("gazelle", "He's gone? ...I think I'm going to sleep tonight. Stay until I do?")],
         need=[("night",)], after=["gazelle"])
@@ -159,8 +160,8 @@ init -1 python:
 
     add_quest("willow", 8, "House call", "willow_home", [
         ("The soup is on the stove.", [("Follow the recipe", "wits", 3), ("Add love and hope", None, 0)])],
-        [("bg", "willow_home"), ("mood", "willow", "sick"), ("willow", "I called in. I'm very, very sick. Cough. Could you come take care of me?")],
-        [("You tuck the blanket around her and put on a film.", None),
+        [("bg", "willow_home"), ("mood", "willow", "sick"), ("stage", "willow player"), ("willow", "I called in. I'm very, very sick. Cough. Could you come take care of me?")],
+        [("mood", "willow", "sick"), ("stage", "willow player"), ("You tuck the blanket around her and put on a film.", None),
          ("think", "willow", "I feel wonderful. I just wanted one night where somebody looks after me."),
          ("willow", "Cough. More soup, please. And the crackers. And you, over here."),
          ("think", "willow", "He believes me completely. I'm never telling him."),
