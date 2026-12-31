@@ -13,12 +13,11 @@ Not affiliated with or endorsed by Disney, DreamWorks or any other rights holder
 ## Chapter 1: Zootopia
 
 - Main story: the charm mystery, from the starter chase to the jump through the portal
-- Romance paths for eleven characters, plus side characters and Judy's partner finale
-- Mega Pizzaplex side mission
+- Romance paths for ten characters, plus side characters and Judy's partner finale
 - Stats, training, gifts, shop, phone, repeatable jobs, hospital and mansion
 - Character jobs, phone message hints, seasonal events and family dinners
 
-Chapter 2 (Hell) is not built yet.
+Chapter 2 (Hell), chapter 3 (Pizzaplex) and chapter 4 (digital circus) are not built yet. Pizzaplex content is switched off in `game/chapter3.rpy`.
 
 ## Where to edit
 
