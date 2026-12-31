@@ -6,7 +6,7 @@ init -1 python:
     # Names for people who aren't on the contact list.
     NAMES = {"sly": "Sly", "tai_lung": "Tai Lung", "goat": "Goat thug", "vox_arm": "A hand from the portal",
              "stalker": "Stalker", "cub": "Little student", "courier": "Hazel", "guard": "Guard",
-             "bellwether": "Bellwether", "patron": "Patron", "aide": "Aide", "player": "You"}
+             "bellwether": "Bellwether", "patron": "Patron", "assistant": "Assistant", "player": "You"}
 
     def person(key):
         return CHARS[key]["name"] if key in CHARS else NAMES.get(key, key.title())
@@ -88,7 +88,11 @@ init -1 python:
         ("The culprit makes for the shredder.", [("Get there first", "agility", 4), ("Hold the door", "strength", 4)])],
         [("bg", "office_night"), ("diane", "Someone sent me a draft headline. \"Mayor is the Crimson Paw.\""),
          (P, "Is it true?"), ("diane", "It was. I stopped. I'd like the chance to tell it my own way.")],
-        [("stage", "aide diane player"), ("aide", "Ms. Bellwether said the city deserved to know."),
+        [("stage", "assistant diane player"), ("assistant", "Ms. Bellwether said the city deserved to know. And that whoever proved it would be someone she'd remember."),
+         (P, "You did this to impress her?"),
+         ("assistant", "I've brought her coffee for eight months. This was going to get me dinner."),
+         ("assistant", "Watch. I'll call her. ...Ms. Bellwether! It's me. The lamb. With the coffee?"),
+         ("bellwether", "Who? Did the headline run? No? Then lose this number."),
          ("diane", "Ms. Bellwether deserves very many things. Clean out your desk."),
          ("stage", "diane player"), ("diane", "You know the worst of it now, and you're still standing here.")],
         after=["diane"])
