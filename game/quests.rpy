@@ -49,10 +49,10 @@ init -1 python:
     add_quest("viper", 4, "The missing student", "dojo", [
         ("A tiny ribbon end is caught on a drain grate.", [("Lift the grate", "strength", 3), ("Squeeze past it", "agility", 3)]),
         ("The tunnel forks. Something is sniffling.", [("Listen carefully", "wits", 3), ("Call out gently", "charm", 2)])],
-        [("bg", "dojo"), ("viper", "One of my littles never got home after class. Come with me. Quickly.")],
+        [("bg", "dojo"), ("mood", "viper", "worried"), ("viper", "One of my littles never got home after class. Come with me. Quickly.")],
         [("bg", "tunnel"), ("stage", "viper cub player"), ("cub", "I wanted to practice where nobody could laugh."),
          ("viper", "Oh, sweetheart. In my class, we laugh with you or not at all."),
-         ("viper", "Thank you. I was calm for him. I wasn't calm at all.")],
+         ("mood", "viper", None), ("viper", "Thank you. I was calm for him. I wasn't calm at all.")],
         after=["viper"])
 
     add_quest("viper", 8, "The last recital", "dojo", [
@@ -159,7 +159,7 @@ init -1 python:
 
     add_quest("willow", 8, "House call", "willow_home", [
         ("The soup is on the stove.", [("Follow the recipe", "wits", 3), ("Add love and hope", None, 0)])],
-        [("bg", "willow_home"), ("willow", "I called in. I'm very, very sick. Cough. Could you come take care of me?")],
+        [("bg", "willow_home"), ("mood", "willow", "sick"), ("willow", "I called in. I'm very, very sick. Cough. Could you come take care of me?")],
         [("You tuck the blanket around her and put on a film.", None),
          ("think", "willow", "I feel wonderful. I just wanted one night where somebody looks after me."),
          ("willow", "Cough. More soup, please. And the crackers. And you, over here."),
@@ -283,6 +283,9 @@ label play_lines(lines):
             $ renpy.show("bg " + entry[1])
         elif entry[0] == "stage":
             $ stage(*entry[1].split())
+        elif entry[0] == "mood":
+            # ("mood", who, name) shows <who>_<name>.png if it exists; ("mood", who, None) ends it.
+            $ moods = dict(moods, **{entry[1]: entry[2]})
         elif entry[0] == "flag":
             $ set_flag(entry[1])
         elif entry[0] == "think":
@@ -291,4 +294,5 @@ label play_lines(lines):
             $ renpy.say(None, entry[0])
         else:
             $ renpy.say(voice_of(entry[0]), entry[1])
+    $ moods = {}
     return
