@@ -17,7 +17,7 @@ init -2 python:
         ("gym", "Gym", "gym_open"),
         ("hospital", "Hospital", "gym_open"),
         ("dojo", "Dojo", "p2"),
-        ("temple", "Temple", "shifu"),
+        ("temple", "Temple", "renzo"),
         ("bar", "Bar", "chase"),
         ("estate", "Mr. Big's Estate", "mrbig"),
         ("dmv", "DMV", "p1"),
@@ -99,9 +99,9 @@ init -2 python:
             "Your form... is on... the top. It will be... Friday."]),
         "mrbig": C("Mr. Big", "side", "estate", LATE, "mrbig", None, [
             "You come to my house. Be respectful.", "You did right by me.", "You are practically family."]),
-        "shifu": C("Shifu", "npc", "temple", ALL, "shifu", None, [
+        "renzo": C("Renzo", "npc", "temple", ALL, "renzo", None, [
             "Again.", "Your posture offends me slightly less.", "Tigress smiles more. I have noticed."]),
-        "oogway": C("Oogway", "npc", "temple", ALL, "shifu", None, [
+        "oogway": C("Oogway", "npc", "temple", ALL, "renzo", None, [
             "The peach tree does not hurry.", "You ask where you came from. Ask who you are walking toward.", "There are no accidents. There are very good surprises."]),
         "rita": C("Rita", "npc", "shop", DAY, "chase", "donuts", [
             "No touching unless you're buying.", "Fresh stock in back. Don't sniff it.",
@@ -150,7 +150,7 @@ init -2 python:
         "vanessa":    (None, "park", "pizzaplex", "pizzaplex"),
         "freddy":     ("pizzaplex", "park", "pizzaplex", "pizzaplex"),
         "monty":      ("pizzaplex", "arcade", "pizzaplex", "pizzaplex"),
-        "shifu":      ("temple", "temple", "temple", "temple"),
+        "renzo":      ("temple", "temple", "temple", "temple"),
         "oogway":     ("temple", "temple", "temple", "temple"),
     }
 
@@ -229,10 +229,10 @@ init -2 python:
             intro="Bogo drops a thin file on the desk. 'Hopps, take the wolf.'",
             win="Hazel is found, and Mr. Big has decided you are worth knowing."),
         "tai_lung": M("Find Tai Lung", "temple", 250, [
-            ("Shifu has tracked him to the high pass.", [("Climb after him", "agility", 6)]),
+            ("Renzo has tracked him to the high pass.", [("Climb after him", "agility", 6)]),
             ("Tai Lung remembers you. He is still very large.", [("Stand your ground", "strength", 8), ("Turn his weight against him", "agility", 8)])],
-            after=["shifu", "outmatched"], major=True, sets=["tai_lung"], risk=True, blocks=2,
-            intro="Shifu: 'I trained him. If he attacked you, I want to know why.'",
+            after=["renzo", "outmatched"], major=True, sets=["tai_lung"], risk=True, blocks=2,
+            intro="Renzo: 'I trained him. If he attacked you, I want to know why.'",
             win="This time you last a great deal longer than four seconds."),
         "shipment": M("Mr. Big's stolen shipment", "estate", 150, [
             ("Flash offers to drive.", [("Call out the turns", "wits", 3), ("Lean into the corners", "agility", 2)]),

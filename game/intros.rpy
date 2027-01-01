@@ -116,10 +116,10 @@ label win_exhibit:
 
 label win_tai_lung:
     scene bg mountain_path
-    $ stage("tai_lung", "shifu", "player")
+    $ stage("tai_lung", "renzo", "player")
     call play_lines([("tai_lung", "The sheep said whoever held those charms would be Dragon Warrior. You had one."),
-                     ("shifu", "She lied to you. And you wanted it badly enough to believe her."),
-                     ("tai_lung", "...Yes."), ("shifu", "Then come down the mountain and tell the police what you know.")])
+                     ("renzo", "She lied to you. And you wanted it badly enough to believe her."),
+                     ("tai_lung", "...Yes."), ("renzo", "Then come down the mountain and tell the police what you know.")])
     $ clear_stage()
     return
 

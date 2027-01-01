@@ -248,10 +248,10 @@ label location:
         $ sleep_until_morning()
     elif verb == "shop":
         call screen shop(target)
-    elif verb == "shifu":
+    elif verb == "renzo":
         $ raise_stat("strength")
         $ train("agility")
-        "Shifu runs you until your legs argue."
+        "Renzo runs you until your legs argue."
     elif verb == "train":
         $ train(target)
         "You put in the work."

@@ -27,23 +27,23 @@ init -1 python:
         [("bg", "alley"), ("stage", "tigress viper player"), ("tigress", "A scroll has been taken from the hall where I trained."),
          ("viper", "She means she's upset, sweetie. So we're all going.")],
         [("bg", "mountain_path"), ("The scroll's seal points up a long mountain path. Tigress doesn't slow once.", None),
-         ("bg", "temple"), ("tigress", "Master Shifu trained us here. I learned to hit things very hard."),
+         ("bg", "temple"), ("tigress", "Master Renzo trained us here. I learned to hit things very hard."),
          ("viper", "She was the serious one. Still is."), (P, "Did you like it here?"),
          ("tigress", "I liked being good at something. Today I like that you came.")],
         need=[("flag", "viper")], after=["gym_open"])
 
-    add_quest("tigress", 8, "Master Shifu", "gym", [
-        ("Shifu circles you in silence, looking for a weak point.", [("Hold your stance", "strength", 5), ("Answer him honestly", "charm", 3), ("Wait, and say nothing", None, 0)])],
+    add_quest("tigress", 8, "Master Renzo", "gym", [
+        ("Renzo circles you in silence, looking for a weak point.", [("Hold your stance", "strength", 5), ("Answer him honestly", "charm", 3), ("Wait, and say nothing", None, 0)])],
         [("bg", "shrine"), ("stage", "tigress oogway player"), ("tigress", "I want you to meet the ones who raised me."),
          ("oogway", "Ah. I have seen this one before. Not yet, but I have."),
          ("oogway", "You two will be very good together. Very good indeed."),
-         ("stage", "shifu tigress oogway player"), ("shifu", "Together? TOGETHER? Master, who is this? Stand up straight!"),
+         ("stage", "renzo tigress oogway player"), ("renzo", "Together? TOGETHER? Master, who is this? Stand up straight!"),
          ("tigress", "He is not going to hit you. Probably.")],
-        [("stage", "shifu tigress oogway player"), ("shifu", "Hm. Good feet. Honest eyes. Poor posture, which can be fixed."),
-         ("shifu", "...Very well. I accept it. Come and train whenever you like."),
+        [("stage", "renzo tigress oogway player"), ("renzo", "Hm. Good feet. Honest eyes. Poor posture, which can be fixed."),
+         ("renzo", "...Very well. I accept it. Come and train whenever you like."),
          ("oogway", "And come sit with me when you have a question that running will not answer."),
          ("tigress", "He accepted you. I have seen him take years to accept a new chair."),
-         ("flag", "shifu"), ("Your map now shows the Temple.", None)],
+         ("flag", "renzo"), ("Your map now shows the Temple.", None)],
         after=["gym_open"])
 
     add_quest("viper", 4, "The missing student", "dojo", [
@@ -250,7 +250,7 @@ init -1 python:
         "judy_backup": ("tigress", 3, "she teaches you a takedown", "Tigress's takedown is fresh in your arms."),
         "judy_team": ("tigress", 6, "she trains you for trouble like this", "You've been drilling with Tigress for exactly this."),
         "q_tigress_4": ("viper", 3, "she trained at the same hall", ("viper", "That scroll taught me too, you know.")),
-        "q_tigress_8": ("viper", 6, "she'll back you both up with Shifu", ("viper", "I'll soften him up first. He can never say no to me.")),
+        "q_tigress_8": ("viper", 6, "she'll back you both up with Renzo", ("viper", "I'll soften him up first. He can never say no to me.")),
         "q_viper_4": ("tigress", 3, "they trained together and search as a pair", ("tigress", "We learned to track together. You take the left. I will take the right.")),
         "q_viper_8": ("gazelle", 6, "she sings for the recital", ("gazelle", "Live music, just for you. No charge and no cameras.")),
         "q_gazelle_4": ("tigress", 3, "she teaches you to watch and wait", ("tigress", "Stay still. Let him think you are asleep. Then he is yours.")),

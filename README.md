@@ -52,6 +52,6 @@ Kiss and private scenes are full-screen pictures with no character sprites on to
 
 Backdrops: `temple`, `mountain_path`, `shrine`, `alley`, `tunnel`, `recital`, `dressing_room`, `street_night`, `docks`, `office_night`, `ballroom`, `dance_hall`, `night_rooftops`, `train_roof`, `raceway`, `roxy_room`, `willow_home`, `overlook`, `limo`, `portal_red`.
 
-Characters in `game/images/char/`: `tai_lung`, `shifu`, `oogway`, `sly`, `puss`, `vox_arm`, `cub`, `widow`, `aide`, `patron`, `courier`. The stalker is drawn as a silhouette unless `stalker.png` is added.
+Characters in `game/images/char/`: `tai_lung`, `renzo`, `oogway`, `sly`, `puss`, `vox_arm`, `cub`, `widow`, `aide`, `patron`, `courier`. The stalker is drawn as a silhouette unless `stalker.png` is added.
 
 Mal0 is SCP-1471 from the SCP Foundation wiki (CC BY-SA 3.0).
