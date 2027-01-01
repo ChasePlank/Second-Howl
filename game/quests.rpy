@@ -34,14 +34,14 @@ init -1 python:
 
     add_quest("tigress", 8, "Master Renzo", "gym", [
         ("Renzo circles you in silence, looking for a weak point.", [("Hold your stance", "strength", 5), ("Answer him honestly", "charm", 3), ("Wait, and say nothing", None, 0)])],
-        [("bg", "shrine"), ("stage", "tigress oogway player"), ("tigress", "I want you to meet the ones who raised me."),
-         ("oogway", "Ah. I have seen this one before. Not yet, but I have."),
-         ("oogway", "You two will be very good together. Very good indeed."),
-         ("stage", "renzo tigress oogway player"), ("renzo", "Together? TOGETHER? Master, who is this? Stand up straight!"),
+        [("bg", "shrine"), ("stage", "tigress suma player"), ("tigress", "I want you to meet the ones who raised me."),
+         ("suma", "Ah. I have seen this one before. Not yet, but I have."),
+         ("suma", "You two will be very good together. Very good indeed."),
+         ("stage", "renzo tigress suma player"), ("renzo", "Together? TOGETHER? Master, who is this? Stand up straight!"),
          ("tigress", "He is not going to hit you. Probably.")],
-        [("stage", "renzo tigress oogway player"), ("renzo", "Hm. Good feet. Honest eyes. Poor posture, which can be fixed."),
+        [("stage", "renzo tigress suma player"), ("renzo", "Hm. Good feet. Honest eyes. Poor posture, which can be fixed."),
          ("renzo", "...Very well. I accept it. Come and train whenever you like."),
-         ("oogway", "And come sit with me when you have a question that running will not answer."),
+         ("suma", "And come sit with me when you have a question that running will not answer."),
          ("tigress", "He accepted you. I have seen him take years to accept a new chair."),
          ("flag", "renzo"), ("Your map now shows the Temple.", None)],
         after=["gym_open"])

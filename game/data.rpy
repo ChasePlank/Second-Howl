@@ -101,7 +101,7 @@ init -2 python:
             "You come to my house. Be respectful.", "You did right by me.", "You are practically family."]),
         "renzo": C("Renzo", "npc", "temple", ALL, "renzo", None, [
             "Again.", "Your posture offends me slightly less.", "Tigress smiles more. I have noticed."]),
-        "oogway": C("Oogway", "npc", "temple", ALL, "renzo", None, [
+        "suma": C("Elder Suma", "npc", "temple", ALL, "renzo", None, [
             "The peach tree does not hurry.", "You ask where you came from. Ask who you are walking toward.", "There are no accidents. There are very good surprises."]),
         "rita": C("Rita", "npc", "shop", DAY, "chase", "donuts", [
             "No touching unless you're buying.", "Fresh stock in back. Don't sniff it.",
@@ -151,7 +151,7 @@ init -2 python:
         "freddy":     ("pizzaplex", "park", "pizzaplex", "pizzaplex"),
         "monty":      ("pizzaplex", "arcade", "pizzaplex", "pizzaplex"),
         "renzo":      ("temple", "temple", "temple", "temple"),
-        "oogway":     ("temple", "temple", "temple", "temple"),
+        "suma":     ("temple", "temple", "temple", "temple"),
     }
 
     MAX_LEVEL = {"main": 10, "side": 5, "rival": 1, "npc": 1}

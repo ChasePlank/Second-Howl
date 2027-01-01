@@ -351,7 +351,7 @@ init python:
             "gym": [("Train strength", ("train", "strength"))],
             "dojo": [("Train agility", ("train", "agility"))],
             "zpd": [("Study case files (wits)", ("train", "wits"))],
-            "temple": [("Train with Renzo (strength and agility)", ("renzo", None)), ("Sit with Oogway (wits)", ("train", "wits"))],
+            "temple": [("Train with Renzo (strength and agility)", ("renzo", None)), ("Sit with Suma (wits)", ("train", "wits"))],
             "bar": [("Mingle (charm)", ("train", "charm")), ("Ask Nyx what's going around", ("hint", None))],
             "warehouse": [("Open the door", ("door", None))],
         }
