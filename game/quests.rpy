@@ -122,6 +122,8 @@ init -1 python:
          ("Her paw is inches from his collar when your feet go out from under you.", None),
          ("stage", "carmelita player"), ("She doesn't even look back at him. She catches you with both hands.", None),
          ("stage", "sly carmelita player"), ("sly", "Huh. You never let go of the case for me."),
+         ("sly", "Guess we know why we didn't work. You wanted someone home for breakfast."),
+         ("carmelita", "And you wanted the next rooftop. Different lives, Sly."),
          ("carmelita", "Get off my train, Cooper."), ("stage", "carmelita player"),
          ("carmelita", "Don't you ever scare me like that again. ...He can wait. You couldn't.")],
         after=["carmelita"])
